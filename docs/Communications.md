@@ -1,4 +1,5 @@
 ## _Malina - 15/10/25 - 12:56_
+
 Dear Professors Cristea and Warwick,
 
 I hope you are both well. We are very excited to begin working with you on the _Oriental Museum Image-Based Recommender_ project and are looking forward to collaborating with you over the coming months.
@@ -16,6 +17,7 @@ Kind regards,
 Malina Wyszyńska
 
 ## **Warwick - 16/10/25 - 10:02**
+
 Dear Marina,
 
 We are looking forward to working with you on this project. I think Alexandra will know more about access to the database. The OM do know about the project, but not that you are doing it. So I will email and ask them about the best person to contact.
@@ -27,6 +29,7 @@ Best wishes,
 Claire
 
 ## **Warwick - 17/10/25 - 10:20
+
 Dear Malina,
 
 I’ve now contacted the OM and Charlotte Spink would be happy to talk to you. Please contact her directly at [charlotte.spink@durham.ac.uk](mailto:charlotte.spink@durham.ac.uk "mailto:charlotte.spink@durham.ac.uk")
@@ -36,6 +39,7 @@ Best wishes,
 Claire
 
 ## _Malina - 17/10/25 - 10:24_
+
 Dear Professor Warwick,  
 Thank you for your quick reply. We will wait to hear from Professor Cristea regarding her availability and hopefully find a time that is convenient for everyone. We look forward to meeting you both and discussing the project in more detail.
 
@@ -44,6 +48,7 @@ Best regards,
 Malina Wyszyńska
 
 ## **Cristea - 17/10/25 - 11:11**
+
 Dear Malina,
 
 Nice to meet you and your team this way, happy you selected this project.
@@ -65,6 +70,7 @@ Best wishes,
 Alexandra
 
 ## **Cristea - 17/10/25 - 11:51**
+
 Hi Malina and group, Claire,
 
 In addition to this email, I’ve set up a meeting on Wednesday afternoon next week at 2pm.
@@ -76,6 +82,7 @@ Best wishes,
 Alexandra
 
 ## _Malina - 17/10/25 - 17/10/25 - 12:15_
+
 Dear Professor Cristea,
 
 Thank you very much for arranging the meeting and for all the information you provided. It has really helped us get a clearer picture of the project and the next steps. We’ll look into the resources you mentioned and make sure we’re well prepared.
@@ -87,15 +94,12 @@ Our group number is 26.
 Best regards,  
 Malina Wyszyńska
 
-  
-
-  
-
 Best regards,
 
 Malina Wyszyńska
 
 ## **Cristea - 17/10/25 - 12:17**
+
 Dear Malina and group mates, Claire,
 
 Here is a meeting slot allocated for SE Group ?? (please confirm your group number).
@@ -111,6 +115,7 @@ Best wishes,
 Alexandra
 
 ## _Malina - 17/10/25 - 12:03_
+
 Dear Professor Cristea,
 
 Thank you very much for arranging the meeting and for all the information you provided. It has really helped us get a clearer picture of the project and the next steps. We’ll look into the resources you mentioned and make sure we’re well prepared.
@@ -123,6 +128,7 @@ Best regards,
 Malina Wyszyńska
 
 ## **Cristea - 27/10/25 - 16:31**
+
 Dear Malina and Group 26 members,
 
 As promised, here is the data from Helen from her Oriental Museum app:
@@ -138,6 +144,7 @@ Best wishes,
 Alexandra
 
 ## **Cristea - 27/10/25 - 16:35**
+
 Dear Malina and group 26,
 
 Here is your recording of our meeting on Wednesday:
@@ -153,6 +160,7 @@ Alexandra
 ---
 
 ## **Samantha - 28/10/25 - 15:38**
+
 Dear Group 26 students,
 
 Alexandra, Claire and I spoke this morning about how we progress with supervising your project. Please discuss the below among yourselves and respond to us by the end of this week.
@@ -197,4 +205,3 @@ Senior Research Software Engineer
 RSE Team Lead
 
 [Advanced Research Computing](https://www.durham.ac.uk/research/institutes-and-centres/advanced-research-computing/ "https://www.durham.ac.uk/research/institutes-and-centres/advanced-research-computing/")
-
