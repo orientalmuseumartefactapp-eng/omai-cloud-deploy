@@ -112,4 +112,4 @@ Upscaling Images for the old one Tensorflow for Image classification
 
 ## Tools we might use
 
-- Use flattered library
+- Use [flutter](https://flutter.dev) for apps
