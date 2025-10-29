@@ -1,1 +1,1 @@
-requirements_doc_parts/*.pdf
+requirements_doc_parts/**/*.pdf

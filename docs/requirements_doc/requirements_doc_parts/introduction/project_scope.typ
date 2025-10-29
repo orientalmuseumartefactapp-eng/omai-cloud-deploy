@@ -11,3 +11,5 @@
 
   This isn't the only benefit of our program. We want to also encourage the discussion of Artificial Intelligence in more deprived communities. There are many people who may have left school at the age of 16, or did not have a pleasant experience in the educational system, and AI, as a result, may seem like an extension of that experience. Thus, by bringing the usage of AI to their palm within the museum, we want to see if we can change their views on AI, and hear more about their beliefs of AI, and its potential drawbacks and benefits. Every opinion matters, and we wish to hear more of them. Furthermore, this benefits the research that one of our clients, Professor Warwick, wishes to carry out. From software, we want to create real-world discussions to help bring unspoken thoughts into clarity.
 ] 
+
+#project_scope
