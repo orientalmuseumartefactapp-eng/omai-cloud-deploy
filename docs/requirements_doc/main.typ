@@ -12,7 +12,7 @@
      authors: (
        "Anelise Sumar Congrains, xbfh46",
        "Emilia M.N. Sams, cmjm15",
-       "Emre H.E. Ozden, tlcj35",
+       "Huseyin E. Ozden, tlcj35",
        "Karrison Thirrupathy, fkfz62",
        "Malina M. Wyszynska, lztx76",
      ), 
@@ -21,6 +21,4 @@
    )                                                   
     #pagebreak()
     #introduction
-
-
 ]
