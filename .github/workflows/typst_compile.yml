@@ -1,0 +1,33 @@
+name: Compile Typst PDF
+
+# Run every day at 03:00
+on:
+  schedule:
+    - cron: "0 3 * * *" # UTC time
+  workflow_dispatch: # Allows manual triggering too
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Install Typst
+        run: |
+          curl -L https://github.com/typst/typst/releases/latest/download/typst-linux-x86_64.zip -o typst.zip
+          unzip typst.zip -d typst
+          sudo mv typst/typst /usr/local/bin/
+          typst --version
+
+      - name: Compile main.pdf
+        run: typst compile main.typ main.pdf
+
+      - name: Commit and push main.pdf
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add main.pdf
+          git commit -m "Daily PDF update [skip ci]" || echo "No changes to commit"
+          git push
