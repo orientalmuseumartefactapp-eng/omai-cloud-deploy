@@ -2,11 +2,11 @@
 
 ## Questions to the clients
 
-### Questions to Claire (English profesor)
+### Questions to Claire (English professor)
 
-1. Is it possible to get access to the museums data base so that we can get a better understanding of the data that the museum posses?
+1. Is it possible to get access to the museums data base so that we can get a better understanding of the data that the museum possesses?
 
-2. Whats the demographics of the clients? <span style="color:red"> Average County Durham Resident -> Former mining village -> May not have education post 16+. May not understand how AI works</strong></span>
+2. What's the demographics of the clients? <span style="color:red"> Average County Durham Resident -> Former mining village -> May not have education post 16+. May not understand how AI works</strong></span>
 
 3. Which artefacts are currently on display?
 
