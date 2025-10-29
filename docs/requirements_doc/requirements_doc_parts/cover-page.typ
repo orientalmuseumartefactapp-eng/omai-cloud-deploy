@@ -1,7 +1,7 @@
 #let cover-page(title: "", authors: (), group-number: 26, date: none, version-no: none) = [
   #align(center)[
     #v(2cm)
-    #text(size: 24pt, weight: "bold")[Requirements Document for\n #title]
+    #text(size: 24pt, weight: "bold")[Requirements Document for #title]
     #v(0.5cm)
     #for author in authors [
       #text(size: 12pt)[#author]

@@ -8,7 +8,7 @@
     numbering: "1"
 )[
     #cover-page(
-     title: "Oriental Museum Image-based Recommender",
+     title: "\nOriental Museum Image-based Recommender",
      authors: (
        "Anelise Sumar Congrains, xbfh46",
        "Emilia M.N. Sams, cmjm15",
