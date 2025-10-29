@@ -106,7 +106,7 @@ Upscaling Images for the old one Tensorflow for Image classification
 25. We should say why we recommend the particular item.
 26. The <span style="color:red"> Adlib</span> db is messy inconsistent, incorrect, missing data
 27. We were provided with maps of the museum, we should analize if everything is consistent and given a certian index, or do we have to prepare that data differently.
-28. Maybe it should ask for an age group at the begining so that the recommendations are age appropriate (But idk if that's etically correct to assume that younger people for eg. care more abt the same colors of artifacts while older people care more about for eg. the materials used for the artifact.
+28. Maybe it should ask for an age group at the begining so that the recommendations are age appropriate (But idk if that's ethically correct to assume that younger people for eg. care more abt the same colors of artifacts while older people care more about for eg. the materials used for the artifact.
 29. We have to figure out what's the best way to describe locations in the museum to the user.
 30. Database might be just the online one. What if the website is currently under maintenance? we probs don't care abt such a situation, but worth mentioning it.
 31. Research different AI learning/training models.
