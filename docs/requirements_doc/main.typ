@@ -1,5 +1,5 @@
 #import "./requirements_doc_parts/cover-page.typ": cover-page
-#import "./requirements_doc_parts/introduction.typ": introduction
+#import "requirements_doc_parts/introduction/introduction.typ": introduction
 
 #show: doc => page(
     // Page Format Settings
