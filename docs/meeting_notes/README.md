@@ -1,0 +1,4 @@
+| Meeting | Notes | Type | Members of Meeting |
+|---------|-------|------|--------------------|
+| 29-10-25 | [Meeting Notes](./Meeting_Notes_291025.md) | Internal | Anelise, Emre, Karrison |
+
