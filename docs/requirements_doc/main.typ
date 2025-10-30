@@ -1,5 +1,7 @@
 #import "./requirements_doc_parts/cover-page.typ": cover-page
 #import "requirements_doc_parts/introduction/introduction.typ": introduction
+#import "requirements_doc_parts/behavioural_requirements/behavioural_requirements.typ": behavioural_requirements
+#import "requirements_doc_parts/project_development/project_development.typ": project_development
 
 #show: doc => page(
     // Page Format Settings
@@ -21,4 +23,6 @@
    )                                                   
     #pagebreak()
     #introduction
+    #behavioural_requirements
+    #project_development
 ]
