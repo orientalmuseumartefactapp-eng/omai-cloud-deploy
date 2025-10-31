@@ -7,7 +7,12 @@
   // Describes the purpose of the system you are proposing
   // Describes the structure of the remainder of the document.
   // -----------------------------------------------------------------------------------------------------------------------------------------------
-  In this project, we will be developing an image-based recommendation tool that streamlines the experience of the visitors of the Oriental Museum. The app will guide them towards various artefacts that piques their interest, simply by taking a photo of an artefact that they like. Our main target audience are the visitors of the Oriental Museum, but the people we will be working with will be those related to the Oriental Museum and others, such as Professor Warwick, who wishes to use our tool as a method to generate conversation on the wider usage of artificial intelligence within the local Durham populace. Since we want this app to be usable by anybody regardless of technical acuity, a key imperative for us is to ensure that it is intuitive to the user on how they should use our application to receive suggestions.
+   This project aims to develop an image-based recommendation tool designed to enhance the experience of the visitors at the Oriental Museum. The core purpose of the proposed system is to allow visitors to take a photograph of an artefact that interests them, after which the system will guide them towards related objects they might enjoy.
+
+    Our primary clients are Professor Alexandra Cristea from the Department of Computer Science and Professor Claire Warwick, Professor of Digital Humanities from the Department of English Studies. This project represents a significant cross-disciplinary collaboration that also involves key institutional stakeholders, including the Oriental Museum, represented by Helen Armstrong, and Advanced Research Computing (ARC), represented by Samantha. The primary goal of our client is to develop a prototype AI-based system that enhances museum engagement through personalised recommendations. While the motivation behind the project extends beyond the technical outcome, it is part of a broader initiative to generate conversation on the wider usage of artificial intelligence within the local Durham community. 
+
+    The remainder of this document will outline the scope of the project, provide a detailed description of the proposed system, specify its behavioural and functional requirements, and explain the project management approach, including risk assessment, development methodology, and scheduling.
+
 ]
 
 #overview
