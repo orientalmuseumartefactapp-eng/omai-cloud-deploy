@@ -7,7 +7,7 @@
     // Page Format Settings
     paper: "a4",
     margin: (top: 2cm, bottom: 2cm, x: 2.5cm),
-    numbering: "1"
+    numbering: none
 )[
     #cover-page(
      title: "\nOriental Museum Image-based Recommender",
@@ -20,8 +20,10 @@
      ), 
      date: "October 2025",
      version-no: "Version 0.0.1",
-   )                                                   
+    )             
     #pagebreak()
+    #set page(numbering: "1")
+    #counter(page).update(1) 
     #introduction
     #behavioural_requirements
     #project_development
