@@ -84,7 +84,7 @@ const risks: Risk[] = [
 const prioritisedRisks = risks.sort((a, b) => b.riskScore - a.riskScore);
 
 console.table(prioritisedRisks);
-
+  ]
 ]
 
 #risks_and_issues
