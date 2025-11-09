@@ -1,5 +1,5 @@
 #let behavioural_specification = [
-  #heading(level: 2)[2.2 - Behavioural Specification]
+  #heading(level: 2)[2.2 - Behavioural Requirements]
   #v(0.2cm)
   // -----------------------------------------------------------------------------------------------------------------------------------------------
   // Percentage: 20% (Max: 10 pages) (Recommended: 1 page per specification)
@@ -14,18 +14,18 @@
  
   ```Gherkin
     BR1: Feature: AI awareness message
-	As a workshop facilitator
-	I want users to be aware that this app uses artificial intelligence
-	So this can encourage discussion about the role of artificial intelligence in our everyday lives
+            As a workshop facilitator
+	    I want users to be aware that this app uses artificial intelligence
+	    So this can encourage discussion about the role of artificial intelligence in our everyday lives
 
 	BR1.1:  Scenario: Display AI information message at start-up
-	Given the user opens the app
-	Then a small message should appear stating that the image classification tool utilises artificial intelligence
+	        Given the user opens the app
+	        Then a small message should appear stating that the image classification tool utilises artificial intelligence
 
 	BR1.2: Scenario: Display AI information message when recommendations given
 		Given a user uploads a photo and utilises the artefact recommendation service
-	When the app loads recommendation results
-	Then a message should appear informing the user thet artificial intelligence, and more specifically image classification has been used to retrieve these recommendations for the user
+	        When the app loads recommendation results
+	        Then a message should appear informing the user that artificial intelligence, and more specifically image classification has been used to retrieve these recommendations for the user
 
     ```
   This feature is integral to supporting our client’s objective of encouraging discussion about artificial intelligence within her museum workshops. It must be taken into account that this feature is not important to our technical operation of the recommender system which we are developing, I still believe it is required for achieving the wider goals of this project. The focus on transparency and explicitly providing users with the knowledge that artificial intelligence was utilised, through the AI awareness message, aligns with Professor Warwick’s aim of prompting critical conversation and discussion on the wider role of AI in culture and in the workshop attendees’ lives. As a result, this feature should be prioritised as a Must feature, since it is important for our client’s wider aims of this project, even if our product can function technically without this feature.
@@ -44,7 +44,8 @@
                     And the device camera is available to be used by our app
                     When the user clicks on the camera icon
                     Then the app should open the camera interface
-                    And the app should allow the user to capture and upload an image of the artefact
+                    And the app should allow the user to capture and upload an image of 
+                    the artefact
 
             BR2.2: Scenario: Capturing an unclear image
                     Given the user has opened our app
@@ -72,7 +73,7 @@
     As a museum visitor, I want the app to show me recommendations of similar artefacts after I take a photo so I can learn more about other interesting related artefacts.
 
     ```Gherkin
-    BR3: Feature: image Recommendation
+    BR3: Feature: Image Recommendation
 
             As a museum visitor
             I want to receive recommendations to similar artefacts
@@ -99,7 +100,7 @@
                     Then the app should recommend a thematically similar object on display
     ```
 
-    This feature is classified as a MUST since this is the core requirement that the clients have tasked us with. The primary goal of the clients is to build an image-recommender system and produce recommendations for other objects within the museum. Furthermore, for the additional goal of education and increasing awareness of artificial intelligence and its potential benefits, this feature is essential in providing a live showcase on how it can be used to enrich the user’s life, increasing their knowledge and enriching their experience in a novel way.
+    This feature is classified as a MUST since this is the core requirement that the clients have tasked us with. The primary goal of the clients is to build an image-recommender system and produce recommendations for other objects within the museum. Furthermore, for the additional goal of education and increasing awareness of artificial intelligence and its potential benefits, this feature is essential in providing a live showcase on how it can be used to benefit the user’s life, increasing their knowledge and enriching their experience in a novel way.
 
  
  
