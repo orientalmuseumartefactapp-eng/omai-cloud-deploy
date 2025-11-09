@@ -16,7 +16,7 @@
 
   To aid her in this goal and further this discussion, we decided to potentially incorporate an AI awareness message within the user interface. The purpose of this feature is to explicitly inform users that they are using a form of artificial intelligence, namely image classification, when they are using our product. Therefore, through our transparency, we wish to encourage users to reflect on the role of artificial intelligence in the museum’s and the wider world’s experiences. This feature seeks to  benefit our client’s educational goals and provides an opportunity for them to gather the thoughts of the workshop participants and stimulate critical discussion in her workshops.
 
-
+  Our other client was intrigued in the viability of the image recommender system to enhance and enrich the experience of visitors to the museum. We wished to gain clarification on what her internal definition of image recommender system was, so we asked her various questions, and from our further discussion, we were able to decompose her idea into key sections: Image Capture, Image Classification, and Image Recommendation.
   
   
  
