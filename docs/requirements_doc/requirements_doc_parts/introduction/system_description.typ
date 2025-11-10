@@ -39,22 +39,45 @@
   In choosing our technology stack for our back-end API, we had to decide on something with the following criteria:
   - Easy for teammates to learn and develop code with relatively fast
   - Easy to set up and does a lot of the heavy-lifting for project setup by default
-  - Has many security features (e.g. rate limiting) out the box or very well documented
+  - Has many security features (e.g. rate limiting) out the box
+  - Is exceptionally well documented with a healthy amount of guides and templates for reference
   - Has an opinionated development model, so as to minimize ambiguity during development
   Since many in our team, as a result of having taken Programming Black/Gold, have experience with JavaScript for back-end/API development, we narrowed our choices down to JavaScript/TypeScript frameworks. We were left with the following choices:
   - *Express.js*
     - Pros
+      - Very minimal and light-weight
+      - Team already has experience working with Express.js
+      - Well supported and has a wide ecosystem of community supported packages
     - Cons
+      - Lack of strong typing - can cause ambiguity as code-base grows
+      - Lack of structure and convention - being unopinionated could cause misunderstandings within the team during development (deal breaker)
+      - Lacks built-in features such as dependency injection and schema validation
   - *Fastify*
     - Pros
+      - Supports strong typing - i.e. TypeScript
+      - Is opinionated - has strict technical principles in the framework's development and tends to adhere to a plugin-per-feature model
+      - Is incredibly high-performance
     - Cons
+      - Smaller community - makes it harder to get support
+      - Steeper learning curve than Express.js
+      - Very little documentation/support on rate-limiting and other security features
   - *Nest.js*
     - Pros
+      - Has built-in support and documentation for many security features (i.e. rate-limiting, helmet,)
+      - Very opinionated and enforces a strict structure and conventions - strictly adheres to MVC (model-view-controller)
+      - Enforces strong typing
+      - Very easy to set up and create more modules in application - makes development 
     - Cons
+      - Steeper learning curve than both Express.js and Fastify
+      - Has more overhead compared to frameworks like Express.js and Fastify
 
-  #heading(level: 4)[AI/ML models]
-  The AI/ML models that will be built will interface with the API via exposing 
+  
+  Ultimately, we decided to go with Nest.js due to it's enterprise-level applicability and quick set-up time. We also agreed that having bells and whistles such as dependency injection, schema validation, automatic documentation generation, and security features out of the box or with very little configuration and setting-up very appealing.
+  
+  #heading(level: 4)[AI/ML models - to be determined and tested]
+  The AI/ML models that will be built will interface with the API via exposing its own API endpoints to GET and POST data from the image recognition model and the recommender model. This approach decouples the development of the AI/ML models from the development of the API and the mobile app, making it easier to develop each of these components separately and concurrently.
 
+  We have yet to determine the machine learning approach to take with the image classification and recommender models. As a part of our research, we have collected a small sample of our own data, i.e. images from the museum to test different methods of developing an image classification model. We are currently considering either using a pre-built model and training it on our data, or developing a model that takes a kNN (k Nearest-Neighbours) approach to determine which image is being classified.
 ]
 
 
