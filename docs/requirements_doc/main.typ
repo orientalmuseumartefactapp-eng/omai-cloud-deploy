@@ -17,9 +17,10 @@
        "Huseyin E. Ozden, tlcj35",
        "Karrison Thirrupathy, fkfz62",
        "Malina M. Wyszynska, lztx76",
+       "Yuvraj Gill, nmwc44"
      ), 
-     date: "October 2025",
-     version-no: "Version 0.0.1",
+     date: "November 2025",
+     version-no: "Version 0.0.2",
     )             
     #pagebreak()
     #set page(numbering: "1")

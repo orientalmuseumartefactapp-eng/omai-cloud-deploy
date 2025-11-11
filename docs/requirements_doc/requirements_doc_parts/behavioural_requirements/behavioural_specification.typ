@@ -45,7 +45,7 @@ As a visitor, I want to take a photo of an artefact so that the system can tell 
             And the user only uploads photos they wish to upload
     ```
 ==== Rationale & Priority:
-It is fundamental to the core concept of a recommender system. This is the input mechanism in which images are provided to the artificial intelligence models that classify images and find recommendations based on the input. Therefore, for the models to provide recommendations, they require clear input which is why we will offer users the ability to retake images and only upload images in which they wish to be uploaded to provide autonomy to the user and increase the accuracy of our data input, to therefore benefit the user as they will get higher quality recommendations as a result.
+It is fundamental to the core concept of a recommender system. This is the input mechanism in which images are provided to the artificial intelligence models that classify images and find recommendations based on the input. Therefore, for the models to provide recommendations, they require clear input which is why we will offer users the ability to retake images, for example if they did take a photo of another person. They will only upload images which they wish to be uploaded to provide autonomy to the user and increase the accuracy of our data input, to therefore benefit the user as they will get higher quality recommendations as a result.
 
  
 ==== Priority: Must Have.
@@ -65,7 +65,7 @@ _User Story_: As a visitor, I want the app to tell me if my photo cannot be reco
             Then the app should ask the user to adjust the photo and try again
 ```
 ==== Rationale & Priority:
-This improves reliability and avoids user confusion when the classifier is uncertain. It adds transparency and helps maintain users' trust, though it’s not part of the minimum viable product’s core requirements. 
+This improves reliability and avoids user confusion when the classifier is uncertain. It adds transparency and helps maintain users' trust, though it’s not part of the minimum viable product’s core requirements. This links to Professor Cristea's goal on ensuring that we have a working minimum viable product, so instead of trying to process unclear images and potentially delivering incorrect results, by merely asking the user again, we can reduce that uncertainty and provide a working, and useful end result to the user while they are within the museum.
 ==== Priority: Should Have.
 
 === Feature 3: Recommendations for related artefacts
@@ -182,7 +182,7 @@ BR7: Feature: System Reliability and Data Updates
 ```
 
 === Rationale & Priority:
-We wish to ensure that the data displayed to visitora ia correct so reducing and preventing inconsistencies between the app and the museum's internal database is imperative. This will be done utilising the regular database synchronisation between the adlib and inspire databases. This links to Professor Cristea's goal of having a working, and usable minimum viable product, and for it to be automated and still be used after we have finished developing, we have to find ways to automate this process. Therefore, by using the regular update mechanism, we can also ensure that our aplication is up to date with the current state of the museum.
+We wish to ensure that the data displayed to visitors is correct so reducing and preventing inconsistencies between the app and the museum's internal database is imperative. This will be done utilising the regular database synchronisation between the Adlib and inspire databases. This links to Professor Cristea's goal of having a working, and usable minimum viable product, and for it to be automated and still be used after we have finished developing, we have to find ways to automate this process. Therefore, by using the regular update mechanism, we can also ensure that our application is up to date with the current state of the museum.
 ==== Priority: Could Have
  
 == Summary of Priorities
@@ -200,7 +200,7 @@ We wish to ensure that the data displayed to visitora ia correct so reducing and
         [5], [Location Display], [Should Have],
         [6],  [Advanced Navigation], [Could Have],
         [7], [Off-Display Artefact Handling], [Should Have],
-        [8], [Feedback-loop userinput Training], [Could Have],
+        [8], [Feedback-loop Training], [Could Have],
 
 
     ) 
