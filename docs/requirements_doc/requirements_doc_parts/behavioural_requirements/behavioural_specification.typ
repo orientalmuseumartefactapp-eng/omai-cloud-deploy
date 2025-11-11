@@ -45,7 +45,8 @@ As a visitor, I want to take a photo of an artefact so that the system can tell 
             And the user only uploads photos they wish to upload
     ```
 ==== Rationale & Priority:
-This is the core behaviour of the app. Without successful identification, the rest of the system cannot function to fulfil the primary goal of our clients. Without successful identification, the rest of the system cannot function. It directly supports the project’s goal of demonstrating AI image recognition in a real-world setting.
+It is fundamental to the core concept of a recommender system. This is the input mechanism in which images are provided to the artificial intelligence models that classify images and find recommendations based on the input. Therefore, for the models to provide recommendations, they require clear input which is why we will offer users the ability to retake images and only upload images in which they wish to be uploaded to provide autonomy to the user and increase the accuracy of our data input, to therefore benefit the user as they will get higher quality recommendations as a result.
+
  
 ==== Priority: Must Have.
 
@@ -85,7 +86,9 @@ BR3: Feature: Related Artefact Recommendations
 
 ==== Rationale & Priority:
 //Added some stuff from my part
-This is the project’s defining functionality and directly addresses both clients’ objectives: AI demonstration and engagement. Furthermore, for the additional goal of education and increasing awareness of artificial intelligence and its potential benefits, this feature is essential in providing a live showcase on how it can be used to benefit the user’s life, increasing their knowledge and enriching their experience in a novel way.
+Our core feature is providing users with recommendations for related artefacts.
+With this, they can continue to explore artefacts which interest them and ensure that the time they spend in the museum is best spent on finding artefacts they love. As a result, this directly addresses both clients’ objectives: AI demonstration and engagement. Furthermore, for the additional goal of education and increasing awareness of artificial intelligence and its potential benefits, this feature is essential in providing a live showcase on how it can be used to benefit the user’s life, increasing their knowledge and enriching their experience in a novel way.
+
 ==== Priority: Must Have.
 
 === Feature 4: AI Awareness Message
@@ -106,7 +109,7 @@ _User Story_: As a workshop facilitator, I want to encourage discussion surround
             And not interrupt any other interaction
     ```
     ==== Rationale & Priority:
-    This feature is integral to supporting our client’s objective of encouraging discussion about artificial intelligence within her museum workshops. It must be taken into account that this feature is not important to our technical operation of the recommender system which we are developing, I still believe it is required for achieving the wider goals of this project. The focus on transparency and explicitly providing users with the knowledge that artificial intelligence was utilised, through the AI awareness message, aligns with Professor Warwick’s aim of prompting critical conversation and discussion on the wider role of AI in culture and in the workshop attendees’ lives. 
+    This feature is integral to supporting our client’s objective of encouraging discussion about artificial intelligence within her museum workshops. It must be taken into account that this feature is not important to our technical operation of the recommender system which we are developing, I still believe it is required for achieving the wider goals of this project. The focus on transparency and explicitly providing users with the knowledge that artificial intelligence was utilised, through the AI awareness message for example at start-up, aligns with Professor Warwick’s aim of prompting critical conversation and discussion on the wider role of AI in culture and in the workshop attendees’ lives. 
     ==== Priority: Should Have
 === Feature 5: Artefact Location Guidance
 _User Story_: As a visitor, I want to know where in the museum the recommended artefacts are located, so I can find what I am interested in more easily.
@@ -132,12 +135,57 @@ _User Story_: As a visitor, I want to know where in the museum the recommended a
             Then the app could offer step-by-step guidance or directional hints to 
             reach the artefact
     ```
+
+
 ==== Rationale & Priority:
-Displaying location helps visitors orient themselves within the museum. The basic gallery-level location is essential, while the advanced navigation (e.g. route guidance) may be added later as a stretch goal.
+By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of where these artefacts lie, by showing them the location, we can increase the time in which they spend in the museum, learning and also interacting with AI. This again encourages conversations on the benefits of AI experienced by users, thus helping our client, Professor Warwick, in having that additional element of showing her attendees the visible effects of AI, rather than merely informing them about it.
+
 ==== Priority: Should Have (core display) / Could Have (advanced navigation).
+
+=== Feature 6: Off-Display Artefact Handling
+_User Story_: As a visitor, I want the app to tell me when a recommended artefact is not currently on display, so I know I cannot see it in person.
+
+```Gherkin
+BR6: Feature: Off-Display Artefact Handling
+    BR6.1: Scenario: Recommended artefact in storage
+        Given the system selects related artefacts
+        When one of them is marked as “not on display”
+        Then the app should show its image and details
+        And clearly state that it is not currently visible in the museum
+
+    BR6.2: Scenario: All recommended artefacts on display
+        Given the system generates recommendations
+        When all are viewable
+        Then the app should simply display their names and locations normally
+
+```
+==== Rationale & Priority:
+This prevents confusion from the user's perspective when an artefact cannot be found on site, however it does rely on the regularity and accuracy of database updates. This links into Professor Cristea's requirement of wanting a working image-recommender system since we cannot recommend an object that is not there. Furthermore, trust is a key part of an application. Some users may be skeptical about AI, an issue Professor Warwick is tackling through her workshops; she is attempting to delve into the reasons why this stigma of AI exists, especially amongst certain demographics. Therefore, by being transparent, and alerting the user that the product is currently not available, they are able to gain trust in our application, and potentially also begin to feel changing opinions on the field of artificial intelligence.
+==== Priority: Should Have
+
+=== Feature 7: System Reliability and Data Updates
+_User Story_: As a developer or museum staff member, I want the system to stay synchronised with the museum’s public database, so the artefact information and display statuses remain accurate.
+
+```Gherkin
+
+BR7: Feature: System Reliability and Data Updates
+  BR8.1: Scenario: Regular database synchronisation
+    Given the museum database is updated daily
+    When updates occur
+    Then the app should automatically refresh its artefact information
+   BR7.2: Scenario: Temporary data access failure
+        Given the museum’s API is unavailable
+        When the app cannot retrieve data
+        Then it should display the most recent cached data
+        And notify the user that live updates are temporarily unavailable
+
+```
+
+=== Rationale & Priority:
+We wish to ensure that the data displayed to visitora ia correct so reducing and preventing inconsistencies between the app and the museum's internal database is imperative. This will be done utilising the regular database synchronisation between the adlib and inspire databases. This links to Professor Cristea's goal of having a working, and usable minimum viable product, and for it to be automated and still be used after we have finished developing, we have to find ways to automate this process. Therefore, by using the regular update mechanism, we can also ensure that our aplication is up to date with the current state of the museum.
+==== Priority: Could Have
  
- 
- == Summary of Priorities
+== Summary of Priorities
     #table(
         columns: 3,
         inset: 10pt,
@@ -145,115 +193,17 @@ Displaying location helps visitors orient themselves within the museum. The basi
         table.header(
             [*Feature*], [*Title*], [*Priority*],
         ),
-        [1], [Artefact Identification], [Must Have],
-        [2], [Recommendation Generation], [Must Have],
-        [3], [AI Awareness Message], [Should Have],
-        [4], [Location Display], [Should Have],
+        [1], [Image Capture], [Must Have],
+        [2], [Artefact Identification], [Must Have],
+        [3], [Recommendation Generation], [Must Have],
+        [4], [Educational AI Awareness Message], [Should Have],
+        [5], [Location Display], [Should Have],
+        [6],  [Advanced Navigation], [Could Have],
+        [7], [Off-Display Artefact Handling], [Should Have],
+        [8], [Feedback-loop userinput Training], [Could Have],
+
+
     ) 
- 
- 
- 
- 
-  
-  
- 
-  
-  
-  
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-  
-
-  
-  
- 
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-
-  
-
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-
- 
- 
- 
- 
- 
- 
- 
  
   
 ]
