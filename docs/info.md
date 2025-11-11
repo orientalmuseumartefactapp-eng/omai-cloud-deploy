@@ -111,7 +111,7 @@ Upscaling Images for the old one Tensorflow for Image classification
 30. Database might be just the online one. What if the website is currently under maintenance? we probs don't care abt such a situation, but worth mentioning it.
 31. Research different AI learning/training models.
 32. <strong>Think of a basic idea that we can easily add things , to just get something working in an early stage and within time get it more advanced</strong>
-
+33. Ideas for future app imporvement, after we're done with the first version of it: trying different Ai models for image classification, rating the artifacts, handling situations like: when the app won’t recognise the artifact, making sure it recommends something nearby and not in the other side of the museum constantly, so that the visitor isn’t constantly being sent 2 floor up, and 2 floors down, back and forth. to avoid being annoyed by the app visitors. Maybe adding an option of saving artifacts to see “later” if it’s far away; “Google maps” feature that shows you how to get to the artefact) 
 <br>
 
 ## Tools we might use

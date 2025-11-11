@@ -205,3 +205,113 @@ Senior Research Software Engineer
 RSE Team Lead
 
 [Advanced Research Computing](https://www.durham.ac.uk/research/institutes-and-centres/advanced-research-computing/ "https://www.durham.ac.uk/research/institutes-and-centres/advanced-research-computing/")
+
+## **Samantha - 30/10/25 - 12:10**
+Dear Group 26 Students,
+ 
+Following on from my previous email, we’ve learned from Craig that your module deadline for your requirements document is on 20th November, so our next meeting being 19th Nov is likely too tight to be useful for a draft.
+ 
+If you would like, I can offer you 30 minutes at 11:30am on Wednesday 12th November to discuss your requirements prior to submission via a Microsoft Teams call. We can set this as your deadline, and circulate the document to the academic and collections project team following this meeting for feedback.
+ 
+How does that sound? Please discuss within your team and come back to me, and I can send a meeting invite.
+ 
+Best, Samantha
+
+## _Malina - 30/10/25 - 13:18_
+Dear Samantha,
+
+Thank you for pointing that out. You’re right, having the meeting on the 19th would have been a bit tight.
+
+Yes, 11:30am on Wednesday 12th November works for us.  We'll have our draft ready to go through with you and the project team then.
+
+Best regards,
+
+Malina Wyszyńska
+
+On behalf of Group 26
+
+
+Best regards,
+
+Malina Wyszyńska
+
+## _Malina - 04/11/25 - 12:54_
+Dear Helen,
+
+Thank you for sending us the CURAIT folder with the sample Adlib data. 
+
+We’ve looked through the XML file and noticed that the image entries are stored as paths like "../images/egyptian/EG/Egyptian Serving Girl_d.jpg", and in some cases as links that seem to point to a shared or internal folder location. Because these are relative or internal references, we can’t actually open or view the images on our end. We’ve attached a screenshot of the XML section so you can see what we mean.
+
+Would it be possible for you to share all existing images of some example objects from the database, just so we can get a sense of the picture quality, angles, and general appearance? 
+
+Seeing images of similar objects, for example two plates of the same type, would also help us decide how to approach image processing, such as what kind of resizing or transformations might be needed and which type of image classifier would be most suitable depending on how many pictures there are per object.
+
+If there’s a specific way to access those files or a shared location where they’re stored, we would be very appreciative if you could kindly grant us access to this.
+
+Thank you so much for your help!
+
+Kind Regards,
+
+Malina Wyszyńska
+
+On behalf of Group 26
+
+## **Helen - 04/11/25 - 14:22**
+Dear Malina and Group 26, 
+
+I am aware that you won't get images from the xml I can send you. I need to check out some things to see if I can find a way to make them accessible for you which may take me a little while. In the meantime you can access them from Discover using the accession number or priref to match the records. Some also have IIIF manifest links which should be in the xml and you can access those direct from the IIIF system, again mainly through the accession number. 
+
+Hope thats helpful - let me know if you have any other questions about the data or would like to talk anything through with me
+
+Best wishes
+
+Helen
+
+## _Malina - 04/11/25 - 19:24_
+Dear Helen,
+
+Thank you for clarifying and for looking into ways to make the images accessible. We’ll try using Discover and the IIIF manifest links as you suggested and will get in touch if we have any questions.
+
+Best wishes,
+
+Malina Wyszyńska
+
+On behalf of Group 26
+
+## _Malina - 04/11/25 - 13:23_
+Dear Samantha, 
+
+I wanted to inquire about the link to the Archaeological Image Search tool (ArIS) you included in your email (https://github.com/DurhamARC/HeDAP-imagesearch), as it appears to lead to a 404 page. Could you please confirm whether the repository has been moved or if there is an updated link available?  
+
+Kind regards,
+
+Malina Wyszyńska
+
+On behalf of Group 26
+
+## **Samantha - 04/11/25 - 14:49**
+Hi Malina,
+
+You’re correct- you’re seeing 404 because the repository is set to private.
+ 
+Please could you all provide me with GitHub usernames to add as collaborators on a read-only fork of this repository?
+ 
+Best,
+Samantha
+
+## _Malina - 04/11/25 - 19:26_
+Hi Samantha,
+
+Thank you for confirming. Our GitHub usernames are:
+SnakeCherry, eozden-wq, a-e-sumar, MalinaWWW, and emiliasams.
+
+Best wishes,
+
+Malina Wyszyńska
+
+On behalf of Group 26
+
+## **Samantha - 05/11/25 - 12:14**
+I have added read-only access for you all on https://github.com/DurhamARC/ARIS-imagesearch (note slightly different URL). Thanks.
+ 
+Best, Samantha
