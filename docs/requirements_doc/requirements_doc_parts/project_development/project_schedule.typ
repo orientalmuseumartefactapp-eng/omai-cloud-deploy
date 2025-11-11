@@ -6,7 +6,7 @@
   // Provides a project schedule (Gantt chart, or something comparable) that identifies key milestones in the project.
   // -----------------------------------------------------------------------------------------------------------------------------------------------
   // Just start writing here
-
+  #image("gantt_chart.png", width: 100%)
  
  
  
