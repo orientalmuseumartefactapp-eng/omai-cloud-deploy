@@ -7,9 +7,14 @@
   // Identifies the purpose of the software and outlines how it goes about solving the problems currently experienced by the client.
   // Identifies users and other stakeholders of the proposed solution.
   // -----------------------------------------------------------------------------------------------------------------------------------------------
-  This Image-Recommender System that we are developing benefits the visitors of the Oriental Museum. With such a large collection on offer, for people who may be coming to visit, it can be overwhelming with the wide array of artefacts visible to them. Therefore, our tool allows the user to spend more time finding the artefacts that truly interest them. The core purpose of the museum is to educate and inspire, and through our tool, we bring that power into the hands of the user by allowing them to take pictures of artefacts that interest them, and from that, we can provide them a pathway through the museum to find other artefacts that enhance their interests.
+  With such a wide variety of different artefacts at the Oriental Museum it’s often confusing and troublesome in navigating around and determining what to view in order to target a specific interest. This may in turn lead to a rather fragmented experience where educational and cultural values of the trip depreciate. In addition to this the public use and understanding of AI is still scarce, and many of the visitors may lack the opportunity to utilize and interact with AI in a friendly, accessible way.
 
-  This isn't the only benefit of our program. We want to also encourage the discussion of Artificial Intelligence in more deprived communities. There are many people who may have left school at the age of 16, or did not have a pleasant experience in the educational system, and AI, as a result, may seem like an extension of that experience. Thus, by bringing the usage of AI to their palm within the museum, we want to see if we can change their views on AI, and hear more about their beliefs of AI, and its potential drawbacks and benefits. Every opinion matters, and we wish to hear more of them. Furthermore, this benefits the research that one of our clients, Professor Warwick, wishes to carry out. From software, we want to create real-world discussions to help bring unspoken thoughts into clarity.
+  The purpose of this software project is to develop a mobile-based Image Recommender System which will enhance visitor engagement at the Oriental Museum. Our tool allows visitors to photograph an artefact which they are interested in and the system recommends another related piece through AI-based image recognition allowing them to plan a personalised route through the rest of the museum. This further supports the museum’s mission by fostering curiosity of a more approachable collection.
+
+  Primary users of the app include museum visitors of all ages regardless of background. The Secondary stakeholders include museum staff who can use the interaction data gathered from the application to further improve the planning of exhibitions, and the research of one of the clients Professor Warwick. Ultimately, this software is meant to curate a more efficient and interactive museum visit with the use of AI technologies enabling a bridge to form between, technology, research and culture.
+
+
+
 ] 
 
 #project_scope
