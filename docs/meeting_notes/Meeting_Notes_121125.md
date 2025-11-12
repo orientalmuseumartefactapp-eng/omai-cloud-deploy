@@ -13,11 +13,16 @@
 + Main Point of discussion was the requirements documentation 
     + Adding more colourful figures ([Inkscape](https://inkscape.org/) used)
     + Contents Page
+    + Possiblity of using a Kanban board for Internal Task Assignment
 + Discussed alternative strategies of dealing with Image Recognition
+    + Make user taka an image at multiple angles themselves.
+        + User enginerring
+        + However, this increases complexity possibly going against the intuitive nature of our app
 
 ### Issues:
 + Images not being provided by the Oriental Museum
 + Unable to currently grant us access to the internal database
+    + No way to give us limited access currently - FULL or nothing
 ### Temporary Solution:
 + Dr Finnigan has provided us 1000+ images of unlabelled images
     + This gives us a provisional dataset
@@ -29,8 +34,11 @@
 + [x] Contents Page added
 + [ ] Make Requirements Doc more colourful
 + [ ] Build XML Parser
-+ [ ] Speak to people at Oriental Museum asking them on what sort of categories they consider similarities
-+ [ ]  Take images at Oriental Museum and Label them
++ [x] [Speak to people at Oriental Museum asking them on what sort of categories they consider similarities](../oriental_museum_docs/survey.md)
++ [ ] Take images at Oriental Museum and Label them
++ [ ] Schedule meeting with Helen to enquire on database status
++ [ ] Make User stories longer
++ [ ] Add some Won't Dos onto the summary table
 
 
 
