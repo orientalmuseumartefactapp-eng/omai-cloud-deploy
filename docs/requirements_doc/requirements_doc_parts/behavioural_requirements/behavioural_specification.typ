@@ -181,7 +181,7 @@ BR7: Feature: System Reliability and Data Updates
 
 ```
 
-=== Rationale & Priority:
+==== Rationale & Priority:
 We wish to ensure that the data displayed to visitors is correct so reducing and preventing inconsistencies between the app and the museum's internal database is imperative. This will be done utilising the regular database synchronisation between the Adlib and inspire databases. This links to Professor Cristea's goal of having a working, and usable minimum viable product, and for it to be automated and still be used after we have finished developing, we have to find ways to automate this process. Therefore, by using the regular update mechanism, we can also ensure that our application is up to date with the current state of the museum.
 ==== Priority: Could Have
  

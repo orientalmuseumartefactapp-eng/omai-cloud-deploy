@@ -89,10 +89,11 @@
   // Identifies the advantages and disadvantages of these solutions, and any of their features which might be useful to the planned solution.
   // Provides a summary of any links with or integrations to existing systems used by the client or any other integration requirements demanded by the client.
   // -----------------------------------------------------------------------------------------------------------------------------------------------
-  #heading(level: 3)[1.3.1 - Overview]
-  #overview  
+  #heading(level: 3)[1.3.1 Overview]
+  #wrap-content(fig, overview, align: bottom + right)
   
-  #heading(level: 3)[1.3.2 - Technologies to be Used]
+  
+  #heading(level: 3)[1.3.2 Technologies to be Used]
   #tech
 ]
 
