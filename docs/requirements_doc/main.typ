@@ -23,6 +23,7 @@
      version-no: "Version 0.0.2",
     )             
     #pagebreak()
+    #outline() // Contents page
     #set page(numbering: "1")
     #counter(page).update(1) 
     #introduction
