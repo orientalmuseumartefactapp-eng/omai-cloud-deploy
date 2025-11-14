@@ -186,6 +186,23 @@ We wish to ensure that the data displayed to visitors is correct so reducing and
 ==== Priority: Could Have
  
 == Summary of Priorities
+#set table(
+    stroke: 0.2pt,
+    fill: (x, y) =>
+        if y == 0 { rgb("#832e89") },
+    inset: (right: 1.5em),
+)
+// #show table.header(
+//     fill:  rgb("#832e89")
+// )
+#show table.cell: it => {
+    if it.y == 0 {
+        set text(white)
+        strong(it)
+    } else{
+        it
+    }
+}
     #table(
         columns: 3,
         inset: 10pt,
