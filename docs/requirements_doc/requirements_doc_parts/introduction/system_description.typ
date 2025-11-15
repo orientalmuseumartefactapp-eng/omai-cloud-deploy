@@ -9,6 +9,8 @@
 
   #heading(level: 5)[Legacy Sytem Limitations and Possible Work-arounds]
   Our client has made it clear to us that it will unfortunately not be possible for our team to have direct read access to either of the databases. They have however provided us with an XML-dump of all entries relevant to our project in the Local Museum database. This changes our approach very little, as we can use this XML-dump to mirror the museum database locally as well as in a production environment. We have also considered enabling our Museum clients to be able to update our mirror records via an admin dashboard so that we can dynamically recommend only artefacts that are on display. This does however have the drawback of adding another step to the museum's book-keeping operations, which they may not be keen on. It is important to highlight that in the case this approach is taken, being transparent with the user as to when the mirror was last updated will be very important from a trust perspective.
+
+  Another issue that has been bothersome is the fact that a lot of the data stored by the Museum is very unstructured and would require many each record in a relational database to have many empty fields, leading to unnecessary redundancy. For this reason, we have decided that it would be better to parse and store the mirror-data in a NoSQL DBMS, namely MongoDB. 
 ]
 
 #let tech = [
