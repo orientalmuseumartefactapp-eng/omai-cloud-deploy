@@ -1,18 +1,14 @@
 #import "@preview/wrap-it:0.1.1": wrap-content
 
-#let fig = figure(
-    image("system_design.svg", width: 60%),
-    caption: [
-      Fig. 1.3.1.0
-    ]
-  )
-
 #let overview = [
-  Our system will be composed of 4 main components --- the front-end mobile application, the server-side API, the 2 databases provided by the client, and the AI models. One of the main points of concern for this project will be our source of data (i.e. the databases provided by the client), as this will be crucial in the development of our API and the training of our AI models.
+  Our system will be comprised of the following components: 
+  - the front-end mobile application 
+  - the application programming interface (API) responsible for controlling the flow of information within the system
+  - two separate AI models - one which identifies the image being taken by the client and one which generates recommendations based on the image that is identified.
+  - The database that is used by the Durham Collections website, as well as a local database that is stores data on the location in which the artefacts in display are located as well as data similar to that on the Durham Collections website
 
-  To clarify more on the databases --- we are provided access to 2 DBMS systems by the client, one of which supplies data to the DU Oriental Museum Website, and a legacy system, which goes by "AdLib", which contains, as we were told, more or less the same data as the website DB and the location data if that item is on display. Henceforth, the legacy AdLib DBMS will be referred to as *AdLibDBMS* and the website database will be referred to *WebDB*. The way we connect to these databases as well as their schema are yet to be clarified.
-
-  See Figure 1.3.1.0 for a more fine-grained description of our system design
+  #heading(level: 5)[Legacy Sytem Limitations and Possible Work-arounds]
+  Our client has made it clear to us that it will unfortunately not be possible for our team to have direct read access to either of the databases. They have however provided us with an XML-dump of all entries relevant to our project in the Local Museum database. This changes our approach very little, as we can use this XML-dump to mirror the museum database locally as well as in a production environment. We have also considered enabling our Museum clients to be able to update our mirror records via an admin dashboard so that we can dynamically recommend only artefacts that are on display. This does however have the drawback of adding another step to the museum's book-keeping operations, which they may not be keen on. It is important to highlight that in the case this approach is taken, being transparent with the user as to when the mirror was last updated will be very important from a trust perspective.
 ]
 
 #let tech = [
@@ -92,8 +88,7 @@
   // Provides a summary of any links with or integrations to existing systems used by the client or any other integration requirements demanded by the client.
   // -----------------------------------------------------------------------------------------------------------------------------------------------
   #heading(level: 3)[1.3.1 - Overview]
-  #wrap-content(fig, overview, align: bottom + right)
-  
+  #overview  
   
   #heading(level: 3)[1.3.2 - Technologies to be Used]
   #tech
