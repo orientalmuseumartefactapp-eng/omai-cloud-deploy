@@ -52,7 +52,7 @@
       - Supports strong typing - i.e. TypeScript
       - Is opinionated - has strict technical principles in the framework's development and tends to adhere to a plugin-per-feature model
       - Is incredibly high-performance
-    - C#text(fill: red)[Cons]
+    - #text(fill: red)[Cons]
       - Smaller community - makes it harder to get support
       - Steeper learning curve than Express.js
       - Very little documentation/support on rate-limiting and other security features
