@@ -41,7 +41,7 @@ As a visitor, I want to take a photo of an artefact so that the system can tell 
             When the user takes the photo
             And a person is detected in the frame
             Then our app should allow the user to retake the photo
-            So only intended artefact images are uploaded
+            Then only intended artefact images are uploaded
             And the user only uploads photos they wish to upload
     ```
 ==== Rationale & Priority:
