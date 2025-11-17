@@ -114,7 +114,7 @@ BR3: #text(fill: orange)[Feature:] Recommendations for Related Artefacts \
 //Added some stuff from my part
 Showing up to three relevant recommendations, as described in *BR3.1*, directly supports both clients’ aims of demonstrating AI in practice and increasing visitor engagement with the museum’s collection. This feature is core to our application, as the main purpose of identifying an artefact is to provide users with more recommendations for what to explore next. The additional behaviours in *BR3.2* and *BR3.3* ensure the feature remains clear and useful, even when no recommendations are available or when users want to learn more about a suggested artefact.
 
-==== Priority: Must Have.
+==== Priority: Must Have. \ \
 
 === Feature 4: AI Awareness Message
 _User Story_: As a workshop participant, I want the app to clearly state that it uses artificial intelligence so that I can reflect on how AI influences the identification and recommendations.
@@ -140,36 +140,28 @@ BR4: #text(fill: orange)[Feature:] AI Awareness Message \
 
 ==== Rationale & Priority:
 This feature is important for supporting our client’s objective of encouraging discussion about artificial intelligence within her museum workshops. It must be taken into account that this feature is not important to our technical operation of the recommender system, which we are developing, but I still believe it is useful for achieving the wider goals of this project. With the use of a subtle label, as mentioned in BR4.1, and a clickable information icon, as eluded to in BR4.2, it emphasises our focus on transparency and explicitly provides users with the knowledge that artificial intelligence was utilised. Furthermore, this aligns with Professor Warwick’s aim of critical conversation and discussion on the wider role of AI in culture and in the workshop attendees’ lives.
+==== Priority: Should Have. \ \
+
 === Feature 5: Artefact Location Guidance
-_User Story_: As a visitor, I want to know where in the museum the recommended artefacts are located, so I can find what I am interested in more easily.
+_User Story_: As a visitor, I want to know where the recommended artefacts are located so that I can find them in the museum.
 
-    ```Gherkin
-    BR5: Feature: Artefact Location Guidance
-        BR5.1: Scenario: Showing artefact location
-            Given the artefact is on display
-            When the recommendation is shown
-            Then the app should display the gallery or room name
-            And, if available, a small map or written description of where 
-            it can be found
+BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
+#h(0.8cm) BR5.1 #text(fill: blue)[Scenario:] Displaying basic location information \
+#h(2.0cm) #text(fill: blue)[Given] a recommended artefact is on display \
+#h(2.0cm) #text(fill: blue)[And] valid display location data is available \
+#h(2.0cm) #text(fill: blue)[When] the user views the artefact’s details \
+#h(2.0cm) #text(fill: blue)[Then] the app should display the exhibition area that it's located in \ \
 
-        BR5.2: Scenario: Location data unavailable
-            Given the artefact exists in the database
-            When no valid location data is provided
-            Then the app should display “location unavailable”
-            And allow users to continue browsing other artefacts
-
-        BR5.3: Scenario: Optional detailed navigation
-            Given the artefact location is known
-            When navigation functionality is implemented
-            Then the app could offer step-by-step guidance or directional hints to 
-            reach the artefact
-    ```
-
+#h(0.8cm) BR5.2 #text(fill: blue)[Scenario:] Location data is unavailable \
+#h(2.0cm) #text(fill: blue)[Given] the artefact exists in the museum’s collection \
+#h(2.0cm) #text(fill: blue)[And] there is no valid location data for that artefac \
+#h(2.0cm) #text(fill: blue)[When] the user views the artefact’s details \
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message saying “Location unavailable” \
+#h(2.0cm) #text(fill: blue)[And] the app should allow the user to continue browsing other artefacts \ \
 
 ==== Rationale & Priority:
-By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of where these artefacts lie, by showing them the location, we can increase the time in which they spend in the museum, learning and also interacting with AI. This again encourages conversations on the benefits of AI experienced by users, thus helping our client, Professor Warwick, in having that additional element of showing her attendees the visible effects of AI, rather than merely informing them about it.
-
-==== Priority: Should Have (core display) / Could Have (advanced navigation).
+By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of these artefacts, as mentioned in BR5.1, we can increase the time they spend in the museum, learning and interacting with AI. This again encourages conversations about the benefits of AI experienced by users, thereby helping our client, Professor Warwick, show her attendees the visible effects of AI, rather than merely informing them about it. \ \ Providing location information about each recommended artefact supports one of the main goals of the application, which is helping visitors navigate the museum more effectively and encouraging them to explore artefacts that match their interests. Showing the gallery or room where an artefact is located, as stated in BR5.1, makes the recommendations more actionable and increases the likelihood that visitors will continue engaging with the museum’s collection.
+==== Priority: Should Have \ \
 
 === Feature 6: Off-Display Artefact Handling
 _User Story_: As a visitor, I want the app to tell me when a recommended artefact is not currently on display, so I know I cannot see it in person.
