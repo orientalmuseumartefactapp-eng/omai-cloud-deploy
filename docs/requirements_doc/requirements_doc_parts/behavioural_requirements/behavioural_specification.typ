@@ -64,7 +64,7 @@ BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
 This feature is fundamental, because it provides the input that the entire recommender system depends on. The AI models can only identify artefacts and generate meaningful recommendations if they receive a clear and accurate image from the user. By adding a preview screen with “Submit photo” and “Retake photo” buttons as mentioned in BR1.4 and BR1.5, we make sure visitors can control what they upload. This is important because people often take the wrong photo accidentally or do not frame the artefact properly initially. Allowing them to retake the picture before it is sent to the identification service provides autonomy to the user and increases the accuracy of our data input. It therefore benefits the user as they will get higher quality recommendations as a result. 
 
  
-==== Priority: Must Have.
+==== Priority: #text(fill: red)[Must Have]
 
 === Feature 2: Handling unrecognised or unclear images
 
@@ -76,18 +76,20 @@ BR2: #text(fill: orange)[Feature:] Handling Unrecognised or Poor-Quality Images 
 #h(0.8cm) BR2.1 #text(fill: blue)[Scenario]: Low-confidence identification \
 #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
 #h(2.0cm) #text(fill: blue)[When] no match exceeds a high confidence threshold 
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the artefact could not be confidently recognised
-#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button 
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the artefact could not be confidently recognised \
+#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button  \ \
 	
-#h(0.8cm) BR2.2 #text(fill: blue)[Scenario]: Photo is unreadable due to blur or poor lighting
-#h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact
-#h(2.0cm) #text(fill: blue)[When] the identification service fails to extract enough features to recognise the artefact
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the photo is unclear
-#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button
+#h(0.8cm) BR2.2 #text(fill: blue)[Scenario]: Photo is unreadable due to blur or poor lighting \
+#h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
+#h(2.0cm) #text(fill: blue)[When] the identification service fails to extract enough features to recognise the artefact \
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the photo is unclear \
+#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button \ \
+#set text(font: "Times New Roman")
 
 ==== Rationale & Priority:
 This improves reliability and avoids user confusion when the classifier is uncertain. It adds transparency and helps maintain users' trust, though it’s not part of the minimum viable product’s core requirements. This links to Professor Cristea's goal on ensuring that we have a working minimum viable product, so instead of trying to process unclear images and potentially delivering incorrect results, by merely asking the user again, we can reduce that uncertainty and provide a working, and useful end result to the user while they are within the museum.
-==== Priority: Should Have.
+
+==== Priority: #text(fill: red)[Should Have]
 
 === Feature 3: Recommendations for related artefacts
 _User Story_: As a visitor, I want the app to recommend a few other artefacts similar to the one I scanned, so I can explore more of the museum based on what I like.
@@ -142,14 +144,15 @@ BR4: #text(fill: orange)[Feature:] AI Awareness Message \
 #h(2.0cm) #text(fill: blue)[Then] the AI label should only appear on screens that display AI-generated results \ \
 #h(2.0cm) #text(fill: blue)[And] the information panel should remain accessible through the same info icon wherever the label appears \ \
 
-
+#set text("Times New Roman")
 ==== Rationale & Priority:
 This feature is important for supporting our client’s objective of encouraging discussion about artificial intelligence within her museum workshops. It must be taken into account that this feature is not important to our technical operation of the recommender system, which we are developing, but I still believe it is useful for achieving the wider goals of this project. With the use of a subtle label, as mentioned in BR4.1, and a clickable information icon, as eluded to in BR4.2, it emphasises our focus on transparency and explicitly provides users with the knowledge that artificial intelligence was utilised. Furthermore, this aligns with Professor Warwick’s aim of critical conversation and discussion on the wider role of AI in culture and in the workshop attendees’ lives.
-==== Priority: Should Have. \ \
+
+==== Priority: #text(fill: red)[Should Have]
 
 === Feature 5: Artefact Location Guidance
 _User Story_: As a visitor, I want to know where the recommended artefacts are located so that I can find them in the museum.
-
+#set text(font: "Ubuntu Mono")
 BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 #h(0.8cm) BR5.1 #text(fill: blue)[Scenario:] Displaying basic location information \
 #h(2.0cm) #text(fill: blue)[Given] a recommended artefact is on display \
@@ -164,9 +167,12 @@ BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 #h(2.0cm) #text(fill: blue)[Then] the app should display a message saying “Location unavailable” \
 #h(2.0cm) #text(fill: blue)[And] the app should allow the user to continue browsing other artefacts \ \
 
+
 ==== Rationale & Priority:
-By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of these artefacts, as mentioned in BR5.1, we can increase the time they spend in the museum, learning and interacting with AI. This again encourages conversations about the benefits of AI experienced by users, thereby helping our client, Professor Warwick, show her attendees the visible effects of AI, rather than merely informing them about it. \ \ Providing location information about each recommended artefact supports one of the main goals of the application, which is helping visitors navigate the museum more effectively and encouraging them to explore artefacts that match their interests. Showing the gallery or room where an artefact is located, as stated in BR5.1, makes the recommendations more actionable and increases the likelihood that visitors will continue engaging with the museum’s collection.
-==== Priority: Should Have \ \
+By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of these artefacts, as mentioned in *BR5.1*, we can increase the time they spend in the museum, learning and interacting with AI. This again encourages conversations about the benefits of AI experienced by users, thereby helping our client, Professor Warwick, show her attendees the visible effects of AI, rather than merely informing them about it. \ \ Providing location information about each recommended artefact supports one of the main goals of the application, which is helping visitors navigate the museum more effectively and encouraging them to explore artefacts that match their interests. Showing the gallery or room where an artefact is located, as stated in *BR5.1*, makes the recommendations more actionable and increases the likelihood that visitors will continue engaging with the museum’s collection.
+
+
+==== Priority: #text(fill: red)[Should Have (core display)] / #text(fill: red)[Could Have (advanced navigation)] \ \
 
 === Feature 8: Manual Artefact Search 
 _User Story_: As a visitor, I want to be able to search for artefacts by their name or identifier so that I can still access information and recommendations when image recognition fails.
