@@ -263,7 +263,44 @@ This feature provides an alternative for situations where image recognition does
 
 
 // Text colour: Change `Could Have` to different colour
- 
+
+
+
+
+
+=== Feature 9: Save for Later
+
+_User Story_: As a visitor, I want to save artefacts I find interesting so that I can view them again later during my museum visit, especially if the recommended artefact is in another section of the building.
+
+
+#set text(font: "Ubuntu Mono")
+BR9: #text(fill: orange)[Feature:] Save for later
+
+#h(0.8cm)BR9.1 #text(fill: blue)[Scenario:] Saving an artefact to view later \
+#h(2.0cm) #text(fill: blue)[Given] the user is viewing an artefact’s details \
+#h(2.0cm) #text(fill: blue)[When] the user taps the “Save or later” button \
+#h(2.0cm) #text(fill: blue)[Then] the artefact should be added to the user’s saved-for-later list \
+#h(2.0cm) #text(fill: blue)[Abd] the app should confirm that it has been saved \ \
+
+#h(0.8cm) BR9.2 #text(fill: blue)[Scenario:]  Viewing the saved-for-later list \
+#h(2.0cm) #text(fill: blue)[Given] the user has saved one or more artefacts \
+#h(2.0cm) #text(fill: blue)[When] the user opens the “Saved items” page/tab \
+#h(2.0cm) #text(fill: blue)[Then] the app should display all artefacts the user has saved \
+#h(2.0cm) #text(fill: blue)[Abd] each item should show its name, image abd location in the museum if available \ \
+
+#h(0.8cm) BR9.3 #text(fill: blue)[Scenario:] Removing an artefact from the saved-for-later list \
+#h(2.0cm) #text(fill: blue)[Given] an artefact is already saved for later \
+#h(2.0cm) #text(fill: blue)[When] the user taps the “Remove” button for that artefact \
+#h(2.0cm) #text(fill: blue)[Then] the app should delete the artefact from the saved-for-later list \
+#h(2.0cm) #text(fill: blue)[Abd] the list should update immediately \
+
+#set text(font: "Times New Roman")
+==== Rationale & Priority:
+With this feature, we help visitors make their time in the museum more efficient. By saving an artefact to view later (BR9.1), they can better plan their route through the museum without having to backtrack. Many recommended artefacts may be located in different rooms or floors, and users may not want to interrupt their current visit path. This aligns with Professor Cristea’s goal of increasing the accessibility of our app. Through this, we can better help our users have a positive experience of the museum without it being a physically gruelling experience. This is especially useful for older visitors or workshop participants who want to revisit specific items at the end of their tour.
+
+==== Priority: #text(fill: red)[Could Have]
+
+
 == Summary of Priorities
 #set table(
     stroke: 0.2pt,
