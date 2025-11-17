@@ -163,48 +163,38 @@ BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of these artefacts, as mentioned in BR5.1, we can increase the time they spend in the museum, learning and interacting with AI. This again encourages conversations about the benefits of AI experienced by users, thereby helping our client, Professor Warwick, show her attendees the visible effects of AI, rather than merely informing them about it. \ \ Providing location information about each recommended artefact supports one of the main goals of the application, which is helping visitors navigate the museum more effectively and encouraging them to explore artefacts that match their interests. Showing the gallery or room where an artefact is located, as stated in BR5.1, makes the recommendations more actionable and increases the likelihood that visitors will continue engaging with the museum’s collection.
 ==== Priority: Should Have \ \
 
-=== Feature 6: Off-Display Artefact Handling
-_User Story_: As a visitor, I want the app to tell me when a recommended artefact is not currently on display, so I know I cannot see it in person.
+=== Feature 8: Manual Artefact Search 
+_User Story_: As a visitor, I want to be able to search for artefacts by their name or identifier so that I can still access information and recommendations when image recognition fails.
 
-```Gherkin
-BR6: Feature: Off-Display Artefact Handling
-    BR6.1: Scenario: Recommended artefact in storage
-        Given the system selects related artefacts
-        When one of them is marked as “not on display”
-        Then the app should show its image and details
-        And clearly state that it is not currently visible in the museum
+BR8: #text(fill: orange)[Feature:] Artefact Information Display \
+#h(0.8cm) BR8.1 #text(fill: blue)[Scenario:] Show artefact after successful search by name \
+#h(2.0cm) #text(fill: blue)[Given] the user is on the search page \
+#h(2.0cm) #text(fill: blue)[When] the users enter an artefact name in the search field \
+#h(2.0cm) #text(fill: blue)[And] the user selects the search action \
+#h(2.0cm) #text(fill: blue)[When] an artefact matches the searched name \
+#h(2.0cm) #text(fill: blue)[Then] the system should display information about the artefact \ \
 
-    BR6.2: Scenario: All recommended artefacts on display
-        Given the system generates recommendations
-        When all are viewable
-        Then the app should simply display their names and locations normally
+#h(0.8cm) BR8.2 #text(fill: blue)[Scenario:] No match given for the search \
+#h(2.0cm) #text(fill: blue)[Given] the user is on the search page \
+#h(2.0cm) #text(fill: blue)[When] the user enters an artefact name in the search field \
+#h(2.0cm) #text(fill: blue)[And] the user selects the search action \
+#h(2.0cm) #text(fill: blue)[When] no artefact matches the searched name \
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that no related artefacts were found \
+#h(2.0cm) #text(fill: blue)[And] the app should allow the user to search again \ \
 
-```
-==== Rationale & Priority:
-This prevents confusion from the user's perspective when an artefact cannot be found on site, however it does rely on the regularity and accuracy of database updates. This links into Professor Cristea's requirement of wanting a working image-recommender system since we cannot recommend an object that is not there. Furthermore, trust is a key part of an application. Some users may be skeptical about AI, an issue Professor Warwick is tackling through her workshops; she is attempting to delve into the reasons why this stigma of AI exists, especially amongst certain demographics. Therefore, by being transparent, and alerting the user that the product is currently not available, they are able to gain trust in our application, and potentially also begin to feel changing opinions on the field of artificial intelligence.
-==== Priority: Should Have
+#h(0.8cm) BR8.3 #text(fill: blue)[Scenario:] Autocomplete search suggestion \
+#h(2.0cm) #text(fill: blue)[Given] the user is on the search page \
+#h(2.0cm) #text(fill: blue)[When] the user enters an artefact name in the search field \
+#h(2.0cm) #text(fill: blue)[Then] the system should display a dropdown list of suggestions \
+#h(2.0cm) #text(fill: blue)[And] when the user selects an artefact from the suggestions \
+#h(2.0cm) #text(fill: blue)[Then] the system should automatically populate the search field with the artefact name \ \
 
-=== Feature 7: System Reliability and Data Updates
-_User Story_: As a developer or museum staff member, I want the system to stay synchronised with the museum’s public database, so the artefact information and display statuses remain accurate.
-
-```Gherkin
-
-BR7: Feature: System Reliability and Data Updates
-  BR8.1: Scenario: Regular database synchronisation
-    Given the museum database is updated daily
-    When updates occur
-    Then the app should automatically refresh its artefact information
-   BR7.2: Scenario: Temporary data access failure
-        Given the museum’s API is unavailable
-        When the app cannot retrieve data
-        Then it should display the most recent cached data
-        And notify the user that live updates are temporarily unavailable
-
-```
 
 ==== Rationale & Priority:
-We wish to ensure that the data displayed to visitors is correct so reducing and preventing inconsistencies between the app and the museum's internal database is imperative. This will be done utilising the regular database synchronisation between the Adlib and inspire databases. This links to Professor Cristea's goal of having a working, and usable minimum viable product, and for it to be automated and still be used after we have finished developing, we have to find ways to automate this process. Therefore, by using the regular update mechanism, we can also ensure that our application is up to date with the current state of the museum.
-==== Priority: Could Have
+This feature provides an alternative for situations where image recognition does not work as intended. During stakeholder discussions, we identified several conditions under which recognition may fail, including low lighting, unusual camera angles, and artefacts that could be missing from the training dataset. Offering a manual search could help users still access information when the AI model is unable to generate a confident match. \ \ However, despite these potential benefits, this feature has been assigned a Won’t Have priority. Implementing a robust search functionality with autocomplete suggestions, as described in BR8.3, requires significant additional technical work that goes beyond the scope of our minimum viable product. \ \ Additionally, introducing a manual search mechanism would undermine our clients’ primary motivation to encourage visitors to engage with and reflect on the role of artificial intelligence. If users could bypass image recognition entirely through a traditional text-based search, this would reduce their exposure to the AI element and weaken the opportunity for discussion.
+==== Priority: Could Have \ \
+
+
 // Text colour: Change `Could Have` to different colour
  
 == Summary of Priorities
