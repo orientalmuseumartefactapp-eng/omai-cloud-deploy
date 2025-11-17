@@ -39,30 +39,30 @@
   - Has an opinionated development model, so as to minimize ambiguity during development
   Since many in our team, as a result of having taken Programming Black/Gold, have experience with JavaScript for back-end/API development, we narrowed our choices down to JavaScript/TypeScript frameworks. We were left with the following choices:
   - *Express.js*
-    - Pros
+    - #text(fill: green)[Pros]
       - Very minimal and light-weight
       - Team already has experience working with Express.js
       - Well supported and has a wide ecosystem of community supported packages
-    - Cons
+    - #text(fill: red)[Cons]
       - Lack of strong typing - can cause ambiguity as code-base grows
       - Lack of structure and convention - being unopinionated could cause misunderstandings within the team during development (deal breaker)
       - Lacks built-in features such as dependency injection and schema validation
   - *Fastify*
-    - Pros
+    - #text(fill: green)[Pros]
       - Supports strong typing - i.e. TypeScript
       - Is opinionated - has strict technical principles in the framework's development and tends to adhere to a plugin-per-feature model
       - Is incredibly high-performance
-    - Cons
+    - C#text(fill: red)[Cons]
       - Smaller community - makes it harder to get support
       - Steeper learning curve than Express.js
       - Very little documentation/support on rate-limiting and other security features
   - *Nest.js*
-    - Pros
+    - #text(fill: green)[Pros]
       - Has built-in support and documentation for many security features (i.e. rate-limiting, helmet,)
       - Very opinionated and enforces a strict structure and conventions - strictly adheres to MVC (model-view-controller)
       - Enforces strong typing
       - Very easy to set up and create more modules in application - makes development
-    - Cons
+    - #text(fill: red)[Cons]
       - Steeper learning curve than both Express.js and Fastify
       - Has more overhead compared to frameworks like Express.js and Fastify
 
