@@ -17,59 +17,51 @@ As a visitor, I want to take a photo of an artefact so that the system can tell 
 
 #set text(font: "Ubuntu Mono")
 BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
+
 #h(0.8cm) BR1.1 #text(fill: blue)[Scenario:] Opening the camera from the home screen \
 #h(2.0cm) #text(fill: blue)[Given] the user has opened our app \
 #h(2.0cm) #text(fill: blue)[And] the device camera is available to be used by the app \
 #h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)["Scan artefact"] button \
 #h(2.0cm) #text(fill: blue)[Then] the app should open the camera view \
 #h(2.0cm) #text(fill: blue)[And] the user should see a live camera preview \ \
+
 #h(0.8cm) BR1.2 #text(fill: blue)[Scenario:] User exits the camera without taking a photo \
 #h(2.0cm) #text(fill: blue)[Given] the camera interface is open \
 #h(2.0cm) #text(fill: blue)[When] the user taps the “Back” button \
-#h(2.0cm) #text(fill: blue)[Then] the app should return to the home screen \
+#h(2.0cm) #text(fill: blue)[Then] the app should return to the home screen \ \
+
 #h(0.8cm) BR1.3: #text(fill: blue)[Scenario:] Capturing a photo of an artefact \
 #h(2.0cm) #text(fill: blue)[Given] the camera view is open \
-#h(2.0cm) #text(fill: blue)[And] the artefact is visible in the camera preview
-    When the user clicks the capture button
-    Then the app should capture the image
-		And the app should display a preview of the captured image
-    And the app should allow the user to either submit or retake the photo
+#h(2.0cm) #text(fill: blue)[And] the artefact is visible in the camera preview \
+#h(2.0cm) #text(fill: blue)[When] the user clicks the capture button \
+#h(2.0cm) #text(fill: blue)[Then] the app should capture the image \
+#h(2.0cm) #text(fill: blue)[And] the app should display a preview of the captured image \
+#h(2.0cm) #text(fill: blue)[And] the app should allow the user to either submit or retake the photo \ \
+
+#h(0.8cm) BR1.4 #text(fill: blue)[Scenario]: Submitting the confirmed photo for identification \
+#h(2.0cm) #text(fill: blue)[Given] the user has captured a photo \
+#h(2.0cm) #text(fill: blue)[And] the photo preview is displayed \
+#h(2.0cm) #text(fill: blue)[When] the user taps the "Submit photo" button \
+#h(2.0cm) #text(fill: blue)[Then] the app should send the image to the identification service \
+#h(2.0cm) #text(fill: blue)[And] the app should display a loading indicator \
+    
+#h(0.8cm) BR1.5 #text(fill: blue)[Scenario]: User chooses to retake the photo before submission \
+#h(2.0cm) #text(fill: blue)[Given] the user has captured a photo \ 
+#h(2.0cm) #text(fill: blue)[And] the photo preview is displayed \
+#h(2.0cm) #text(fill: blue)[When] the user taps the "Retake photo" button \
+#h(2.0cm) #text(fill: blue)[Then] the app should reopen the camera interface, so the correct artefact can be captured \ \
+    
+#h(0.8cm) BR1.6 #text(fill: blue)[Scenario]: Multiple possible artefacts detected \
+#h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo for identification \
+#h(2.0cm) #text(fill: blue)[When] the system finds several matches with similar confidence scores \
+#h(2.0cm) #text(fill: blue)[Then] the app should display the top three candidates \
+#h(2.0cm) #text(fill: blue)[And] the app should allow the user to select the correct one manually \ \
+
+#set text(font: "Times New Roman")
 
 
-
-
-
-```Gherkin
-    BR1 : Feature: Image Capture and Recognition
-        BR1.1: Scenario: Capturing an image of an artefact
-            Given the user has opened our app
-            And the device camera is available to be used by our app
-            When the user clicks on the camera icon
-            Then the app should open the camera interface
-            And the app should allow the user to capture and upload an image of 
-            the artefact
-
-        BR1.2: Scenario: System identifies artefact with high confidence
-            Given the user opens the app camera
-            When they take a clear photo of an artefact
-            Then the system should identify the arteffact from the database
-            And display its name, image, and a short description
-        BR1.3: Scenario: Multiple possible artefacts detected
-            Given the user submits a photo
-            When the system finds several matches with similar confidence scores
-            Then the app should display the top three candidates
-            And allow the user to select the correct one manually
-        BR1.4: Scenario: Capturing another person accidentally
-            Given the user has opened our app
-            And the device camera is available to be used by our app
-            When the user takes the photo
-            And a person is detected in the frame
-            Then our app should allow the user to retake the photo
-            Then only intended artefact images are uploaded
-            And the user only uploads photos they wish to upload
-    ```
 ==== Rationale & Priority:
-It is fundamental to the core concept of a recommender system. This is the input mechanism in which images are provided to the artificial intelligence models that classify images and find recommendations based on the input. Therefore, for the models to provide recommendations, they require clear input which is why we will offer users the ability to retake images, for example if they did take a photo of another person. They will only upload images which they wish to be uploaded to provide autonomy to the user and increase the accuracy of our data input, to therefore benefit the user as they will get higher quality recommendations as a result.
+This feature is fundamental, because it provides the input that the entire recommender system depends on. The AI models can only identify artefacts and generate meaningful recommendations if they receive a clear and accurate image from the user. By adding a preview screen with “Submit photo” and “Retake photo” buttons as mentioned in BR1.4 and BR1.5, we make sure visitors can control what they upload. This is important because people often take the wrong photo accidentally or do not frame the artefact properly initially. Allowing them to retake the picture before it is sent to the identification service provides autonomy to the user and increases the accuracy of our data input. It therefore benefits the user as they will get higher quality recommendations as a result. 
 
  
 ==== Priority: Must Have.
