@@ -65,8 +65,6 @@
 
   _New Likelihood: ; New Impact:_
 
-  #pagebreak()
-
   #heading(level: 4)[Team Skill Gaps]
   _Likelihood: 4; Impact: 3_
 
