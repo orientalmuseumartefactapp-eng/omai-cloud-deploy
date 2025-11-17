@@ -4,29 +4,30 @@
 #import "requirements_doc_parts/project_development/project_development.typ": project_development
 
 #show: doc => page(
-    // Page Format Settings
-    paper: "a4",
-    margin: (top: 2cm, bottom: 2cm, x: 2.5cm),
-    numbering: none
+  // Page Format Settings
+  paper: "a4",
+  margin: (bottom: 2cm, x: 2.5cm),
+  numbering: none,
+  header: align(center, box([#v(5.0cm) #figure(image("du.svg", width: 11em, fit: "cover"))])),
 )[
-    #cover-page(
-     title: "\nOriental Museum Image-based Recommender",
-     authors: (
-       "Anelise Sumar Congrains, xbfh46",
-       "Emilia M.N. Sams, cmjm15",
-       "Huseyin E. Ozden, tlcj35",
-       "Karrison Thirrupathy, fkfz62",
-       "Malina M. Wyszynska, lztx76",
-       "Yuvraj Gill, nmwc44"
-     ), 
-     date: "November 2025",
-     version-no: "Version 0.0.2",
-    )             
-    #pagebreak()
-    #outline() // Contents page
-    #set page(numbering: "1")
-    #counter(page).update(1) 
-    #introduction
-    #behavioural_requirements
-    #project_development
+  #cover-page(
+    title: "\nOriental Museum Image-based Recommender",
+    authors: (
+      "Anelise Sumar Congrains, xbfh46",
+      "Emilia M.N. Sams, cmjm15",
+      "Huseyin E. Ozden, tlcj35",
+      "Karrison Thirrupathy, fkfz62",
+      "Malina M. Wyszynska, lztx76",
+      "Yuvraj Gill, nmwc44",
+    ),
+    date: "November 2025",
+    version-no: "Version 0.0.2",
+  )
+  #pagebreak()
+  #outline() // Contents page
+  #set page(numbering: "1")
+  #counter(page).update(1)
+  #introduction
+  #behavioural_requirements
+  #project_development
 ]
