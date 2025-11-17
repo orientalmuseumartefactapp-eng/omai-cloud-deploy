@@ -13,7 +13,7 @@ Following the client and stakeholder meetings described in Section 2.1, we trans
 
 === Feature 1: Image Capture and Recognition
 _User Story_:
-As a visitor, I want to take a photo of an artefact so that the system can tell me what it is and show me related information.
+As a museum visitor, I want to take a photo of an artefact so that the app can tell me what it is and show me information about it.
 
 #set text(font: "Ubuntu Mono")
 BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
@@ -43,7 +43,7 @@ BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
 #h(2.0cm) #text(fill: blue)[And] the photo preview is displayed \
 #h(2.0cm) #text(fill: blue)[When] the user taps the "Submit photo" button \
 #h(2.0cm) #text(fill: blue)[Then] the app should send the image to the identification service \
-#h(2.0cm) #text(fill: blue)[And] the app should display a loading indicator \
+#h(2.0cm) #text(fill: blue)[And] the app should display a loading indicator \ \
     
 #h(0.8cm) BR1.5 #text(fill: blue)[Scenario]: User chooses to retake the photo before submission \
 #h(2.0cm) #text(fill: blue)[Given] the user has captured a photo \ 
@@ -67,19 +67,24 @@ This feature is fundamental, because it provides the input that the entire recom
 ==== Priority: Must Have.
 
 === Feature 2: Handling unrecognised or unclear images
+
 _User Story_: As a visitor, I want the app to tell me if my photo cannot be recognised so I can retake it.
-```Gherkin
-    BR2: Feature: Handling unrecognised or unclear images
-        BR2.1: Scenario: Low-confidence identification
-             Given the user takes a photo
-             When no match exceeds a 70% confidence threshold
-             Then the system should display a message suggesting the user retake 
-             the picture
-       BR2.2: Scenario: Photo is unreadable due to poor lighting or blurriness
-            Given the photo is too dark or blurry
-            When the system fails to detect any artefact features
-            Then the app should ask the user to adjust the photo and try again
-```
+
+#set text(font: "Ubuntu Mono")
+BR2: #text(fill: orange)[Feature:] Handling Unrecognised or Poor-Quality Images \
+
+#h(0.8cm) BR2.1 #text(fill: blue)[Scenario]: Low-confidence identification \
+#h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
+#h(2.0cm) #text(fill: blue)[When] no match exceeds a high confidence threshold 
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the artefact could not be confidently recognised
+#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button 
+	
+#h(0.8cm) BR2.2 #text(fill: blue)[Scenario]: Photo is unreadable due to blur or poor lighting
+#h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact
+#h(2.0cm) #text(fill: blue)[When] the identification service fails to extract enough features to recognise the artefact
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the photo is unclear
+#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button
+
 ==== Rationale & Priority:
 This improves reliability and avoids user confusion when the classifier is uncertain. It adds transparency and helps maintain users' trust, though it’s not part of the minimum viable product’s core requirements. This links to Professor Cristea's goal on ensuring that we have a working minimum viable product, so instead of trying to process unclear images and potentially delivering incorrect results, by merely asking the user again, we can reduce that uncertainty and provide a working, and useful end result to the user while they are within the museum.
 ==== Priority: Should Have.
