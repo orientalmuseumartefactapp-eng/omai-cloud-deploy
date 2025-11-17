@@ -85,20 +85,28 @@ This improves reliability and avoids user confusion when the classifier is uncer
 ==== Priority: Should Have.
 
 === Feature 3: Recommendations for related artefacts
-_User Story_: As a visitor, I want the system to recommend a few other artefacts similar to the one I scanned, so I can explore more of the museum.
-```Gherkin
-BR3: Feature: Related Artefact Recommendations
-    BR3.1: Scenario: Generating recommendations
-        Given the artefact has been identified
-        When the system retrieves its metadata and image features
-        Then it should display up to three recommended artefacts
-        And order them by likelihood of visitor interest
-    BR3.2: Scenario: No related artefacts available
-        Given the artefact exists in the database
-        When no similar items meet the similarity threshold
-        Then the app should display a message explaining that no recommendations 
-        were found
-```
+_User Story_: As a visitor, I want the app to recommend a few other artefacts similar to the one I scanned, so I can explore more of the museum based on what I like.
+
+#set text(font: "Ubuntu Mono")
+BR3: #text(fill: orange)[Feature:] Recommendations for Related Artefacts \
+#h(0.8cm) BR3.1 #text(fill: blue)[Scenario:] Showing recommended artefacts after identification \
+#h(2.0cm) #text(fill: blue)[Given] an artefact has been successfully identified \
+#h(2.0cm) #text(fill: blue)[When] the system finds similar artefacts in the dataset \
+#h(2.0cm) #text(fill: blue)[Then] the app should display up to three recommended artefacts \
+#h(2.0cm) #text(fill: blue)[And] each recommendation should include the artefact’s name and image \
+#h(2.0cm) #text(fill: blue)[And] the recommendations should be ordered by relevance \ \
+#h(0.8cm) BR1.2 #text(fill: blue)[Scenario:] User exits the camera without taking a photo \
+#h(2.0cm) #text(fill: blue)[Given] the camera interface is open \
+#h(2.0cm) #text(fill: blue)[When] the user taps the “Back” button \
+#h(2.0cm) #text(fill: blue)[Then] the app should return to the home screen \
+#h(0.8cm) BR1.3: #text(fill: blue)[Scenario:] Capturing a photo of an artefact \
+#h(2.0cm) #text(fill: blue)[Given] the camera view is open \
+#h(2.0cm) #text(fill: blue)[And] the artefact is visible in the camera preview
+    When the user clicks the capture button
+    Then the app should capture the image
+		And the app should display a preview of the captured image
+    And the app should allow the user to either submit or retake the photo
+
 
 ==== Rationale & Priority:
 //Added some stuff from my part
