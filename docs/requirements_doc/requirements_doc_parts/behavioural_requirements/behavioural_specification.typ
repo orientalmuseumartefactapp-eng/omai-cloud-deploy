@@ -112,8 +112,7 @@ BR3: #text(fill: orange)[Feature:] Recommendations for Related Artefacts \
 
 ==== Rationale & Priority:
 //Added some stuff from my part
-Our core feature is providing users with recommendations for related artefacts.
-With this, they can continue to explore artefacts which interest them and ensure that the time they spend in the museum is best spent on finding artefacts they love. As a result, this directly addresses both clients’ objectives: AI demonstration and engagement. Furthermore, for the additional goal of education and increasing awareness of artificial intelligence and its potential benefits, this feature is essential in providing a live showcase on how it can be used to benefit the user’s life, increasing their knowledge and enriching their experience in a novel way.
+Showing up to three relevant recommendations, as described in *BR3.1*, directly supports both clients’ aims of demonstrating AI in practice and increasing visitor engagement with the museum’s collection. This feature is core to our application, as the main purpose of identifying an artefact is to provide users with more recommendations for what to explore next. The additional behaviours in *BR3.2* and *BR3.3* ensure the feature remains clear and useful, even when no recommendations are available or when users want to learn more about a suggested artefact.
 
 ==== Priority: Must Have.
 
