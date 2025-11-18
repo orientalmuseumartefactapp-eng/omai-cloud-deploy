@@ -239,7 +239,7 @@ BR6: #text(fill: orange)[Feature:] Camera Guidance and Optional Auto-Capture \
 Our user demographic consists mainly of elderly individuals; this was proven by the market research we conducted through surveys and speaking with employees at the Oriental Museum. Hence, we need to ensure that we clearly provide the users instructions on how to take the photos to allow for proper recognition. This was suggested in *BR6.1*. This links to our client’s objective of increasing convenience for the user and creating a seamless experience for them. 
 
 Although this feature could improve the user experience, it has been given a Won’t Have priority. It requires additional technical work, such as live camera analysis and stability detection, which goes beyond the scope of our minimum viable product. It is a feature that may be considered in the future, but will not be implemented in this version of the system.
-==== Priority: #text(fill: red)[Should Have]
+==== Priority: #text(fill: red)[Won't Have]
 
 === Feature 7: Artefact Information Display
 _User Story_: As a visitor, I want to view clear and concise information about any identified or recommended artefact in the app so that I can learn more about it during my museum visit. 
@@ -362,11 +362,9 @@ This feature provides an alternative for situations where image recognition does
         [3], [Handling of Unclear/Unrecognised Images], [Should Have],
         [4], [Educational AI Awareness Message], [Should Have],
         [5], [Artefact Location Guidance], [Should Have],
-        [6], [Camera Guidance], [Should Have],
-        [7],  [Advanced Navigation], [Could Have],
-        [8], [Artefact Information Display], [Could Have],
-        // [9], [Save for Later], [Could Have],
-        [9], [Manual Artefact Search], [Won't Have],
+        [6], [Artefact Information Display], [Could Have],
+        [7], [Manual Artefact Search], [Won't Have],
+        [8], [Camera Guidance], [Won't Have],
         
 
 

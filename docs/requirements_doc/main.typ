@@ -3,15 +3,30 @@
 #import "requirements_doc_parts/behavioural_requirements/behavioural_requirements.typ": behavioural_requirements
 #import "requirements_doc_parts/project_development/project_development.typ": project_development
 
+#set rect(
+  width: 100%,
+  height: 100%,
+  inset: 4pt,
+)
 #show: doc => page(
   // Page Format Settings
   paper: "a4",
-  margin: (bottom: 2cm, x: 2.5cm),
+  margin: (bottom: 20mm, top: 20mm),
   numbering: none,
-  header: align(center, box([
-    #move(dy: 10pt)[
-        #figure(image("du.svg", width: 11em, fit: "cover"))]
-])),
+  header: context {
+    let current = counter(page).get().at(0)
+  
+  if current > 1  [ // PAGES OF WRITING
+    #align(right, box([
+      #move(dy: 10pt)[
+        #figure(image("du.svg", width: 9em, fit: "cover"))]
+    ]))
+  ]  else [
+    #align(center, box([
+    #move(dy: 15pt)[
+        #figure(image("du.svg", width: 11em, fit: "cover"))]]))
+  ]
+}
 )[
   #cover-page(
     title: "\nOriental Museum Image-based Recommender",
