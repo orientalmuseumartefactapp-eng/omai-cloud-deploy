@@ -92,7 +92,7 @@
     - the front-end mobile application
     - the application programming interface (API) responsible for controlling the flow of information within the system
     - two separate AI models - one which identifies the image being taken by the client and one which generates recommendations based on the image that is identified.
-    - The database that is used by the Durham Collections website, as well as a local database that is stores data on the location in which the artefacts in display are located as well as data similar to that on the Durham Collections website
+    - the database that is used by the Durham Collections website, as well as a local database that is stores data on the location in which the artefacts in display are located as well as data similar to that on the Durham Collections website
   ]
   #overview
 

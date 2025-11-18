@@ -27,6 +27,13 @@
     version-no: "Version 0.0.2",
   )
   #pagebreak()
+  #show outline.entry.where(
+        level: 1
+    ): set block(above: 1.2em, below: 0.5em) 
+  #show outline.entry.where(
+        level: 1
+    ): set text(size: 14pt)
+
   #outline(depth: 3) // Contents page
   #set page(numbering: "1")
   #counter(page).update(1)
