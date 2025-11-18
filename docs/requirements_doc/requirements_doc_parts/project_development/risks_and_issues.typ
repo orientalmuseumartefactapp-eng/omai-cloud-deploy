@@ -36,8 +36,6 @@
     } else if (x > 0) and (y > 1) { red },
   )
 
-  #heading(level: 3)[#link("https://github.com/DurhamARC/OrientARC")[OrientARC]]
-
   #heading(level: 4)[Data Quality & Bias]
   _Likelihood: 4; Impact: 5_
 
