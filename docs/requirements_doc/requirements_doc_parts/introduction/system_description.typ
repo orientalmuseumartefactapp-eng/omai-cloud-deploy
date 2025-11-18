@@ -2,7 +2,7 @@
 #show link: underline
 
 #let fig = [
-  #figure(image("system_redesign.png", scaling: "smooth", fit: "contain"), caption: "Proposed architecture of System")
+  #figure(image("system_redesign.png", scaling: "smooth", fit: "contain"), caption: "Proposed architecture of system")
 ]
 
 #let overview = [

@@ -8,7 +8,7 @@
   paper: "a4",
   margin: (bottom: 2cm, x: 2.5cm),
   numbering: none,
-  header: align(center, box([#v(5.0cm) #figure(image("du.svg", width: 11em, fit: "cover"))])),
+  header: align(center, box([#v(10.0cm) #figure(image("du.svg", width: 11em, fit: "cover"))])),
 )[
   #cover-page(
     title: "\nOriental Museum Image-based Recommender",
@@ -24,7 +24,7 @@
     version-no: "Version 0.0.2",
   )
   #pagebreak()
-  #outline() // Contents page
+  #outline(depth: 3) // Contents page
   #set page(numbering: "1")
   #counter(page).update(1)
   #introduction
