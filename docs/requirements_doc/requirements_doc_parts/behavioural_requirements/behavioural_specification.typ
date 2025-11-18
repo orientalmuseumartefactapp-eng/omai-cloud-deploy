@@ -144,7 +144,7 @@ BR4: #text(fill: orange)[Feature:] AI Awareness Message \
 #h(2.0cm) #text(fill: blue)[Then] the AI label should only appear on screens that display AI-generated results \ \
 #h(2.0cm) #text(fill: blue)[And] the information panel should remain accessible through the same info icon wherever the label appears \ \
 
-#set text("Times New Roman")
+#set text(font: "Times New Roman")
 ==== Rationale & Priority:
 This feature is important for supporting our client’s objective of encouraging discussion about artificial intelligence within her museum workshops. It must be taken into account that this feature is not important to our technical operation of the recommender system, which we are developing, but I still believe it is useful for achieving the wider goals of this project. With the use of a subtle label, as mentioned in BR4.1, and a clickable information icon, as eluded to in BR4.2, it emphasises our focus on transparency and explicitly provides users with the knowledge that artificial intelligence was utilised. Furthermore, this aligns with Professor Warwick’s aim of critical conversation and discussion on the wider role of AI in culture and in the workshop attendees’ lives.
 
@@ -152,7 +152,6 @@ This feature is important for supporting our client’s objective of encouraging
 
 === Feature 5: Artefact Location Guidance
 _User Story_: As a visitor, I want to know where the recommended artefacts are located so that I can find them in the museum.
-<<<<<<< HEAD
 #set text(font: "Ubuntu Mono")
 BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 #h(0.8cm) BR5.1 #text(fill: blue)[Scenario:] Displaying basic location information \
@@ -167,16 +166,67 @@ BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 #h(2.0cm) #text(fill: blue)[When] the user views the artefact’s details \
 #h(2.0cm) #text(fill: blue)[Then] the app should display a message saying “Location unavailable” \
 #h(2.0cm) #text(fill: blue)[And] the app should allow the user to continue browsing other artefacts \ \
-=======
->>>>>>> 4b78e57 (Section 7 and 6 added)
-
+#set text(font: "Times New Roman")
 
 ==== Rationale & Priority:
 By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of these artefacts, as mentioned in *BR5.1*, we can increase the time they spend in the museum, learning and interacting with AI. This again encourages conversations about the benefits of AI experienced by users, thereby helping our client, Professor Warwick, show her attendees the visible effects of AI, rather than merely informing them about it. \ \ Providing location information about each recommended artefact supports one of the main goals of the application, which is helping visitors navigate the museum more effectively and encouraging them to explore artefacts that match their interests. Showing the gallery or room where an artefact is located, as stated in *BR5.1*, makes the recommendations more actionable and increases the likelihood that visitors will continue engaging with the museum’s collection.
 
 
-<<<<<<< HEAD
 ==== Priority: #text(fill: red)[Should Have (core display)] / #text(fill: red)[Could Have (advanced navigation)] \ \
+
+=== Feature 6: Camera Guidance and Optional Auto-Capture
+_User Story_: As a visitor, I want the app to guide me when taking a photo and, optionally, capture it automatically so that it’s easy to scan an artefact correctly.
+
+#set text(font: "Ubuntu Mono")
+BR6: #text(fill: orange)[Feature:] Camera Guidance and Optional Auto-Capture \
+
+#h(0.8cm) BR6.1 #text(fill: blue)[Scenario]: Showing framing guidance to the user \
+#h(2.0cm) #text(fill: blue)[Given] the camera view is open \ 
+#h(2.0cm) #text(fill: blue)[When] the artefact is not fully within the suggested frame \
+#h(2.0cm) #text(fill: blue)[Then] the app should display simple guidance such as "Move closer" or "Centre the artefact" \
+#h(2.0cm) #text(fill: blue)[And] the guidance should disappear once the artefact is well framed \ \
+
+#h(0.8cm) BR6.2 #text(fill: blue)[Scenario]: Automatic capture when the artefact is stable and in focus \
+#h(2.0cm) #text(fill: blue)[And] the artefact is centred and stable in the camera view \
+#h(2.0cm) #text(fill: blue)[When] the system detects that the image quality is sufficient \
+#h(2.0cm) #text(fill: blue)[Then] the app should capture the image without requiring the user to press the capture button \
+#h(2.0cm) #text(fill: blue)[And] the app should clearly indicate that the picture has been taken \ \
+
+#h(0.8cm) BR6.3 #text(fill: blue)[Scenario]: Switching between manual and automatic capture modes \
+#h(2.0cm) #text(fill: blue)[Given] the user is viewing the camera screen \
+#h(2.0cm) #text(fill: blue)[When] the user toggles between "Manual" and "Automatic" capture modes \
+#h(2.0cm) #text(fill: blue)[Then] the app should switch to the selected mode \
+#h(2.0cm) #text(fill: blue)[And] the app should remember the user’s choice for the current session \ \
+#set text(font: "Times New Roman")
+
+==== Rationale & Priority:
+Our user demographic consists mainly of elderly individuals; this was proven by the market research we conducted through surveys and speaking with employees at the Oriental Museum. Hence, we need to ensure that we clearly provide the users instructions on how to take the photos to allow for proper recognition. This was suggested in BR6.1. This links to our client’s objective of increasing convenience for the user and creating a seamless experience for them. 
+
+Although this feature could improve the user experience, it has been given a Won’t Have priority. It requires additional technical work, such as live camera analysis and stability detection, which goes beyond the scope of our minimum viable product. It is a feature that may be considered in the future, but will not be implemented in this version of the system.
+==== Priority: #text(fill: red)[Should Have]
+
+=== Feature 7: Artefact Information Display
+_User Story_: As a visitor, I want to view clear and concise information about any identified or recommended artefact in the app so that I can learn more about it during my museum visit. 
+
+#set text(font: "Ubuntu Mono")
+BR7: #text(fill: orange)[Feature:] Artefact Information Display
+
+#h(0.8cm) BR7.1 #text(fill: blue)[Scenario:] Displaying full artefact details \
+#h(2.0cm) #text(fill: blue)[Given] the user selects an identified or recommended artefact \
+#h(2.0cm) #text(fill: blue)[When] the artefact details screen is displayed \
+#h(2.0cm) #text(fill: blue)[Then] the app should show the artefact’s name \
+#h(2.0cm) #text(fill: blue)[And] the app should show an image of the artefact \
+#h(2.0cm) #text(fill: blue)[And] the app should show more information about the artefact \ \
+ 
+#h(0.8cm) BR7.2 #text(fill: blue)[Scenario:] Returning from the artefact details screen \
+#h(2.0cm) #text(fill: blue)[Given] the user is viewing the artefact details screen \
+#h(2.0cm) #text(fill: blue)[When] they tap the “Back” button \ 
+#h(2.0cm) #text(fill: blue)[Then] the app should return to the previous screen \
+#h(2.0cm) #text(fill: blue)[And] the previous state, for example a recommendation list, should remain unchanged \ \
+#set text(font: "Times New Roman")
+==== Rationale & Priority:
+The Oriental Museum’s main goal is to foster learning of various histories, and our app should seamlessly align with that. By displaying information about the artefact (BR7.1), users can gain valuable contextual information, which deepens their understanding of recommended artefacts. This feature also directly supports both clients’ objectives by making the artefacts more accessible and stimulates further enquiry into AI’s role in learning. Due to the importance of this feature, and how intrinsically linked it is to our clients’ aims and objectives, this feature is categorised as a Must Have feature, especially because this app is an extension of the museum, thus, it is vital that we follow their ethos of inspiring intellectual curiosity.
+==== Priority: #text(fill: red)[Could Have] \ \
 
 === Feature 8: Manual Artefact Search 
 _User Story_: As a visitor, I want to be able to search for artefacts by their name or identifier so that I can still access information and recommendations when image recognition fails.
@@ -207,66 +257,11 @@ BR8: #text(fill: orange)[Feature:] Artefact Information Display \
 
 ==== Rationale & Priority:
 This feature provides an alternative for situations where image recognition does not work as intended. During stakeholder discussions, we identified several conditions under which recognition may fail, including low lighting, unusual camera angles, and artefacts that could be missing from the training dataset. Offering a manual search could help users still access information when the AI model is unable to generate a confident match. \ \ However, despite these potential benefits, this feature has been assigned a Won’t Have priority. Implementing a robust search functionality with autocomplete suggestions, as described in BR8.3, requires significant additional technical work that goes beyond the scope of our minimum viable product. \ \ Additionally, introducing a manual search mechanism would undermine our clients’ primary motivation to encourage visitors to engage with and reflect on the role of artificial intelligence. If users could bypass image recognition entirely through a traditional text-based search, this would reduce their exposure to the AI element and weaken the opportunity for discussion.
-==== Priority: Could Have \ \
+==== Priority: #text(fill: red)[Could Have] \ \
 
 
-=======
-==== Priority: #text(fill: red)[Should Have (core display)] / #text(fill: red)[Could Have (advanced navigation)] \ 
 
-=== Feature 6: Camera Guidance and Optional Auto-Capture
-_User Story_: As a visitor, I want the app to guide me when taking a photo and, optionally, capture it automatically so that it’s easy to scan an artefact correctly.
 
-#set text(font: "Ubuntu Mono")
-BR6: #text(fill: orange)[Feature:] Camera Guidance and Optional Auto-Capture \
-
-#h(0.8cm) BR6.1 #text(fill: blue)[Scenario]: Showing framing guidance to the user \
-    #h(2.0cm) #text(fill: blue)[Given] the camera view is open \ 
-    #h(2.0cm) #text(fill: blue)[When] the artefact is not fully within the suggested frame \
-    #h(2.0cm) #text(fill: blue)[Then] the app should display simple guidance such as "Move closer" or "Centre the artefact" \
-    #h(2.0cm) #text(fill: blue)[And] the guidance should disappear once the artefact is well framed \ \
-
-#h(0.8cm) BR6.2 #text(fill: blue)[Scenario]: Automatic capture when the artefact is stable and in focus \
-    #h(2.0cm) #text(fill: blue)[And] the artefact is centred and stable in the camera view \
-    #h(2.0cm) #text(fill: blue)[When] the system detects that the image quality is sufficient \
-    #h(2.0cm) #text(fill: blue)[Then] the app should capture the image without requiring the user to press the capture button \
-    #h(2.0cm) #text(fill: blue)[And] the app should clearly indicate that the picture has been taken \ \
-
-#h(0.8cm) BR6.3 #text(fill: blue)[Scenario]: Switching between manual and automatic capture modes \
-    #h(2.0cm) #text(fill: blue)[Given] the user is viewing the camera screen \
-    #h(2.0cm) #text(fill: blue)[When] the user toggles between "Manual" and "Automatic" capture modes \
-    #h(2.0cm) #text(fill: blue)[Then] the app should switch to the selected mode \
-    #h(2.0cm) #text(fill: blue)[And] the app should remember the user’s choice for the current session \ \
-#set text(font: "Times New Roman")
-
-==== Rationale & Priority:
-Our user demographic consists mainly of elderly individuals; this was proven by the market research we conducted through surveys and speaking with employees at the Oriental Museum. Hence, we need to ensure that we clearly provide the users instructions on how to take the photos to allow for proper recognition. This was suggested in BR6.1. This links to our client’s objective of increasing convenience for the user and creating a seamless experience for them. 
-
-Although this feature could improve the user experience, it has been given a Won’t Have priority. It requires additional technical work, such as live camera analysis and stability detection, which goes beyond the scope of our minimum viable product. It is a feature that may be considered in the future, but will not be implemented in this version of the system.
-==== Priority: #text(fill: red)[Should Have]
-
-=== Feature 7: Artefact Information Display
-_User Story_: As a visitor, I want to view clear and concise information about any identified or recommended artefact in the app so that I can learn more about it during my museum visit. 
-
-#set text(font: "Ubuntu Mono")
-BR7: #text(fill: orange)[Feature:] Artefact Information Display
-
-#h(0.8cm) BR7.1 #text(fill: blue)[Scenario:] Displaying full artefact details \
-#h(2.0cm) #text(fill: blue)[Given] the user selects an identified or recommended artefact \
-#h(2.0cm) #text(fill: blue)[When] the artefact details screen is displayed \
-#h(2.0cm) #text(fill: blue)[Then] the app should show the artefact’s name \
-#h(2.0cm) #text(fill: blue)[And] the app should show an image of the artefact \
-#h(2.0cm) #text(fill: blue)[And] the app should show more information about the artefact \ \
- 
-#h(0.8cm) BR7.2 #text(fill: blue)[Scenario:] Returning from the artefact details screen \
-#h(2.0cm) #text(fill: blue)[Given] the user is viewing the artefact details screen \
-#h(2.0cm) #text(fill: blue)[When] they tap the “Back” button \ 
-#h(2.0cm) #text(fill: blue)[Then] the app should return to the previous screen \
-#h(2.0cm) #text(fill: blue)[And] the previous state, for example a recommendation list, should remain unchanged \ \
-#set text(font: "Times New Roman")
-==== Rationale & Priority:
-The Oriental Museum’s main goal is to foster learning of various histories, and our app should seamlessly align with that. By displaying information about the artefact (BR7.1), users can gain valuable contextual information, which deepens their understanding of recommended artefacts. This feature also directly supports both clients’ objectives by making the artefacts more accessible and stimulates further enquiry into AI’s role in learning. Due to the importance of this feature, and how intrinsically linked it is to our clients’ aims and objectives, this feature is categorised as a Must Have feature, especially because this app is an extension of the museum, thus, it is vital that we follow their ethos of inspiring intellectual curiosity.
-==== Priority: #text(fill: red)[Could Have]
->>>>>>> 4b78e57 (Section 7 and 6 added)
 // Text colour: Change `Could Have` to different colour
  
 == Summary of Priorities
