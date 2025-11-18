@@ -47,8 +47,13 @@ BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
 #h(0.8cm) BR1.5 #text(fill: blue)[Scenario]: User chooses to retake the photo before submission \
 #h(2.0cm) #text(fill: blue)[Given] the user has captured a photo \ 
 #h(2.0cm) #text(fill: blue)[And] the photo preview is displayed \
-#h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)["Retake photo"] button \
-#h(2.0cm) #text(fill: blue)[Then] the app should reopen the camera interface, so the correct artefact can be captured \ 
+#h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)["Retake photo"] button
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] +
+     " the app should reopen the camera interface, so the correct artefact can be captured",
+) 
     
 #h(0.8cm) BR1.6 #text(fill: blue)[Scenario]: Multiple possible artefacts detected \
 #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo for identification \
@@ -70,13 +75,27 @@ BR2: #text(fill: orange)[Feature:] Handling Unrecognised or Poor-Quality Images 
 #h(0.8cm) BR2.1 #text(fill: blue)[Scenario]: Low-confidence identification \
 #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
 #h(2.0cm) #text(fill: blue)[When] no match exceeds a high confidence threshold \ 
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the artefact could not be confidently recognised \
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then]+
+    " the app should display a message explaining that the artefact could not be confidently recognised",
+)
 #h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button  \ 
 
 #h(0.8cm) BR2.2 #text(fill: blue)[Scenario]: Photo is unreadable due to blur or poor lighting \
 #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
-#h(2.0cm) #text(fill: blue)[When] the identification service fails to extract enough features to recognise the artefact \
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that the photo is unclear \
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[When] +
+    " the identification service fails to extract enough features to recognise the artefact"
+) 
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the app should display a message explaining that the photo is unclear",
+)
 #h(2.0cm) #text(fill: blue)[And] the app should display a #text(fill: green)[“Retake photo”] button \ 
 #set text(font: "Times New Roman")
 
@@ -100,21 +119,29 @@ BR3: #text(fill: orange)[Feature:] Recommendations for Related Artefacts \
 #h(0.8cm) BR3.2 #text(fill: blue)[Scenario:] No related artefacts available \
 #h(2.0cm) #text(fill: blue)[Given] an artefact has been successfully identified \
 #h(2.0cm) #text(fill: blue)[When] no artefacts meet the similarity threshold \
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that no related artefacts were found \
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] +
+     " the app should display a message explaining that no related artefacts were found",
+    )
 #h(2.0cm) #text(fill: blue)[And] the app should allow the user to return to the home screen \
 
 #h(0.8cm) BR3.3 #text(fill: blue)[Scenario:] User selects a recommended artefact for more details \
 #h(2.0cm) #text(fill: blue)[Given] the app is displaying a list of recommended artefacts \
 #h(2.0cm) #text(fill: blue)[When] the user taps on a recommended artefact \
 #h(2.0cm) #text(fill: blue)[Then] the app should display a detailed view for that artefact \
-#h(2.0cm) #text(fill: blue)[And] the detailed view should show its description and location information if available \ 
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[And] + " the detailed view should show its description and location information if available"
+) 
 #set text(font: "Times New Roman")
 ==== Rationale & Priority:
 //Added some stuff from my part
 Showing up to three relevant recommendations, as described in *BR3.1*, directly supports both clients’ aims of demonstrating AI in practice and increasing visitor engagement with the museum’s collection. This feature is core to our application, as the main purpose of identifying an artefact is to provide users with more recommendations for what to explore next. The additional behaviours in *BR3.2* and *BR3.3* ensure the feature remains clear and useful, even when no recommendations are available or when users want to learn more about a suggested artefact.
 
-==== Priority: #text(fill: red)[Must Have] \ \
-
+==== Priority: #text(fill: red)[Must Have] \ 
 === Feature 4: AI Awareness Message
 _User Story_: As a workshop participant, I want the app to clearly state that it uses artificial intelligence so that I can reflect on how AI influences the identification and recommendations. \
 #set text(font: "Ubuntu Mono")
@@ -122,19 +149,37 @@ BR4: #text(fill: orange)[Feature:] AI Awareness Message \
 #h(0.8cm) BR4.1 #text(fill: blue)[Scenario:] Displaying an AI label when recommendations are shown \
 #h(2.0cm) #text(fill: blue)[Given] the user is viewing recommended artefacts \
 #h(2.0cm) #text(fill: blue)[When] the recommendations are displayed \
-#h(2.0cm) #text(fill: blue)[Then] the app should show a small, non-intrusive label indicating that the recommendations were generated using AI \ 
-
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then]+ " the app should show a small, non-intrusive label indicating that the recommendations were generated using AI",
+)
 #h(0.8cm) BR4.2 #text(fill: blue)[Scenario:] Providing more information through an information icon \
 #h(2.0cm) #text(fill: blue)[Given] the AI label is visible on the recommendations screen \
 #h(2.0cm) #text(fill: blue)[When] the user taps the information icon next to the label \
-#h(2.0cm) #text(fill: blue)[Then] the app should display a brief explanation of how AI is used to identify artefacts and generate recommendations \ 
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the app should display a brief explanation of how AI is used to identify artefacts and generate recommendations"
+)
 #h(2.0cm) #text(fill: blue)[And] the explanation should appear in a non-disruptive panel \ 
-
-#h(0.8cm) BR4.3 #text(fill: blue)[Scenario:] Keeping AI information accessible without interrupting the user \
+#block(
+    inset: (left: 0.8cm),
+    spacing: 0.6em, 
+    "BR4.3 " + text(fill: blue)[Scenario:] + " Accessible AI information with no user interruption",
+)
 #h(2.0cm) #text(fill: blue)[Given] the user navigates away from the recommendations screen \
 #h(2.0cm) #text(fill: blue)[When] they view other parts of the app \
-#h(2.0cm) #text(fill: blue)[Then] the AI label should only appear on screens that display AI-generated results \ 
-#h(2.0cm) #text(fill: blue)[And] the information panel should remain accessible through the same info icon wherever the label appears \ \
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the AI label should only appear on screens that display AI-generated results",
+) 
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[And] + " the information panel should remain accessible through the same info icon wherever the label appears",
+)
 
 #set text(font: "Times New Roman")
 ==== Rationale & Priority:
@@ -142,7 +187,7 @@ This feature is important for supporting our client’s objective of encouraging
 
 ==== Priority: #text(fill: red)[Should Have] \ 
 === Feature 5: Artefact Location Guidance
-_User Story_: As a visitor, I want to know where the recommended artefacts are located so that I can find them in the museum.
+_User Story_: As a visitor, I want to know where the recommended artefacts are located so that I can find them in the museum. \
 #set text(font: "Ubuntu Mono")
 BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 #h(0.8cm) BR5.1 #text(fill: blue)[Scenario:] Displaying basic location information \
@@ -155,7 +200,7 @@ BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 #h(2.0cm) #text(fill: blue)[Given] the artefact exists in the museum’s collection \
 #h(2.0cm) #text(fill: blue)[And] there is no valid location data for that artefac \
 #h(2.0cm) #text(fill: blue)[When] the user views the artefact’s details \
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message saying “Location unavailable” \
+#h(2.0cm) #text(fill: blue)[Then] the app should display a message saying #text(fill: green)[“Location unavailable”] \
 #h(2.0cm) #text(fill: blue)[And] the app should allow the user to continue browsing other artefacts \ 
 #set text(font: "Times New Roman")
 
@@ -171,12 +216,21 @@ BR6: #text(fill: orange)[Feature:] Camera Guidance and Optional Auto-Capture \
 #h(0.8cm) BR6.1 #text(fill: blue)[Scenario]: Showing framing guidance to the user \
 #h(2.0cm) #text(fill: blue)[Given] the camera view is open \ 
 #h(2.0cm) #text(fill: blue)[When] the artefact is not fully within the suggested frame \
-#h(2.0cm) #text(fill: blue)[Then] the app should display simple guidance such as #text(fill: green)["Move closer"] or #text(fill: green)["Centre the artefact"] \
-#h(2.0cm) #text(fill: blue)[And] the guidance should disappear once the artefact is well framed \ 
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the app should display simple guidance such as " + text(fill: green)["Move closer"] + " or "  + text(fill: green)["Centre the artefact"],
+)
+#h(2.0cm) #text(fill: blue)[And] the guidance should disappear once the artefact is well framed \
+
 #h(0.8cm) BR6.2 #text(fill: blue)[Scenario]: Automatic capture when the artefact is stable and in focus \
 #h(2.0cm) #text(fill: blue)[And] the artefact is centred and stable in the camera view \
 #h(2.0cm) #text(fill: blue)[When] the system detects that the image quality is sufficient \
-#h(2.0cm) #text(fill: blue)[Then] the app should capture the image without requiring the user to press the capture button \
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the app should capture the image without requiring the user to press the capture button",
+) 
 #h(2.0cm) #text(fill: blue)[And] the app should clearly indicate that the picture has been taken \ 
 #h(0.8cm) BR6.3 #text(fill: blue)[Scenario]: Switching between manual and automatic capture modes \
 #h(2.0cm) #text(fill: blue)[Given] the user is viewing the camera screen \
@@ -228,7 +282,11 @@ BR8: #text(fill: orange)[Feature:] Artefact Information Display \
 #h(2.0cm) #text(fill: blue)[When] the user enters an artefact name in the search field \
 #h(2.0cm) #text(fill: blue)[And] the user selects the search action \
 #h(2.0cm) #text(fill: blue)[When] no artefact matches the searched name \
-#h(2.0cm) #text(fill: blue)[Then] the app should display a message explaining that no related artefacts were found \
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the app should display a message explaining that no related artefacts were found",
+)
 #h(2.0cm) #text(fill: blue)[And] the app should allow the user to search again \ 
 
 #h(0.8cm) BR8.3 #text(fill: blue)[Scenario:] Autocomplete search suggestion \
@@ -236,8 +294,11 @@ BR8: #text(fill: orange)[Feature:] Artefact Information Display \
 #h(2.0cm) #text(fill: blue)[When] the user enters an artefact name in the search field \
 #h(2.0cm) #text(fill: blue)[Then] the system should display a dropdown list of suggestions \
 #h(2.0cm) #text(fill: blue)[And] when the user selects an artefact from the suggestions \
-#h(2.0cm) #text(fill: blue)[Then] the system should automatically populate the search field with the artefact name
-
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[Then] + " the system should automatically populate the search field with the artefact name",
+)
 #set text(font: "Times New Roman")
 
 ==== Rationale & Priority:
