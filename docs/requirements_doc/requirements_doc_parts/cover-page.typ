@@ -1,24 +1,25 @@
 #let cover-page(title: "", authors: (), group-number: 26, date: none, version-no: none) = [
+  #let authors = (
+    "Anelise Sumar Congrains, xbfh46",
+      "Emilia M.N. Sams, cmjm15",
+      "Huseyin E. Ozden, tlcj35",
+      "Karrison Thirrupathy, fkfz62",
+      "Malina M. Wyszynska, lztx76",
+      "Yuvraj Gill, nmwc44",
+      )
+  
   #align(center)[
     #v(2cm)
-    #text(size: 24pt, weight: "bold")[Requirements Document for #title]
+    #text(size: 24pt, weight: "bold")[Requirements Document for \ Oriental Museum Image-based Recommender]
     #v(0.5cm)
     #for author in authors [
       #text(size: 12pt)[#author]
       #v(0.3cm)
     ]
-    #if group-number != none [
         #v(0.5cm)
-        #text(size: 11pt)[Group #group-number]
-    ]
+        #text(size: 11pt)[Group 26]
     #v(1.5cm)
-    #if date != none [
       #text(size: 11pt, style: "italic")[#date]
-    ]
-    #v(1.5cm)
-    #if version-no != none [
-        #text(size: 11pt, style: "italic")[#version-no]
-    ]
   ]
 ]
 

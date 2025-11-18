@@ -1,4 +1,3 @@
-#import "./requirements_doc_parts/cover-page.typ": cover-page
 #import "requirements_doc_parts/introduction/introduction.typ": introduction
 #import "requirements_doc_parts/behavioural_requirements/behavioural_requirements.typ": behavioural_requirements
 #import "requirements_doc_parts/project_development/project_development.typ": project_development
@@ -28,27 +27,35 @@
   ]
 }
 )[
-  #cover-page(
-    title: "\nOriental Museum Image-based Recommender",
-    authors: (
-      "Anelise Sumar Congrains, xbfh46",
+  #let authors = (
+    "Anelise Sumar Congrains, xbfh46",
       "Emilia M.N. Sams, cmjm15",
       "Huseyin E. Ozden, tlcj35",
       "Karrison Thirrupathy, fkfz62",
       "Malina M. Wyszynska, lztx76",
       "Yuvraj Gill, nmwc44",
-    ),
-    date: "November 2025",
-    version-no: "Version 0.0.2",
-  )
-  #pagebreak()
+      )
+ 
+  #align(center)[
+    #v(0.7cm)
+    #text(size: 24pt, weight: "bold")[Requirements Document for \ Oriental Museum Image-based Recommender] 
+    #v(0.01cm)
+    #for author in authors [
+      #text(size: 12pt)[#author]
+      #v(0.05cm)
+    ]
+        #v(0.06cm)
+        #text(size: 11pt)[Group 26]
+        #v(0.2cm)
+      #text(size: 11pt, style: "italic")[Wednesday 19th November 2025]
+  ]
+  
   #show outline.entry.where(
         level: 1
-    ): set block(above: 1.2em, below: 0.5em) 
+    ): set block(above: 0.7em, below: 0.3em) 
   #show outline.entry.where(
         level: 1
-    ): set text(size: 14pt)
-
+    ): set text(size: 12pt)
   #outline(depth: 3) // Contents page
   #set page(numbering: "1")
   #counter(page).update(1)
