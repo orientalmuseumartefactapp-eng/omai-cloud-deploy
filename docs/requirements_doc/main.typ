@@ -8,7 +8,10 @@
   paper: "a4",
   margin: (bottom: 2cm, x: 2.5cm),
   numbering: none,
-  header: align(center, box([#v(10.0cm) #figure(image("du.svg", width: 11em, fit: "cover"))])),
+  header: align(center, box([
+    #move(dy: 10pt)[
+        #figure(image("du.svg", width: 11em, fit: "cover"))]
+])),
 )[
   #cover-page(
     title: "\nOriental Museum Image-based Recommender",
