@@ -7,7 +7,7 @@
   // Describes the purpose of the system you are proposing
   // Describes the structure of the remainder of the document.
   // -----------------------------------------------------------------------------------------------------------------------------------------------
-   This project aims to develop an image-based recommendation tool designed to enhance the experience of the visitors at the Oriental Museum. The core purpose of the proposed system is to allow visitors to take a photograph of an artefact that interests them, after which the system will guide them towards related objects they might enjoy.
+   This project aims to develop an image-based recommendation tool designed to enhance the experience of the visitors at the Oriental Museum. Our proposed system should allow visitors to take a photograph of an artefact that interests them, after which the system will guide them towards related objects they might enjoy.
 
     Our primary clients are Professor Alexandra Cristea from the Department of Computer Science and Professor Claire Warwick, Professor of Digital Humanities from the Department of English Studies. This project represents a significant cross-disciplinary collaboration that also involves key institutional stakeholders, including the Oriental Museum, represented by Helen Armstrong, and Advanced Research Computing (ARC), represented by Samantha. The primary goal of our client is to develop a prototype AI-based system that enhances museum engagement through personalised recommendations. While the motivation behind the project extends beyond the technical outcome, it is part of a broader initiative to generate conversation on the wider usage of artificial intelligence within the local Durham community. 
 

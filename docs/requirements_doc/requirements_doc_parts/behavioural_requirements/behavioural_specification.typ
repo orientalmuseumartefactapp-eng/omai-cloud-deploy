@@ -150,7 +150,7 @@ BR4: #text(fill: orange)[Feature:] AI Awareness Message \
     inset: (left: 2.0cm),
     spacing: 0.6em,
     text(fill: blue)[Then]+ " the app should show a small, non-intrusive label indicating that the recommendations were generated using AI",
-)
+) 
 #h(0.8cm) BR4.2 #text(fill: blue)[Scenario:] Providing more information through an information icon \
 #h(2.0cm) #text(fill: blue)[Given] the AI label is visible on the recommendations screen \
 #h(2.0cm) #text(fill: blue)[When] the user taps the information icon next to the label \
@@ -158,7 +158,7 @@ BR4: #text(fill: orange)[Feature:] AI Awareness Message \
     inset: (left: 2.0cm),
     spacing: 0.6em,
     text(fill: blue)[Then] + " the app should display a brief explanation of how AI is used to identify artefacts and generate recommendations"
-)
+) 
 #h(2.0cm) #text(fill: blue)[And] the explanation should appear in a non-disruptive panel \ 
 #block(
     inset: (left: 0.8cm),
@@ -203,8 +203,7 @@ BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
 
 ==== Rationale & Priority:
 By displaying location, we can add another dimension to our app. One of the aims of our applications is to maximise the time users spend in the museum interacting with the artefacts. By directly guiding them to the locations of these artefacts, as mentioned in *BR5.1*, we can increase the time they spend in the museum, learning and interacting with AI. This again encourages conversations about the benefits of AI experienced by users, thereby helping our client, Professor Warwick, show her attendees the visible effects of AI, rather than merely informing them about it. \ \ Providing location information about each recommended artefact supports one of the main goals of the application, which is helping visitors navigate the museum more effectively and encouraging them to explore artefacts that match their interests. Showing the gallery or room where an artefact is located, as stated in *BR5.1*, makes the recommendations more actionable and increases the likelihood that visitors will continue engaging with the museum’s collection.
-==== Priority: #text(fill: red)[Should Have (core display)] / #text(fill: red)[Could Have (advanced navigation)] \ 
-
+==== Priority: #text(fill: red)[Should Have (core display)] \ 
 === Feature 6: Camera Guidance and Optional Auto-Capture
 _User Story_: As a visitor, I want the app to guide me when taking a photo and, optionally, capture it automatically so that it’s easy to scan an artefact correctly.
 
@@ -255,7 +254,7 @@ BR7: #text(fill: orange)[Feature:] Artefact Information Display \
  
 #h(0.8cm) BR7.2 #text(fill: blue)[Scenario:] Returning from the artefact details screen \
 #h(2.0cm) #text(fill: blue)[Given] the user is viewing the artefact details screen \
-#h(2.0cm) #text(fill: blue)[When] they tap the “Back” button \ 
+#h(2.0cm) #text(fill: blue)[When] they tap the #text(fill: green)[“Back”] button \ 
 #h(2.0cm) #text(fill: blue)[Then] the app should return to the previous screen \
 #block(
     inset: (left: 2.0cm),
