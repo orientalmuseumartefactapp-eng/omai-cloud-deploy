@@ -26,7 +26,7 @@ BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
 
 #h(0.8cm) BR1.2 #text(fill: blue)[Scenario:] User exits the camera without taking a photo \
 #h(2.0cm) #text(fill: blue)[Given] the camera interface is open \
-#h(2.0cm) #text(fill: blue)[When] the user taps the “Back” button \
+#h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)[“Back”] button \
 #h(2.0cm) #text(fill: blue)[Then] the app should return to the home screen \
 
 #h(0.8cm) BR1.3 #text(fill: blue)[Scenario:] Capturing a photo of an artefact \
@@ -62,14 +62,11 @@ BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
 #h(2.0cm) #text(fill: blue)[And] the app should allow the user to select the correct one manually \ 
 #set text(font: "Times New Roman")
 ==== Rationale & Priority:
-This feature is fundamental, because it provides the input that the entire recommender system depends on. The AI models can only identify artefacts and generate meaningful recommendations if they receive a clear and accurate image from the user. By adding a preview screen with “Submit photo” and “Retake photo” buttons as mentioned in *BR1.4* and *BR1.5*, we make sure visitors can control what they upload. This is important because people often take the wrong photo accidentally or do not frame the artefact properly initially. Allowing them to retake the picture before it is sent to the identification service provides autonomy to the user and increases the accuracy of our data input. It therefore benefits the user as they will get higher quality recommendations as a result. 
-
- 
+This feature is fundamental, because it provides the input that the entire recommender system depends on, aiding our client's goal of a working implementation. The AI models can only identify artefacts and generate meaningful recommendations if they receive a clear and accurate image from the user. By adding a preview screen with “Submit photo” and “Retake photo” buttons as mentioned in *BR1.4* and *BR1.5*, we make sure visitors can control what they upload. This is important because people often take the wrong photo accidentally or do not frame the artefact properly initially. Allowing them to retake the picture before it is sent to the identification service provides autonomy to the user and increases the accuracy of our data input. It therefore benefits the user as they will get higher quality recommendations as a result. 
 ==== Priority: #text(fill: red)[Must Have]
 
 === Feature 2: Handling unrecognised or unclear images
 _User Story_: As a visitor, I want the app to tell me if my photo cannot be recognised so I can retake it.
-
 #set text(font: "Ubuntu Mono")
 BR2: #text(fill: orange)[Feature:] Handling Unrecognised or Poor-Quality Images \
 #h(0.8cm) BR2.1 #text(fill: blue)[Scenario]: Low-confidence identification \
@@ -81,7 +78,7 @@ BR2: #text(fill: orange)[Feature:] Handling Unrecognised or Poor-Quality Images 
     text(fill: blue)[Then]+
     " the app should display a message explaining that the artefact could not be confidently recognised",
 )
-#h(2.0cm) #text(fill: blue)[And] the app should display a “Retake photo” button  \ 
+#h(2.0cm) #text(fill: blue)[And] the app should display a #text(fill: green)[“Retake photo”] button  \ 
 
 #h(0.8cm) BR2.2 #text(fill: blue)[Scenario]: Photo is unreadable due to blur or poor lighting \
 #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
@@ -260,7 +257,11 @@ BR7: #text(fill: orange)[Feature:] Artefact Information Display \
 #h(2.0cm) #text(fill: blue)[Given] the user is viewing the artefact details screen \
 #h(2.0cm) #text(fill: blue)[When] they tap the “Back” button \ 
 #h(2.0cm) #text(fill: blue)[Then] the app should return to the previous screen \
-#h(2.0cm) #text(fill: blue)[And] the previous state, for example a recommendation list, should remain unchanged \ 
+#block(
+    inset: (left: 2.0cm),
+    spacing: 0.6em,
+    text(fill: blue)[And] + " the previous state, for example a recommendation list, should remain unchanged",
+) 
 #set text(font: "Times New Roman")
 ==== Rationale & Priority:
 The Oriental Museum’s main goal is to foster learning of various histories, and our app should seamlessly align with that. By displaying information about the artefact (*BR7.1*), users can gain valuable contextual information, which deepens their understanding of recommended artefacts. This feature also directly supports both clients’ objectives by making the artefacts more accessible and stimulates further enquiry into AI’s role in learning. Due to the importance of this feature, and how intrinsically linked it is to our clients’ aims and objectives, this feature is categorised as a Must Have feature, especially because this app is an extension of the museum, thus, it is vital that we follow their ethos of inspiring intellectual curiosity.
