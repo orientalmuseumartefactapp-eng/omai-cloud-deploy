@@ -43,8 +43,7 @@
 
   Mitigation: *Perform extensive data auditing and cleansing* before model training. Implement *fairness metrics* and *bias detection tools* (e.g., using AIF360) to monitor and adjust model outputs, and use *data augmentation* techniques to balance underrepresented categories.
 
-  _New Likelihood: 2; New Impact: 3_
-  ---
+  _New Likelihood: 2; New Impact: 3_ \
   #heading(level: 4)[Technical Integration]
   _Likelihood: 3; Impact: 4_
 
