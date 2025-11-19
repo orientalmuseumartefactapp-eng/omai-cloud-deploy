@@ -7,35 +7,6 @@
   // Provides a clear and plausible prioritisation of risks identified
   // Offers a plausible and relevant mitigation strategy for the risks identified
   // -----------------------------------------------------------------------------------------------------------------------------------------------
-  For our risk assessment, we will be using the following 5x5 risk matrix:
-
-  #table(
-    columns: (1fr, auto, auto, auto, auto, auto),
-    align: (
-      center,
-      center,
-      center,
-      center,
-      center,
-      center,
-    ),
-    inset: 1em,
-    table.header([], table.cell(colspan: 5, [Impact])),
-    [Likelihood], [Insignificant (1)], [Minor (2)], [Moderate (3)], [Major (4)], [Critical (5)],
-    [Certain (5)], [], [], [], [], [],
-    [Likely (4)], [], [], [R4], [], [ R1 ],
-    [Possible (3)], [], [], [], [ R2, R5, R6 ], [R3],
-    [Unlikely (2)], [], [R4', R5'], [R1'], [], [],
-    [Rare (1)], [R6'], [R2', R3'], [], [], [],
-    fill: (x, y) => if (x == 5) and (y == 2) {
-      rgb("#8b0000")
-    } else if (x == y - 1 or x - y + 1 == 1) and x > 0 and y > 1 {
-      yellow
-    } else if (x < y) and x > 0 and y > 1 {
-      green
-    } else if (x > 0) and (y > 1) { red },
-  )
-
   #heading(level: 4)[Data Quality & Bias (R1)]
   _Likelihood: 4; Impact: 5; Score 20_
 
@@ -84,6 +55,37 @@
   Mitigation: *Establish clear, measurable, and mutually agreed-upon "success metrics"* that blend technical performance (accuracy) with curatorial goals (e.g., exhibit diversity). Conduct *weekly demo and feedback sessions* with key stakeholders to ensure continuous alignment.
 
   _New Likelihood: 1; New Impact: 1; New Score: 1_
+
+  #pagebreak()
+
+  The following risk matrix can be used to visualise the various risks described above.
+
+  #table(
+    columns: (1fr, auto, auto, auto, auto, auto),
+    align: (
+      center,
+      center,
+      center,
+      center,
+      center,
+      center,
+    ),
+    inset: 1em,
+    table.header([], table.cell(colspan: 5, [Impact])),
+    [Likelihood], [Insignificant (1)], [Minor (2)], [Moderate (3)], [Major (4)], [Critical (5)],
+    [Certain (5)], [], [], [], [], [],
+    [Likely (4)], [], [], [R4], [], [ R1 ],
+    [Possible (3)], [], [], [], [ R2, R5, R6 ], [R3],
+    [Unlikely (2)], [], [R4', R5'], [R1'], [], [],
+    [Rare (1)], [R6'], [R2', R3'], [], [], [],
+    fill: (x, y) => if (x == 5) and (y == 2) {
+      rgb("#8b0000")
+    } else if (x == y - 1 or x - y + 1 == 1) and x > 0 and y > 1 {
+      yellow
+    } else if (x < y) and x > 0 and y > 1 {
+      green
+    } else if (x > 0) and (y > 1) { red },
+  )
 ]
 
 #risks_and_issues
