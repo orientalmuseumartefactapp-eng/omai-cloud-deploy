@@ -52,8 +52,7 @@
 
   Mitigation: Establish a *clear API and data contract* with the museum's database team early in the project. Develop *integration tests and a staging environment* that precisely mimics the production database setup to identify and fix issues before deployment.
 
-  _New Likelihood: 1; New Impact: 2_
-  ---
+  _New Likelihood: 1; New Impact: 2_ \
   #heading(level: 4)[Ethical & Privacy Concerns]
   _Likelihood: 3; Impact: 5_
 
@@ -61,8 +60,7 @@
 
   Mitigation: Implement a *"privacy-by-design"* approach. *Minimize data collection* to only what is strictly necessary (e.g., use aggregated or anonymized data, utilising the K-anonymity model). Ensure *explicit user consent* is obtained for any tracking and *strictly adhere to GDPR/data protection regulations.*
 
-  _New Likelihood: 1; New Impact: 2_
-  ---
+  _New Likelihood: 1; New Impact: 2_ \
   #heading(level: 4)[Team Skill Gaps]
   _Likelihood: 4; Impact: 3_
 
@@ -70,8 +68,7 @@
 
   Mitigation: Invest in *targeted external consultation or upskilling workshops* for the team on specific ML techniques (e.g., recommender systems). *Prioritise the use of established, well-documented ML frameworks* (like scikit-learn or TensorFlow Lite) for faster development and easier maintenance.
 
-  _New Likelihood: 2; New Impact: 2_
-  ---
+  _New Likelihood: 2; New Impact: 2_ \
   #heading(level: 4)[Model Drift & Maintenance]
   _Likelihood: 3; Impact: 4_
 
@@ -79,8 +76,7 @@
 
   Mitigation: Implement an *automated monitoring system* for model performance metrics (e.g., recommendation accuracy) in production. Schedule *regular model retraining* (e.g., monthly) using the latest data, and set up a *clear rollback plan* in case a new model version performs poorly.
 
-  _New Likelihood: 2; New Impact: 2_
-  ---
+  _New Likelihood: 2; New Impact: 2_ \
   #heading(level: 4)[Stakeholder Misalignment]
   _Likelihood: 3; Impact: 4_
 
