@@ -1,4 +1,4 @@
-#import "how_specifications_were_arrived_at.typ": how_specifications_were_arrived_at 
+#import "how_specifications_were_arrived_at.typ": how_specifications_were_arrived_at
 #import "behavioural_specification.typ": behavioural_specification
 
 #let behavioural_requirements = [
