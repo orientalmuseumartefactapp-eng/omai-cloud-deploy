@@ -11,7 +11,7 @@
   // Just start writing here
 
   === 2.1.1 Overview
-  To gather the requirements for this project, we had to acknowledge the differing points of focus of each of our two clients. Both share the same overall goal of developing our image-based recommendation software, but within that process they had different priorities which we had to recognise. Professor Cristea, being a Computer Science professor, had her main goal of utilising novel ways of artificial intelligence to build our recommender model, whereas Professor Warwick, being a Digital Humanities professor, wished to use our software as the platform to encourage discussion about artificial intelligence in her workshops and among museum visitors.
+  To gather the requirements for this project, we had to acknowledge the differing points of focus of each of our two clients. Both share the same overall goal of developing our image-based recommendation software, but within that process, they had different priorities which we had to recognise. Professor Cristea, being a Computer Science professor, had her main goal of utilising novel ways of artificial intelligence to build our recommender model, whereas Professor Warwick, being a Digital Humanities professor, wished to use our software as the platform to encourage discussion about artificial intelligence in her workshops and among museum visitors.
 
   === 2.1.2 Information Gathering Process
   Before the first meeting we prepared a plethora of points to discuss with each stakeholder. We did this to gain greater clarity over our clients' ideal vision and work alongside them in order to transform their idea into a functioning reality, through the implementation of structured requirements.
