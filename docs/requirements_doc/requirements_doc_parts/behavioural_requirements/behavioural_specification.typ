@@ -17,19 +17,19 @@
 
   #set text(font: "Ubuntu Mono")
   BR1: #text(fill: orange)[Feature:] Image Capture and Recognition \
-  #h(0.8cm) BR1.1 #text(fill: blue)[Scenario:] Opening the camera from the home screen \
+  #h(0.8cm) BR1.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Opening the camera from the home screen \
   #h(2.0cm) #text(fill: blue)[Given] the user has opened our app \
   #h(2.0cm) #text(fill: blue)[And] the device camera is available to be used by the app \
   #h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)["Scan artefact"] button \
   #h(2.0cm) #text(fill: blue)[Then] the app should open the camera view \
   #h(2.0cm) #text(fill: blue)[And] the user should see a live camera preview \
 
-  #h(0.8cm) BR1.2 #text(fill: blue)[Scenario:] User exits the camera without taking a photo \
+  #h(0.8cm) BR1.2 #text(fill: rgb("#ff0fa3"))[Scenario:] User exits the camera without taking a photo \
   #h(2.0cm) #text(fill: blue)[Given] the camera interface is open \
   #h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)[“Back”] button \
   #h(2.0cm) #text(fill: blue)[Then] the app should return to the home screen \
 
-  #h(0.8cm) BR1.3 #text(fill: blue)[Scenario:] Capturing a photo of an artefact \
+  #h(0.8cm) BR1.3 #text(fill: rgb("#ff0fa3"))[Scenario:] Capturing a photo of an artefact \
   #h(2.0cm) #text(fill: blue)[Given] the camera view is open \
   #h(2.0cm) #text(fill: blue)[And] the artefact is visible in the camera preview \
   #h(2.0cm) #text(fill: blue)[When] the user clicks the capture button \
@@ -37,14 +37,14 @@
   #h(2.0cm) #text(fill: blue)[And] the app should display a preview of the captured image \
   #h(2.0cm) #text(fill: blue)[And] the app should allow the user to either submit or retake the photo \
 
-  #h(0.8cm) BR1.4 #text(fill: blue)[Scenario]: Submitting the confirmed photo for identification \
+  #h(0.8cm) BR1.4 #text(fill: rgb("#ff0fa3"))[Scenario:] Submitting the confirmed photo for identification \
   #h(2.0cm) #text(fill: blue)[Given] the user has captured a photo \
   #h(2.0cm) #text(fill: blue)[And] the photo preview is displayed \
   #h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)["Submit photo"] button \
   #h(2.0cm) #text(fill: blue)[Then] the app should send the image to the identification service \
   #h(2.0cm) #text(fill: blue)[And] the app should display a loading indicator \
 
-  #h(0.8cm) BR1.5 #text(fill: blue)[Scenario]: User chooses to retake the photo before submission \
+  #h(0.8cm) BR1.5 #text(fill: rgb("#ff0fa3"))[Scenario:] User chooses to retake the photo before submission \
   #h(2.0cm) #text(fill: blue)[Given] the user has captured a photo \
   #h(2.0cm) #text(fill: blue)[And] the photo preview is displayed \
   #h(2.0cm) #text(fill: blue)[When] the user taps the #text(fill: green)["Retake photo"] button
@@ -54,7 +54,7 @@
     text(fill: blue)[Then] + " the app should reopen the camera interface, so the correct artefact can be captured",
   )
 
-  #h(0.8cm) BR1.6 #text(fill: blue)[Scenario]: Multiple possible artefacts detected \
+  #h(0.8cm) BR1.6 #text(fill: rgb("#ff0fa3"))[Scenario:] Multiple possible artefacts detected \
   #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo for identification \
   #h(2.0cm) #text(fill: blue)[When] the system finds several matches with similar confidence scores \
   #h(2.0cm) #text(fill: blue)[Then] the app should display the top three candidates \
@@ -68,7 +68,7 @@
   _User Story_: As a visitor, I want the app to tell me if my photo cannot be recognised so I can retake it.
   #set text(font: "Ubuntu Mono")
   BR2: #text(fill: orange)[Feature:] Handling Unrecognised or Poor-Quality Images \
-  #h(0.8cm) BR2.1 #text(fill: blue)[Scenario]: Low-confidence identification \
+  #h(0.8cm) BR2.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Low-confidence identification \
   #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
   #h(2.0cm) #text(fill: blue)[When] no match exceeds a high confidence threshold \
   #block(
@@ -79,7 +79,7 @@
   )
   #h(2.0cm) #text(fill: blue)[And] the app should display a #text(fill: green)[“Retake photo”] button  \
 
-  #h(0.8cm) BR2.2 #text(fill: blue)[Scenario]: Photo is unreadable due to blur or poor lighting \
+  #h(0.8cm) BR2.2 #text(fill: rgb("#ff0fa3"))[Scenario:] Photo is unreadable due to blur or poor lighting \
   #h(2.0cm) #text(fill: blue)[Given] the user has submitted a photo of an artefact \
   #block(
     inset: (left: 2.0cm),
@@ -104,14 +104,14 @@
 
   #set text(font: "Ubuntu Mono")
   BR3: #text(fill: orange)[Feature:] Recommendations for Related Artefacts \
-  #h(0.8cm) BR3.1 #text(fill: blue)[Scenario:] Showing recommended artefacts after identification \
+  #h(0.8cm) BR3.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Showing recommended artefacts after identification \
   #h(2.0cm) #text(fill: blue)[Given] an artefact has been successfully identified \
   #h(2.0cm) #text(fill: blue)[When] the system finds similar artefacts in the dataset \
   #h(2.0cm) #text(fill: blue)[Then] the app should display up to three recommended artefacts \
   #h(2.0cm) #text(fill: blue)[And] each recommendation should include the artefact’s name and image \
   #h(2.0cm) #text(fill: blue)[And] the recommendations should be ordered by relevance \
 
-  #h(0.8cm) BR3.2 #text(fill: blue)[Scenario:] No related artefacts available \
+  #h(0.8cm) BR3.2 #text(fill: rgb("#ff0fa3"))[Scenario:] No related artefacts available \
   #h(2.0cm) #text(fill: blue)[Given] an artefact has been successfully identified \
   #h(2.0cm) #text(fill: blue)[When] no artefacts meet the similarity threshold \
   #block(
@@ -121,7 +121,7 @@
   )
   #h(2.0cm) #text(fill: blue)[And] the app should allow the user to return to the home screen \
 
-  #h(0.8cm) BR3.3 #text(fill: blue)[Scenario:] User selects a recommended artefact for more details \
+  #h(0.8cm) BR3.3 #text(fill: rgb("#ff0fa3"))[Scenario:] User selects a recommended artefact for more details \
   #h(2.0cm) #text(fill: blue)[Given] the app is displaying a list of recommended artefacts \
   #h(2.0cm) #text(fill: blue)[When] the user taps on a recommended artefact \
   #h(2.0cm) #text(fill: blue)[Then] the app should display a detailed view for that artefact \
@@ -140,7 +140,7 @@
   _User Story_: As a workshop participant, I want the app to clearly state that it uses artificial intelligence so that I can reflect on how AI influences the identification and recommendations. \
   #set text(font: "Ubuntu Mono")
   BR4: #text(fill: orange)[Feature:] AI Awareness Message \
-  #h(0.8cm) BR4.1 #text(fill: blue)[Scenario:] Displaying an AI label when recommendations are shown \
+  #h(0.8cm) BR4.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Displaying an AI label when recommendations are shown \
   #h(2.0cm) #text(fill: blue)[Given] the user is viewing recommended artefacts \
   #h(2.0cm) #text(fill: blue)[When] the recommendations are displayed \
   #block(
@@ -149,7 +149,7 @@
     text(fill: blue)[Then]
       + " the app should show a small, non-intrusive label indicating that the recommendations were generated using AI",
   )
-  #h(0.8cm) BR4.2 #text(fill: blue)[Scenario:] Providing more information through an information icon \
+  #h(0.8cm) BR4.2 #text(fill: rgb("#ff0fa3"))[Scenario:] Providing more information through an information icon \
   #h(2.0cm) #text(fill: blue)[Given] the AI label is visible on the recommendations screen \
   #h(2.0cm) #text(fill: blue)[When] the user taps the information icon next to the label \
   #block(
@@ -162,7 +162,7 @@
   #block(
     inset: (left: 0.8cm),
     spacing: 0.6em,
-    "BR4.3 " + text(fill: blue)[Scenario:] + " Accessible AI information with no user interruption",
+    "BR4.3 " + text(fill: rgb("#ff0fa3"))[Scenario:] + " Accessible AI information with no user interruption",
   )
   #h(2.0cm) #text(fill: blue)[Given] the user navigates away from the recommendations screen \
   #h(2.0cm) #text(fill: blue)[When] they view other parts of the app \
@@ -187,13 +187,13 @@
   _User Story_: As a visitor, I want to know where the recommended artefacts are located so that I can find them in the museum. \
   #set text(font: "Ubuntu Mono")
   BR5: #text(fill: orange)[Feature:] Artefact Location Guidance \
-  #h(0.8cm) BR5.1 #text(fill: blue)[Scenario:] Displaying basic location information \
+  #h(0.8cm) BR5.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Displaying basic location information \
   #h(2.0cm) #text(fill: blue)[Given] a recommended artefact is on display \
   #h(2.0cm) #text(fill: blue)[And] valid display location data is available \
   #h(2.0cm) #text(fill: blue)[When] the user views the artefact’s details \
   #h(2.0cm) #text(fill: blue)[Then] the app should display the exhibition area that it's located in \
 
-  #h(0.8cm) BR5.2 #text(fill: blue)[Scenario:] Location data is unavailable \
+  #h(0.8cm) BR5.2 #text(fill: rgb("#ff0fa3"))[Scenario:] Location data is unavailable \
   #h(2.0cm) #text(fill: blue)[Given] the artefact exists in the museum’s collection \
   #h(2.0cm) #text(fill: blue)[And] there is no valid location data for that artefac \
   #h(2.0cm) #text(fill: blue)[When] the user views the artefact’s details \
@@ -209,7 +209,7 @@
 
   #set text(font: "Ubuntu Mono")
   BR6: #text(fill: orange)[Feature:] Camera Guidance and Optional Auto-Capture \
-  #h(0.8cm) BR6.1 #text(fill: blue)[Scenario]: Showing framing guidance to the user \
+  #h(0.8cm) BR6.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Showing framing guidance to the user \
   #h(2.0cm) #text(fill: blue)[Given] the camera view is open \
   #h(2.0cm) #text(fill: blue)[When] the artefact is not fully within the suggested frame \
   #block(
@@ -223,7 +223,7 @@
   )
   #h(2.0cm) #text(fill: blue)[And] the guidance should disappear once the artefact is well framed \
 
-  #h(0.8cm) BR6.2 #text(fill: blue)[Scenario]: Automatic capture when the artefact is stable and in focus \
+  #h(0.8cm) BR6.2 #text(fill: rgb("#ff0fa3"))[Scenario:] Automatic capture when the artefact is stable and in focus \
   #h(2.0cm) #text(fill: blue)[And] the artefact is centred and stable in the camera view \
   #h(2.0cm) #text(fill: blue)[When] the system detects that the image quality is sufficient \
   #block(
@@ -232,7 +232,7 @@
     text(fill: blue)[Then] + " the app should capture the image without requiring the user to press the capture button",
   )
   #h(2.0cm) #text(fill: blue)[And] the app should clearly indicate that the picture has been taken \
-  #h(0.8cm) BR6.3 #text(fill: blue)[Scenario]: Switching between manual and automatic capture modes \
+  #h(0.8cm) BR6.3 #text(fill: rgb("#ff0fa3"))[Scenario:] Switching between manual and automatic capture modes \
   #h(2.0cm) #text(fill: blue)[Given] the user is viewing the camera screen \
   #h(2.0cm) #text(fill: blue)[When] the user toggles between #text(fill: green)["Manual"] and #text(fill: green)["Automatic"] capture modes \
   #h(2.0cm) #text(fill: blue)[Then] the app should switch to the selected mode \
@@ -249,14 +249,14 @@
 
   #set text(font: "Ubuntu Mono")
   BR7: #text(fill: orange)[Feature:] Artefact Information Display \
-  #h(0.8cm) BR7.1 #text(fill: blue)[Scenario:] Displaying full artefact details \
+  #h(0.8cm) BR7.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Displaying full artefact details \
   #h(2.0cm) #text(fill: blue)[Given] the user selects an identified or recommended artefact \
   #h(2.0cm) #text(fill: blue)[When] the artefact details screen is displayed \
   #h(2.0cm) #text(fill: blue)[Then] the app should show the artefact’s name \
   #h(2.0cm) #text(fill: blue)[And] the app should show an image of the artefact \
   #h(2.0cm) #text(fill: blue)[And] the app should show more information about the artefact \
 
-  #h(0.8cm) BR7.2 #text(fill: blue)[Scenario:] Returning from the artefact details screen \
+  #h(0.8cm) BR7.2 #text(fill: rgb("#ff0fa3"))[Scenario:] Returning from the artefact details screen \
   #h(2.0cm) #text(fill: blue)[Given] the user is viewing the artefact details screen \
   #h(2.0cm) #text(fill: blue)[When] they tap the #text(fill: green)[“Back”] button \
   #h(2.0cm) #text(fill: blue)[Then] the app should return to the previous screen \
@@ -274,14 +274,14 @@
   _User Story_: As a visitor, I want to be able to search for artefacts by their name or identifier so that I can still access information and recommendations when image recognition fails. \
   #set text(font: "Ubuntu Mono")
   BR8: #text(fill: orange)[Feature:] Artefact Information Display \
-  #h(0.8cm) BR8.1 #text(fill: blue)[Scenario:] Show artefact after successful search by name \
+  #h(0.8cm) BR8.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Show artefact after successful search by name \
   #h(2.0cm) #text(fill: blue)[Given] the user is on the search page \
   #h(2.0cm) #text(fill: blue)[When] the users enter an artefact name in the search field \
   #h(2.0cm) #text(fill: blue)[And] the user selects the search action \
   #h(2.0cm) #text(fill: blue)[When] an artefact matches the searched name \
   #h(2.0cm) #text(fill: blue)[Then] the system should display information about the artefact \
 
-  #h(0.8cm) BR8.2 #text(fill: blue)[Scenario:] No match given for the search \
+  #h(0.8cm) BR8.2 #text(fill: rgb("#ff0fa3"))[Scenario:] No match given for the search \
   #h(2.0cm) #text(fill: blue)[Given] the user is on the search page \
   #h(2.0cm) #text(fill: blue)[When] the user enters an artefact name in the search field \
   #h(2.0cm) #text(fill: blue)[And] the user selects the search action \
@@ -293,7 +293,7 @@
   )
   #h(2.0cm) #text(fill: blue)[And] the app should allow the user to search again \
 
-  #h(0.8cm) BR8.3 #text(fill: blue)[Scenario:] Autocomplete search suggestion \
+  #h(0.8cm) BR8.3 #text(fill: rgb("#ff0fa3"))[Scenario:] Autocomplete search suggestion \
   #h(2.0cm) #text(fill: blue)[Given] the user is on the search page \
   #h(2.0cm) #text(fill: blue)[When] the user enters an artefact name in the search field \
   #h(2.0cm) #text(fill: blue)[Then] the system should display a dropdown list of suggestions \
@@ -315,17 +315,17 @@
 
   // #set text(font: "Ubuntu Mono")
   // BR9: #text(fill: orange)[Feature:] Save for later \
-  // #h(0.8cm)BR9.1 #text(fill: blue)[Scenario:] Saving an artefact to view later \
+  // #h(0.8cm)BR9.1 #text(fill: rgb("#ff0fa3"))[Scenario:] Saving an artefact to view later \
   // #h(2.0cm) #text(fill: blue)[Given] the user is viewing an artefact’s details \
   // #h(2.0cm) #text(fill: blue)[When] the user taps the “Save or later” button \
   // #h(2.0cm) #text(fill: blue)[Then] the artefact should be added to the user’s saved-for-later list \
   // #h(2.0cm) #text(fill: blue)[And] the app should confirm that it has been saved \
-  // #h(0.8cm) BR9.2 #text(fill: blue)[Scenario:]  Viewing the saved-for-later list \
+  // #h(0.8cm) BR9.2 #text(fill: rgb("#ff0fa3"))[Scenario:]  Viewing the saved-for-later list \
   // #h(2.0cm) #text(fill: blue)[Given] the user has saved one or more artefacts \
   // #h(2.0cm) #text(fill: blue)[When] the user opens the “Saved items” page/tab \
   // #h(2.0cm) #text(fill: blue)[Then] the app should display all artefacts the user has saved \
   // #h(2.0cm) #text(fill: blue)[Abd] each item should show its name, image abd location in the museum if available \
-  // #h(0.8cm) BR9.3 #text(fill: blue)[Scenario:] Removing an artefact from the saved-for-later list \
+  // #h(0.8cm) BR9.3 #text(fill: rgb("#ff0fa3"))[Scenario:] Removing an artefact from the saved-for-later list \
   // #h(2.0cm) #text(fill: blue)[Given] an artefact is already saved for later \
   // #h(2.0cm) #text(fill: blue)[When] the user taps the “Remove” button for that artefact \
   // #h(2.0cm) #text(fill: blue)[Then] the app should delete the artefact from the saved-for-later list \
