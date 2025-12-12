@@ -23,7 +23,7 @@
 |------|--------|--------------|
 | Backend | API - Parser | Emre |
 | Backend | Recommender | Malina |
-| Backend | Detection | Karrison |
+| Backend | Identification | Karrison |
 | Frontend | Mobile App | Emilia |
 
 ![Mindmap of Who's doing what?](./media/121225_Meeting_Project_Map__121226.png)
@@ -36,8 +36,8 @@
     + Suggestion to do it on github
     + Create a folder for your section in docs/
     + E.g. I am on the AI section
-        + I would create a folder called AI/Detection/ 
-        + Then inside the detection folder, I would have any notes I have made
+        + I would create a folder called Identification inside the AI folder. Therefore the path would be Development_Notes/AI/Identification 
+        + Then inside the Identification folder, I would add any notes I have made
 
 
 
