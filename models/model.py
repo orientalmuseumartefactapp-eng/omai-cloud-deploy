@@ -27,7 +27,7 @@ if torch.backends.mps.is_available():
     device = torch.device("mps")
 elif torch.cuda.is_available():
     device = torch.device("cuda")
-print(f"Device: {device}\n")
+print(f"Device: {device}")
 
 ### LOAD MODEL ###
 model, preprocess = clip.load("ViT-B/32", device=device)
@@ -38,6 +38,7 @@ def transform_class_name(folder_name):
 
 def add_image_embeddings(dataset_dir):
     image_embeddings = {}
+    skipped_images = 0
     for fol_name in os.listdir(dataset_dir):
         folder_path = os.path.join(dataset_dir, fol_name)
         if not os.path.isdir(folder_path):
@@ -48,24 +49,43 @@ def add_image_embeddings(dataset_dir):
         for file in os.listdir(folder_path):
             img_path = os.path.join(folder_path, file)
             try:
-                image = preprocess(Image.open(img_path)).unsqueeze(0).to(device)
+                with Image.open(img_path) as img:
+                    image = preprocess(img).unsqueeze(0).to(device)
+            except Exception:
+                logger.warning(f"Skipping unreadable image: {img_path}")
+                skipped_images += 1
+                continue
+
+            try:
                 with torch.no_grad():
                     image_features = model.encode_image(image)
 
+                    if image_features.ndim != 2:
+                        logger.warning(f"Unexpected embedding shape {image_features.shape} for {img_path}")
+                        skipped_images += 1
+                        continue
+
                     norm = image_features.norm(dim=-1, keepdim=True)
                     if torch.any(norm == 0):
-                        raise ValueError("Zero Norm value encountered in image embedding")
+                        logger.warning("Zero normalisation value encountered in image embeddings of dataset - embedding skipped: {img_path}")
+                        skipped_images += 1
+                        #raise ValueError("Zero Norm value encountered in image embedding")
+                        continue
 
                     image_features /= norm 
 
                 class_img_embeddings.append(image_features.cpu())
-            except Exception as e:
-                print(f"ERROR: {e}\nFailed to process {img_path}\n")
+            except Exception:
+                logger.exception(f"Failed to encode image: {img_path}")
+                skipped_images += 1
+                continue
+
         if (len(class_img_embeddings) > 0):
             class_name = transform_class_name(fol_name)
             image_embeddings[class_name] = torch.cat(class_img_embeddings, dim=0)
         else:
-            print(f"ERROR: No valid images in {fol_name}")
+            logger.error(f"No valid images in {fol_name}")
+    logger.info(f"FINISHED embedding dataset. Skipped {skipped_images} images.")
     return image_embeddings
 
 ### TEXT ###
@@ -98,8 +118,11 @@ def setup():
         logger.error(f"Dataset Directory is not a string: {dataset_dir}")
         raise TypeError("Dataset Directory is the incorrect datatype")
     #text_embeddings = add_text_embeddings(dataset_dir)  # CURRENTLY NOT USED
+    # Maybe in future combine text embeddings with image embeddings, using weights E.g. alpha 0.7 0.7* img + 0.3 * text
     image_embeddings = add_image_embeddings(dataset_dir)
-    return image_embeddings
+    if image_embeddings is not None:
+        return image_embeddings
+    return None
 
 def identify_artefact(artefact_img_path, image_embeddings ):
     ### INPUT VALIDATION ####
@@ -178,20 +201,27 @@ def identify_artefact(artefact_img_path, image_embeddings ):
 def main():
     img_input_path = sys.argv[1]  
     if len(sys.argv) != 2:
+        # Run one at a time
         print("ERROR: Invalid No. of Arguments")
         print("EXAMPLE USAGE: python3 model.py ABCD123.jpg")
     if (len(img_input_path) == 0 or os.path.exists(img_input_path) == False):
         logger.error(f"Invalid input image path - {img_input_path}")
-        return
+        raise FileNotFoundError("Invalid Input Image Path")
+
     image_embeddings = setup()
+    if image_embeddings is None:
+        logger.error("setup() returned none - image embeddings is none")
+        raise ValueError("Image Embeddings of Dataset Directory is none")
+
     top_k, result = identify_artefact(img_input_path, image_embeddings=image_embeddings)
     if top_k is not None and result != False:
-        logger.info("Successfully run")
+        logger.info("Successfully found similiarities: {top_k}")
         return top_k, result
 
 
 if __name__ == "__main__":
     main()
+    print("Finished running model")
 
 
 
