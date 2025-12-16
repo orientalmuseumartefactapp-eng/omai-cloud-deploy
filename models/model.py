@@ -54,9 +54,13 @@ def save_embeddings_to_file(image_embeddings, cache_path="image_embeddings.pt"):
 def load_embeddings(cache_path="image_embeddings.pt"):
     if os.path.exists(cache_path):
         try:
+            start = time.time()
             image_embeddings = torch.load(cache_path, map_location="cpu")
             image_embeddings = {key: val.to(device) for key, val in image_embeddings.items()}
             logger.info(f"Loaded cached image embeddings from {cache_path}")
+            end = time.time()
+            global total_img_embed_time
+            total_img_embed_time += (end - start)
             return image_embeddings
         except Exception:
             logger.exception("Failed to load cached embeddings")

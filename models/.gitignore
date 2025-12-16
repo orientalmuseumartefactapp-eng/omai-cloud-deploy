@@ -3,3 +3,7 @@ dataset/*
 reading_materials/*
 .env
 *.HEIC
+*.JPG
+*.jpeg
+*.log
+*.pt

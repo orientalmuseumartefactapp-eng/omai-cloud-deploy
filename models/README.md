@@ -22,8 +22,11 @@ python3 model.py ${image_path}
 E.g. 
 `python3 model.py IMG_3012.HEIC`
 
+To see true run-time performance, run the program twice
+
 ## Current Issue
-python3 model.py IMG_0988.jpeg  123.04s user 7.49s system 191% cpu 1:08.19 total
+`python3 model.py IMG_0988.jpeg  123.04s user 7.49s system 191% cpu 1:08.19 total`
+
 Length of time is too prolonged, especially if user submits multiple images
 
 ### Possible Solution:
@@ -35,6 +38,7 @@ Length of time is too prolonged, especially if user submits multiple images
 |Pre-parallelisation| 1:08:19 |
 | Parallelisation and GPU Batching | 28.040 |
 | HEIC to JPG conversion | 16.642 |
+| Saving Embeddings to Disk | 3.117 |
 
 ##### Parallelisation and GPU Batching:
 `python3 model.py IMG_0988.jpeg  144.57s user 9.76s system 550% cpu 28.040 total`
@@ -72,4 +76,19 @@ By converting the HEIC to JPG within the dataset, I have reduced the bottleneck 
 | Pre-conversion of HEIC to JPG before runtime | 1.6795         | 0.1157                | 0.00002789             | 2.0551                          | 11.4907             |
 
 
+## Saved Embeddings to Disk
+By saving the embeddings into a file, then each time the program runs, the dataset embeddings do not have to be re-compiled and recalculated.
+Instead, the embeddings are loaded from the file.
 
+Time taken to load model: 1.6498618125915527
+Time taken for Cosine Similarity Computation: 0.12147974967956543
+Time taken to find 3 predictions: 2.8848648071289062e-05
+Time taken for GPU Batching and Normalisation: 0.0 - This is 0 since the method is no longer called
+Time taken for Image Embeddings: 0.015266180038452148
+
+`python3 model.py IMG_0988.jpeg  2.45s user 0.71s system 101% cpu 3.117 total`
+
+Now, the bottleneck has entirely disappeared.
+
+# Issues remaining:
++ Time for model to load is the bottleneck
