@@ -120,7 +120,6 @@ def add_image_embeddings(dataset_dir):
         try:
             start = time.time()
             ### GPU BATCHING ###
-            #batch = torch.cat([img.unsqueeze(0) for img in preprocessed_images], dim=0).to(device)  
             batch = torch.stack(preprocessed_images)
             batch = batch.to(device) # Move to GPU
             with torch.no_grad():
@@ -131,6 +130,7 @@ def add_image_embeddings(dataset_dir):
 
                 norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
                 zero_mask = norm.squeeze(-1) == 0
+                # Check for any zero norms and filter them out of the embeddings
                 if zero_mask.any():
                     for i, zero in enumerate(zero_mask):
                         if zero:
@@ -143,7 +143,7 @@ def add_image_embeddings(dataset_dir):
                         continue
                     norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
                 image_feature_embeddings /= norm 
-                #image_feature_embeddings = image_feature_embeddings.cpu() # move to cpu
+
             class_name = transform_class_name(fol_name)
             image_embeddings[class_name] = image_feature_embeddings
             end = time.time()

@@ -92,3 +92,6 @@ Now, the bottleneck has entirely disappeared.
 
 # Issues remaining:
 + Time for model to load is the bottleneck
+    + If the model is continuously running, then this will no longer be a bottleneck
+    + Loading is a one-time cost
++ Is the time for cosine similarity able to be reduced?
