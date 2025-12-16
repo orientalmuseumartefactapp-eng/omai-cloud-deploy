@@ -5,6 +5,7 @@ from pillow_heif import register_heif_opener
 import os
 from dotenv import load_dotenv, dotenv_values
 import heapq
+import sys
 
 load_dotenv() 
 
@@ -102,13 +103,18 @@ def identify_artefact(artefact_img_path, image_embeddings ):
 
         cosine_sim_dict[class_name] = image_cosine
 
+    #https://www.geeksforgeeks.org/python/python-program-to-find-n-largest-elements-from-a-list/
     top_3 = heapq.nlargest(3, cosine_sim_dict.items(), key = lambda x: x[1]) # Top 3 highest confidence scores
     print(f"Top 3 Predictions for Artefact: {top_3}")
     return top_3 # Array of tuples
 
 def main():
+    img_input_path = sys.argv[1]  
+    if (len(img_input_path) == 0 or os.path.exists(img_input_path) == False):
+        print(f"ERROR: Invalid Input Image Path")
+        return
     image_embeddings = setup()
-    identify_artefact("./IMG_0423.HEIC", image_embeddings=image_embeddings)
+    identify_artefact(img_input_path, image_embeddings=image_embeddings)
 
 if __name__ == "__main__":
     main()
