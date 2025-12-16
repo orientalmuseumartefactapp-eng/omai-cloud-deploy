@@ -2,12 +2,15 @@ import torch
 import clip
 from PIL import Image
 from pillow_heif import register_heif_opener
+import cv2
 import os
 from dotenv import load_dotenv, dotenv_values
 import heapq
 import sys
 import logging
 from concurrent.futures import ThreadPoolExecutor
+import time
+
 
 load_dotenv() 
 
@@ -31,13 +34,21 @@ elif torch.cuda.is_available():
 print(f"Device: {device}")
 
 ### LOAD MODEL ###
+start = time.time()
 model, preprocess = clip.load("ViT-B/32", device=device)
+end = time.time()
 print("Model loaded successfully")
+print(f"Time taken to load model: {end - start}")
 
+total_gpu_batching_time = 0.0
+total_img_embed_time = 0.0
 def transform_class_name(folder_name):
     return folder_name.replace("_", " ").lower()
 
 def load_images(img_path):
+    extension = os.path.splitext(img_path)[1].lower()
+
+    ### HEIC fallback measure ###
     try:
         with Image.open(img_path) as img:
             image = preprocess(img.convert("RGB"))
@@ -45,6 +56,15 @@ def load_images(img_path):
     except Exception:
         logger.warning(f"Skipping unreadable image: {img_path}")
         return None 
+    
+    image = cv2.imread(img_path, cv2.IMREAD_COLOR)
+    if img is None:
+        logger.warning(f"Skipping unreadable image: {img_path}")
+        return None
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB) #Converting from BGR to RGB
+    img = torch.from_numpy(img).permute(1, 0, 1).float() / 255.0 # Normalisation
+    image = preprocess(img)
+    return image
 
 
 def add_image_embeddings(dataset_dir):
@@ -57,16 +77,25 @@ def add_image_embeddings(dataset_dir):
 
         img_paths = [os.path.join(folder_path, file) for file in os.listdir(folder_path)]
 
+        start = time.time()
         ### Multi-threading Image Loading and Preprocessing ###
-        with ThreadPoolExecutor(max_workers=8) as executor:
+        with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
             preprocessed_images = list(executor.map(load_images, img_paths))
         preprocessed_images = [img for img in preprocessed_images if img is not None]
         if not preprocessed_images:
             logger.warning(f"No valid images found in folder {folder_path}")
+            continue
+        end = time.time()
+        change = end - start
+        global total_img_embed_time
+        total_img_embed_time += change
 
         try:
+            start = time.time()
             ### GPU BATCHING ###
-            batch = torch.cat([img.unsqueeze(0) for img in preprocessed_images], dim=0).to(device)  
+            #batch = torch.cat([img.unsqueeze(0) for img in preprocessed_images], dim=0).to(device)  
+            batch = torch.stack(preprocessed_images)
+            batch = batch.to(device) # Move to GPU
             with torch.no_grad():
                 image_feature_embeddings = model.encode_image(batch)
 
@@ -78,7 +107,7 @@ def add_image_embeddings(dataset_dir):
                 if zero_mask.any():
                     for i, zero in enumerate(zero_mask):
                         if zero:
-                            logger.warning("Zero normalisation value encountered in image embeddings of dataset - embedding skipped - folder path: {folder_path}")
+                            logger.warning(f"Zero normalisation value encountered in image embeddings of dataset - embedding skipped - folder path: {folder_path}")
                             #raise ValueError("Zero Norm value encountered in image embedding")
     
                     image_feature_embeddings = image_feature_embeddings[~zero_mask] # Filter out zero-norms
@@ -90,6 +119,9 @@ def add_image_embeddings(dataset_dir):
                 #image_feature_embeddings = image_feature_embeddings.cpu() # move to cpu
             class_name = transform_class_name(fol_name)
             image_embeddings[class_name] = image_feature_embeddings
+            end = time.time()
+            global total_gpu_batching_time
+            total_gpu_batching_time += (end - start)
         except Exception:
             logger.exception(f"Failed to encode image - folder path: {folder_path}")
             continue
@@ -124,7 +156,7 @@ def setup():
         raise FileNotFoundError("Dataset Directory does not exist")
     if not isinstance(dataset_dir, str):
         logger.error(f"Dataset Directory is not a string: {dataset_dir}")
-        raise TypeError("Dataset Directory is the incorrect datatype")
+        raise TypeError("Dataset Directory is the incorrect data type")
     #text_embeddings = add_text_embeddings(dataset_dir)  # CURRENTLY NOT USED
     # Maybe in future combine text embeddings with image embeddings, using weights E.g. alpha 0.7 0.7* img + 0.3 * text
     image_embeddings = add_image_embeddings(dataset_dir)
@@ -152,7 +184,6 @@ def identify_artefact(artefact_img_path, image_embeddings ):
             artefact_image = preprocess(img.convert("RGB")).unsqueeze(0).to(device)
         with torch.no_grad():
             artefact_image_features = model.encode_image(artefact_image)
-
             norm = artefact_image_features.norm(dim=-1, keepdim=True)
             if torch.any(norm == 0):
                 logger.error("Zero normalisation value encountered in image embedding")
@@ -166,6 +197,7 @@ def identify_artefact(artefact_img_path, image_embeddings ):
     ### COSINE SIMILARITY ###
     cosine_sim_dict = {}
 
+    start = time.time()
     for class_name, class_img_features in image_embeddings.items():
         if not torch.is_tensor(class_img_features):
             #raise TypeError("class_img_feature must be a tensor")
@@ -186,23 +218,30 @@ def identify_artefact(artefact_img_path, image_embeddings ):
             # Skip this class
             continue
 
-        class_img_features = image_embeddings[class_name].to(device)
+        try:
 
-        similarities = class_img_features @ artefact_image_features.T
-        if torch.isnan(similarities).any():
-            image_cosine = 0.0
-        else:
-            image_cosine = similarities.max().item()
-            # Cosine similarity - Max value - Tensor converted into number, and if empty, default to 0.0
+            similarities = class_img_features @ artefact_image_features.T
+            if torch.isnan(similarities).any():
+                image_cosine = 0.0
+            else:
+                image_cosine = similarities.max().item()
+                # Cosine similarity - Max value - Tensor converted into number, and if empty, default to 0.0
+            cosine_sim_dict[class_name] = image_cosine
+        except Exception:
+            logger.exception(f"Failed cosine similarity calculation for class {class_name}")
 
-        cosine_sim_dict[class_name] = image_cosine
         if not cosine_sim_dict:
             logger.error("No valid class embeddings found")
             return None, False
+    end = time.time()
+    print(f"Time taken for Cosine Similarity Computation: {end - start}")
 
     #https://www.geeksforgeeks.org/python/python-program-to-find-n-largest-elements-from-a-list/
+    start = time.time()
     k = min(3, len(cosine_sim_dict))
     top_k = heapq.nlargest(k, cosine_sim_dict.items(), key = lambda x: x[1]) # Top 3 highest confidence scores
+    end = time.time()
+    print(f"Time taken to find {k} predictions: {end - start}")
     logger.info(f"Top {k} Predictions: {top_k}")
     return top_k, True # Array of tuples
 
@@ -223,7 +262,9 @@ def main():
 
     top_k, result = identify_artefact(img_input_path, image_embeddings=image_embeddings)
     if top_k is not None and result != False:
-        logger.info("Successfully found similiarities: {top_k}")
+        logger.info("Successfully found similarities: {top_k}")
+        print(f"Time taken for GPU Batching and Normalisation: {total_gpu_batching_time}")
+        print(f"Time taken for Image Embeddings: {total_img_embed_time}")
         return top_k, result
 
 
