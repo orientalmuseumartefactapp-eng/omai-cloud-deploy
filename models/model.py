@@ -7,6 +7,7 @@ from dotenv import load_dotenv, dotenv_values
 import heapq
 import sys
 import logging
+from concurrent.futures import ThreadPoolExecutor
 
 load_dotenv() 
 
@@ -36,56 +37,63 @@ print("Model loaded successfully")
 def transform_class_name(folder_name):
     return folder_name.replace("_", " ").lower()
 
+def load_images(img_path):
+    try:
+        with Image.open(img_path) as img:
+            image = preprocess(img.convert("RGB"))
+            return image 
+    except Exception:
+        logger.warning(f"Skipping unreadable image: {img_path}")
+        return None 
+
+
 def add_image_embeddings(dataset_dir):
     image_embeddings = {}
-    skipped_images = 0
+    
     for fol_name in os.listdir(dataset_dir):
         folder_path = os.path.join(dataset_dir, fol_name)
         if not os.path.isdir(folder_path):
             continue
 
-        class_img_embeddings = []
+        img_paths = [os.path.join(folder_path, file) for file in os.listdir(folder_path)]
 
-        for file in os.listdir(folder_path):
-            img_path = os.path.join(folder_path, file)
-            try:
-                with Image.open(img_path) as img:
-                    image = preprocess(img).unsqueeze(0).to(device)
-            except Exception:
-                logger.warning(f"Skipping unreadable image: {img_path}")
-                skipped_images += 1
-                continue
+        ### Multi-threading Image Loading and Preprocessing ###
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            preprocessed_images = list(executor.map(load_images, img_paths))
+        preprocessed_images = [img for img in preprocessed_images if img is not None]
+        if not preprocessed_images:
+            logger.warning(f"No valid images found in folder {folder_path}")
 
-            try:
-                with torch.no_grad():
-                    image_features = model.encode_image(image)
+        try:
+            ### GPU BATCHING ###
+            batch = torch.cat([img.unsqueeze(0) for img in preprocessed_images], dim=0).to(device)  
+            with torch.no_grad():
+                image_feature_embeddings = model.encode_image(batch)
 
-                    if image_features.ndim != 2:
-                        logger.warning(f"Unexpected embedding shape {image_features.shape} for {img_path}")
-                        skipped_images += 1
+                if image_feature_embeddings.ndim != 2:
+                    logger.warning(f"Unexpected embedding shape {image_feature_embeddings.shape} for folder path {folder_path}")
+
+                norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
+                zero_mask = norm.squeeze(-1) == 0
+                if zero_mask.any():
+                    for i, zero in enumerate(zero_mask):
+                        if zero:
+                            logger.warning("Zero normalisation value encountered in image embeddings of dataset - embedding skipped - folder path: {folder_path}")
+                            #raise ValueError("Zero Norm value encountered in image embedding")
+    
+                    image_feature_embeddings = image_feature_embeddings[~zero_mask] # Filter out zero-norms
+                    if image_feature_embeddings.shape[0] == 0:
+                        logger.warning(f"All embeddings are zero-norm, the entire folder {folder_path} has been skipped")
                         continue
-
-                    norm = image_features.norm(dim=-1, keepdim=True)
-                    if torch.any(norm == 0):
-                        logger.warning("Zero normalisation value encountered in image embeddings of dataset - embedding skipped: {img_path}")
-                        skipped_images += 1
-                        #raise ValueError("Zero Norm value encountered in image embedding")
-                        continue
-
-                    image_features /= norm 
-
-                class_img_embeddings.append(image_features.cpu())
-            except Exception:
-                logger.exception(f"Failed to encode image: {img_path}")
-                skipped_images += 1
-                continue
-
-        if (len(class_img_embeddings) > 0):
+                    norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
+                image_feature_embeddings /= norm 
+                #image_feature_embeddings = image_feature_embeddings.cpu() # move to cpu
             class_name = transform_class_name(fol_name)
-            image_embeddings[class_name] = torch.cat(class_img_embeddings, dim=0)
-        else:
-            logger.error(f"No valid images in {fol_name}")
-    logger.info(f"FINISHED embedding dataset. Skipped {skipped_images} images.")
+            image_embeddings[class_name] = image_feature_embeddings
+        except Exception:
+            logger.exception(f"Failed to encode image - folder path: {folder_path}")
+            continue
+        logger.info(f"FINISHED embedding dataset.")
     return image_embeddings
 
 ### TEXT ###
