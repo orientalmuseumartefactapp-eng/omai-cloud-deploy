@@ -4,9 +4,13 @@ from PIL import Image
 from pillow_heif import register_heif_opener
 import os
 from dotenv import load_dotenv, dotenv_values
+import heapq
 
-load_dotenv()
-register_heif_opener()
+load_dotenv() 
+
+#https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
+register_heif_opener() # required to deal with HEIC apple files
+
 
 
 ### SETTING UP GPU USAGE ON MAC ###
@@ -22,18 +26,20 @@ print(f"Device: {device}\n")
 model, preprocess = clip.load("ViT-B/32", device=device)
 print("Model loaded successfully")
 
-def add_image_embeddings(fol_names, dataset_dir):
+def transform_class_name(folder_name):
+    return folder_name.replace("_", " ").lower()
+
+def add_image_embeddings(dataset_dir):
     image_embeddings = {}
-    count_misses = 0
-    for i, fol_name in enumerate(os.listdir(dataset_dir)):
+    for fol_name in os.listdir(dataset_dir):
         folder_path = os.path.join(dataset_dir, fol_name)
         if not os.path.isdir(folder_path):
-            count_misses+=1
             continue
+
         class_img_embeddings = []
+
         for file in os.listdir(folder_path):
             img_path = os.path.join(folder_path, file)
-            print(f"Image Path: {img_path}")
             try:
                 image = preprocess(Image.open(img_path)).unsqueeze(0).to(device)
                 with torch.no_grad():
@@ -43,24 +49,21 @@ def add_image_embeddings(fol_names, dataset_dir):
             except Exception as e:
                 print(f"ERROR: {e}\nFailed to process {img_path}\n")
         if (len(class_img_embeddings) > 0):
-            print(f"Image feature: {class_img_embeddings}")
-            image_embeddings[fol_names[i - count_misses]] = torch.cat(class_img_embeddings, dim=0)
-        return image_embeddings
-
-def get_full_class_names(dataset_dir):
-    fol_names = []
-    ### Iterate through file directory ###
-    for fol_name in os.listdir(dataset_dir):
-        folder_path = os.path.join(dataset_dir, fol_name)
-        if os.path.isdir(folder_path):
-            fol_name = fol_name.lower().split("_")
-            if fol_name[0] != 'unknown': # Remove those Unknown Egyptian folders
-                fol_names.append(" ".join(fol_name)) # Folder names into one string
-    return fol_names
+            class_name = transform_class_name(fol_name)
+            image_embeddings[class_name] = torch.cat(class_img_embeddings, dim=0)
+        else:
+            print(f"ERROR: No valid images in {fol_name}")
+    return image_embeddings
 
 ### TEXT ###
-def add_text_embeddings(fol_names):
+def add_text_embeddings(dataset_dir):
     text_embeddings = {}
+    fol_names = []
+    for fol_name in os.listdir(dataset_dir):
+        folder_path = os.path.join(dataset_dir, fol_name)
+        if not os.path.isdir(folder_path):
+            continue
+        fol_names.append(transform_class_name(fol_name))
     # https://muneebdev.com/openai-clip-implementation-code-tutorial/?utm_source=chatgpt.com
     for class_name in fol_names:
         text_tokens = clip.tokenize([class_name]).to(device)
@@ -70,28 +73,45 @@ def add_text_embeddings(fol_names):
             text_embeddings[class_name] = text_features.cpu()
     return text_embeddings
 
-def training():
+def setup():
     dataset_dir = os.getenv("DATASET_DIRECTORY")
-    fol_names = get_full_class_names(dataset_dir)
-    text_embeddings = add_text_embeddings(fol_names)
-    image_embeddings = add_image_embeddings(fol_names, dataset_dir)
-    print('='*80)
-    print(f"Text Embeddings:\n{text_embeddings}")
-    print('='*80)
-    print("\n")
-    print('='*80)
-    print(f"Image Embeddings\n{image_embeddings}")
-    print('='*80)
+    #text_embeddings = add_text_embeddings(dataset_dir)  # CURRENTLY NOT USED
+    image_embeddings = add_image_embeddings(dataset_dir)
+    return image_embeddings
+
+def identify_artefact(artefact_img_path, image_embeddings ):
+    try:
+        artefact_image = preprocess(Image.open(artefact_img_path)).unsqueeze(0).to(device)
+        with torch.no_grad():
+            artefact_image_features = model.encode_image(artefact_image)
+            artefact_image_features /= artefact_image_features.norm(dim=-1, keepdim=True)
+    except Exception as e:
+        print(f"ERROR: {e}\n")
+        return None
+
+    cosine_sim_dict = {}
+
+    for class_name, class_img_features in image_embeddings.items():
+        class_img_features = image_embeddings[class_name].to(device)
+
+        if class_img_features.shape[0] > 0:
+            image_cosine = (class_img_features @ artefact_image_features.T).max().item()  
+            # Cosine similarity - Max value - Tensor converted into number, and if empty, default to 0.0
+        else:
+            image_cosine = 0.0
+
+        cosine_sim_dict[class_name] = image_cosine
+
+    top_3 = heapq.nlargest(3, cosine_sim_dict.items(), key = lambda x: x[1]) # Top 3 highest confidence scores
+    print(f"Top 3 Predictions for Artefact: {top_3}")
+    return top_3 # Array of tuples
 
 def main():
-    training()
+    image_embeddings = setup()
+    identify_artefact("./IMG_0423.HEIC", image_embeddings=image_embeddings)
 
 if __name__ == "__main__":
     main()
 
-"""
-Using the folder name as the key, create text embeddings for each folder, and image embeddings 
-using the images inside the folder
-"""
 
 
