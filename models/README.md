@@ -34,7 +34,9 @@ Length of time is too prolonged, especially if user submits multiple images
 |--------|---------|
 |Pre-parallelisation| 1:08:19 |
 | Parallelisation and GPU Batching | 28.040 |
+| HEIC to JPG conversion | 16.642 |
 
+##### Parallelisation and GPU Batching:
 `python3 model.py IMG_0988.jpeg  144.57s user 9.76s system 550% cpu 28.040 total`
 
 ### Optimisations
@@ -58,4 +60,16 @@ By converting the HEIC to JPG within the dataset, I have reduced the bottleneck 
 + Time taken to find 3 predictions: 2.7894973754882812e-05
 + Time taken for GPU Batching and Normalisation: 2.055058240890503
 + Time taken for Image Embeddings: 11.490679502487183
+
+##### HEIC to JPG Conversion - Data pre-processing:
 `python3 model.py IMG_0988.jpeg  43.74s user 4.39s system 289% cpu 16.642 total`
+
+## Comparison
+
+| Method                                 | Load Model (s) | Cosine Similarity (s) | Find 3 Predictions (s) | GPU Batching & Normalisation (s) | Image Processing and Embeddings (s) |
+|----------------------------------------|----------------|-----------------------|------------------------|---------------------------------|---------------------|
+| HEIC at runtime                         | 1.7127         | 0.1191                | 0.00002623             | 2.0818                          | 23.4790             |
+| Pre-conversion of HEIC to JPG before runtime | 1.6795         | 0.1157                | 0.00002789             | 2.0551                          | 11.4907             |
+
+
+

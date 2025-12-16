@@ -42,6 +42,28 @@ print(f"Time taken to load model: {end - start}")
 
 total_gpu_batching_time = 0.0
 total_img_embed_time = 0.0
+
+def save_embeddings_to_file(image_embeddings, cache_path="image_embeddings.pt"):
+    try:
+        torch.save(image_embeddings, cache_path)
+        logger.info(f"Image Dataset Embeddings cached to {cache_path}")
+    except:
+        logger.exception("Failed to cache embeddings")
+    return None
+
+def load_embeddings(cache_path="image_embeddings.pt"):
+    if os.path.exists(cache_path):
+        try:
+            image_embeddings = torch.load(cache_path, map_location="cpu")
+            image_embeddings = {key: val.to(device) for key, val in image_embeddings.items()}
+            logger.info(f"Loaded cached image embeddings from {cache_path}")
+            return image_embeddings
+        except Exception:
+            logger.exception("Failed to load cached embeddings")
+            return None
+    return None
+
+
 def transform_class_name(folder_name):
     return folder_name.replace("_", " ").lower()
 
@@ -159,7 +181,11 @@ def setup():
         raise TypeError("Dataset Directory is the incorrect data type")
     #text_embeddings = add_text_embeddings(dataset_dir)  # CURRENTLY NOT USED
     # Maybe in future combine text embeddings with image embeddings, using weights E.g. alpha 0.7 0.7* img + 0.3 * text
-    image_embeddings = add_image_embeddings(dataset_dir)
+    cache_path = "image_embeddings.pt"
+    image_embeddings = load_embeddings(cache_path)
+    if image_embeddings is None:
+        image_embeddings = add_image_embeddings(dataset_dir)
+        save_embeddings_to_file(image_embeddings, cache_path)
     if image_embeddings is not None:
         return image_embeddings
     return None
