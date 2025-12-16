@@ -155,28 +155,6 @@ def add_image_embeddings(dataset_dir):
         logger.info(f"FINISHED embedding dataset.")
     return image_embeddings
 
-### TEXT ###
-def add_text_embeddings(dataset_dir):
-    """This function is currently not being used"""
-    text_embeddings = {}
-    fol_names = []
-    for fol_name in os.listdir(dataset_dir):
-        folder_path = os.path.join(dataset_dir, fol_name)
-        if not os.path.isdir(folder_path):
-            continue
-        fol_names.append(transform_class_name(fol_name))
-    # https://muneebdev.com/openai-clip-implementation-code-tutorial/?utm_source=chatgpt.com
-    for class_name in fol_names:
-        text_tokens = clip.tokenize([class_name]).to(device)
-        with torch.no_grad():
-            text_features = model.encode_text(text_tokens)
-            norm = text_features.norm(dim=-1, keepdim=True)
-            if torch.any(norm == 0):
-                raise ValueError("Zero Norm value encountered in image embedding")
-            text_features /= norm
-            text_embeddings[class_name] = text_features.cpu()
-    return text_embeddings
-
 def setup():
     dataset_dir = os.getenv("DATASET_DIRECTORY")
     if os.path.exists(dataset_dir) == False:
@@ -185,8 +163,6 @@ def setup():
     if not isinstance(dataset_dir, str):
         logger.error(f"Dataset Directory is not a string: {dataset_dir}")
         raise TypeError("Dataset Directory is the incorrect data type")
-    #text_embeddings = add_text_embeddings(dataset_dir)  # CURRENTLY NOT USED
-    # Maybe in future combine text embeddings with image embeddings, using weights E.g. alpha 0.7 0.7* img + 0.3 * text
 
     ### PRE-COMPUTED EMBEDDINGS ###
     cache_path = "image_embeddings.pt"
@@ -214,8 +190,6 @@ def identify_artefact(artefact_img_path, image_embeddings ):
         #raise FileNotFoundError("input image path does not exist")
 
     try:
-        #with Image.open(artefact_img_path) as img:
-        #    artefact_image = preprocess(img.convert("RGB")).unsqueeze(0).to(device)
         artefact_image = load_images(artefact_img_path).unsqueeze(0).to(device)
         with torch.no_grad():
             artefact_image_features = model.encode_image(artefact_image)
