@@ -56,6 +56,7 @@ def load_embeddings(cache_path="image_embeddings.pt"):
         try:
             start = time.time()
             image_embeddings = torch.load(cache_path, map_location="cpu")
+            ### Moving from CPU to GPU ###
             image_embeddings = {key: val.to(device) for key, val in image_embeddings.items()}
             logger.info(f"Loaded cached image embeddings from {cache_path}")
             end = time.time()
@@ -156,6 +157,7 @@ def add_image_embeddings(dataset_dir):
 
 ### TEXT ###
 def add_text_embeddings(dataset_dir):
+    """This function is currently not being used"""
     text_embeddings = {}
     fol_names = []
     for fol_name in os.listdir(dataset_dir):
@@ -185,6 +187,8 @@ def setup():
         raise TypeError("Dataset Directory is the incorrect data type")
     #text_embeddings = add_text_embeddings(dataset_dir)  # CURRENTLY NOT USED
     # Maybe in future combine text embeddings with image embeddings, using weights E.g. alpha 0.7 0.7* img + 0.3 * text
+
+    ### PRE-COMPUTED EMBEDDINGS ###
     cache_path = "image_embeddings.pt"
     image_embeddings = load_embeddings(cache_path)
     if image_embeddings is None:
@@ -210,8 +214,9 @@ def identify_artefact(artefact_img_path, image_embeddings ):
         #raise FileNotFoundError("input image path does not exist")
 
     try:
-        with Image.open(artefact_img_path) as img:
-            artefact_image = preprocess(img.convert("RGB")).unsqueeze(0).to(device)
+        #with Image.open(artefact_img_path) as img:
+        #    artefact_image = preprocess(img.convert("RGB")).unsqueeze(0).to(device)
+        artefact_image = load_images(artefact_img_path).unsqueeze(0).to(device)
         with torch.no_grad():
             artefact_image_features = model.encode_image(artefact_image)
             norm = artefact_image_features.norm(dim=-1, keepdim=True)
