@@ -1,10 +1,12 @@
 import torch
 import clip
 from PIL import Image
+from pillow_heif import register_heif_opener
 import os
 from dotenv import load_dotenv, dotenv_values
 
 load_dotenv()
+register_heif_opener()
 
 
 ### SETTING UP GPU USAGE ON MAC ###
@@ -31,6 +33,7 @@ def add_image_embeddings(fol_names, dataset_dir):
         class_img_embeddings = []
         for file in os.listdir(folder_path):
             img_path = os.path.join(folder_path, file)
+            print(f"Image Path: {img_path}")
             try:
                 image = preprocess(Image.open(img_path)).unsqueeze(0).to(device)
                 with torch.no_grad():
@@ -40,6 +43,7 @@ def add_image_embeddings(fol_names, dataset_dir):
             except Exception as e:
                 print(f"ERROR: {e}\nFailed to process {img_path}\n")
         if (len(class_img_embeddings) > 0):
+            print(f"Image feature: {class_img_embeddings}")
             image_embeddings[fol_names[i - count_misses]] = torch.cat(class_img_embeddings, dim=0)
         return image_embeddings
 
