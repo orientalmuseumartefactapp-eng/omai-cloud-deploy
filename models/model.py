@@ -157,7 +157,7 @@ def add_image_embeddings(dataset_dir):
 
 def setup():
     dataset_dir = os.getenv("DATASET_DIRECTORY")
-    if os.path.exists(dataset_dir) == False:
+    if not os.path.exists(dataset_dir): 
         logger.error(f"Dataset Directory does not exist: {dataset_dir}")
         raise FileNotFoundError("Dataset Directory does not exist")
     if not isinstance(dataset_dir, str):
@@ -174,35 +174,7 @@ def setup():
         return image_embeddings
     return None
 
-def identify_artefact(artefact_img_path, image_embeddings ):
-    ### INPUT VALIDATION ####
-    if not isinstance(artefact_img_path, str):
-        logger.error("artefact_img_path is not a string filepath")
-        return None ,False
-        #raise TypeError("img_input_path must be a file path")
-    if not image_embeddings or not isinstance(image_embeddings, dict):
-        logger.error("Image embeddings must be a non-empty dictionary")
-        return None, False
-        #raise ValueError("image_embeddings must be a non-empty dictionary")
-    if os.path.exists(artefact_img_path) == False:
-        logger.error("Input Image path does not exist: %s", artefact_img_path)
-        return None, False
-        #raise FileNotFoundError("input image path does not exist")
-
-    try:
-        artefact_image = load_images(artefact_img_path).unsqueeze(0).to(device)
-        with torch.no_grad():
-            artefact_image_features = model.encode_image(artefact_image)
-            norm = artefact_image_features.norm(dim=-1, keepdim=True)
-            if torch.any(norm == 0):
-                logger.error("Zero normalisation value encountered in image embedding")
-                return None, False
-                #raise ValueError("Zero Norm value encountered in image embedding")
-            artefact_image_features /= norm
-    except Exception as e:
-        logger.exception("Failed to process artefact image")
-        return None, False
-
+def cosine_similarity(image_embeddings, artefact_image_features):
     ### COSINE SIMILARITY ###
     cosine_sim_dict = {}
 
@@ -229,12 +201,14 @@ def identify_artefact(artefact_img_path, image_embeddings ):
 
         try:
 
+            # Cosine Similarity
             similarities = class_img_features @ artefact_image_features.T
+            
             if torch.isnan(similarities).any():
                 image_cosine = 0.0
             else:
                 image_cosine = similarities.max().item()
-                # Cosine similarity - Max value - Tensor converted into number, and if empty, default to 0.0
+            # Cosine similarity - Max value - Tensor converted into number, and if empty, default to 0.0
             cosine_sim_dict[class_name] = image_cosine
         except Exception:
             logger.exception(f"Failed cosine similarity calculation for class {class_name}")
@@ -244,15 +218,61 @@ def identify_artefact(artefact_img_path, image_embeddings ):
             return None, False
     end = time.time()
     print(f"Time taken for Cosine Similarity Computation: {end - start}")
+    return cosine_sim_dict, True
 
+
+
+
+def top_k_confidence(cosine_sim_dict, k):
     #https://www.geeksforgeeks.org/python/python-program-to-find-n-largest-elements-from-a-list/
     start = time.time()
-    k = min(3, len(cosine_sim_dict))
+    k = min(k, len(cosine_sim_dict))
     top_k = heapq.nlargest(k, cosine_sim_dict.items(), key = lambda x: x[1]) # Top 3 highest confidence scores
     end = time.time()
     print(f"Time taken to find {k} predictions: {end - start}")
     logger.info(f"Top {k} Predictions: {top_k}")
     return top_k, True # Array of tuples
+
+def identify_artefact(artefact_img_path, image_embeddings ):
+    ### INPUT VALIDATION ####
+    if not isinstance(artefact_img_path, str):
+        logger.error("artefact_img_path is not a string filepath")
+        return None ,False
+        #raise TypeError("img_input_path must be a file path")
+    if not image_embeddings or not isinstance(image_embeddings, dict):
+        logger.error("Image embeddings must be a non-empty dictionary")
+        return None, False
+        #raise ValueError("image_embeddings must be a non-empty dictionary")
+    if not os.path.exists(artefact_img_path):
+        logger.error("Input Image path does not exist: %s", artefact_img_path)
+        return None, False
+        #raise FileNotFoundError("input image path does not exist")
+
+    try:
+        artefact_image = load_images(artefact_img_path).unsqueeze(0).to(device)
+        with torch.no_grad():
+            artefact_image_features = model.encode_image(artefact_image)
+            norm = artefact_image_features.norm(dim=-1, keepdim=True)
+            if torch.any(norm == 0):
+                logger.error("Zero normalisation value encountered in image embedding")
+                return None, False
+                #raise ValueError("Zero Norm value encountered in image embedding")
+            artefact_image_features /= norm
+    except Exception as e:
+        logger.exception("Failed to process artefact image")
+        return None, False
+
+    cosine_sim_dict, result = cosine_similarity(image_embeddings, artefact_image_features)
+    if cosine_sim_dict is None or not result:
+        logger.warning(f"cosine_sim_dict is None or cosine_similarity returned False")
+        return None, False
+    top_k, result = top_k_confidence(cosine_sim_dict, 3)
+    return top_k, result
+
+
+     
+
+    
 
 def main():
     img_input_path = sys.argv[1]  
@@ -260,7 +280,7 @@ def main():
         # Run one at a time
         print("ERROR: Invalid No. of Arguments")
         print("EXAMPLE USAGE: python3 model.py ABCD123.jpg")
-    if (len(img_input_path) == 0 or os.path.exists(img_input_path) == False):
+    if (len(img_input_path) == 0 or not os.path.exists(img_input_path)):
         logger.error(f"Invalid input image path - {img_input_path}")
         raise FileNotFoundError("Invalid Input Image Path")
 
@@ -270,7 +290,7 @@ def main():
         raise ValueError("Image Embeddings of Dataset Directory is none")
 
     top_k, result = identify_artefact(img_input_path, image_embeddings=image_embeddings)
-    if top_k is not None and result != False:
+    if top_k is not None and result:
         logger.info("Successfully found similarities: {top_k}")
         print(f"Time taken for GPU Batching and Normalisation: {total_gpu_batching_time}")
         print(f"Time taken for Image Embeddings: {total_img_embed_time}")
