@@ -1,9 +1,11 @@
 .DS_Store
 dataset/*
+original_dataset/*
 reading_materials/*
 .env
-*.HEIC
+#*.HEIC
 *.JPG
-*.jpeg
+#*.jpeg
 *.log
 *.pt
+*.zip

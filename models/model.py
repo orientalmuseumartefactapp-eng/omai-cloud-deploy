@@ -291,9 +291,10 @@ def main():
 
     top_k, result = identify_artefact(img_input_path, image_embeddings=image_embeddings)
     if top_k is not None and result:
-        logger.info("Successfully found similarities: {top_k}")
+        logger.info(f"Successfully found similarities: {top_k}")
         print(f"Time taken for GPU Batching and Normalisation: {total_gpu_batching_time}")
         print(f"Time taken for Image Embeddings: {total_img_embed_time}")
+        print(f"Successfully found similarities: {top_k}")
         return top_k, result
 
 
