@@ -95,3 +95,19 @@ Now, the bottleneck has entirely disappeared.
     + If the model is continuously running, then this will no longer be a bottleneck
     + Loading is a one-time cost
 + Is the time for cosine similarity able to be reduced?
+
+
+### NEW ISSUES:
+Despite targeting optimisation of the cosine similarity, it led to a decrease in accuracy
+
+Therefore, I have gone back a few commits where my detection was much better, at the slight expense of milliseconds
+
+# CURRENT BRANCH: image-classification-model-2
+## Current timings:
++ Time taken to load model: 1.6673569679260254
++ Time taken for Cosine Similarity Computation: 0.11633992195129395
++ Time taken to find 3 predictions: 2.09808349609375e-05
++ Time taken for GPU Batching and Normalisation: 0.0
++ Time taken for Image Embeddings: 0.02067708969116211
+
+`python3 model.py IMG_0423.HEIC  3.13s user 0.76s system 114% cpu 3.389 total`
