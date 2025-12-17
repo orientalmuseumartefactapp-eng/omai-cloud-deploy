@@ -5,24 +5,62 @@
 # How to use?
 
 ## How to install?
+
+Go to the _models_ folder through your terminal
+
+Type in:
 ```python
 pip install -e .
 ```
 This should allow you to emulate the virtual environment and also edit the code
-
+_You can skip the next instruction if you have already done `pip install -e .`.
 If using for frozen, finished build:
 ```python
 pip install .
 ```
+
+After either of those two instructions,
+```bash
+source .venv/bin/activate
+```
+
 
 ## How to run?
 ```bash
 python3 model.py ${image_path}
 ```
 E.g. 
-`python3 model.py IMG_3012.HEIC`
 
-To see true run-time performance, run the program twice
+### Test Case 1 - Feel free to follow along (Test Image has already been provided so just copy and paste)
+#### Instruction to run in terminal in the folder called models
+`python3 model.py IMG_0423.HEIC`
+
+#### Expected Result
+`Successfully found similarities: [('statue of the vizier paser', 1.0), ('unknown egypt 3', 0.91357421875), ('figure of imsety', 0.8994140625)]`
+If you see *statue of the vizier paser*, that means the model has successfully identified the image
+
+### Test Case 2:
+#### Instruction to run in terminal in the folder called models
+`python3 model.py IMG_0988.jpeg`
+
+#### Expected Result:
+`Successfully found similarities: [('wooden draidel', 1.0009765625), ('bronze jian', 0.78564453125), ('chinese buddhism', 0.7646484375)]`
+
+If you see the *wooden draidel*, then the model has successfully identified the image.
+
+To see true run-time performance, run the program twice since the second time uses cached files.
++ Therefore just run these instructions again
+
+To see **overall time taken**:
+`time python3 model.py IMG_0988.jpeg`
+`time python3 model.py IMG_0423.HEIC`
+
+The time at the end is the total time taken
+
+
+---
+
+# Analysis
 
 ## Current Issue
 `python3 model.py IMG_0988.jpeg  123.04s user 7.49s system 191% cpu 1:08.19 total`
@@ -101,13 +139,23 @@ Now, the bottleneck has entirely disappeared.
 Despite targeting optimisation of the cosine similarity, it led to a decrease in accuracy
 
 Therefore, I have gone back a few commits where my detection was much better, at the slight expense of milliseconds
+## Current timings:
++ Time taken to load model: 1.6673569679260254                                 
++ Time taken for Cosine Similarity Computation: 0.11633992195129395            
++ Time taken to find 3 predictions: 2.09808349609375e-05                       
++ Time taken for GPU Batching and Normalisation: 0.0                           
++ Time taken for Image Embeddings: 0.02067708969116211                         
+                                                                               
+`python3 model.py IMG_0423.HEIC  3.13s user 0.76s system 114% cpu 3.389 total` 
+ 
+---
 
 # CURRENT BRANCH: image-classification-model-2
-## Current timings:
-+ Time taken to load model: 1.6673569679260254
-+ Time taken for Cosine Similarity Computation: 0.11633992195129395
-+ Time taken to find 3 predictions: 2.09808349609375e-05
-+ Time taken for GPU Batching and Normalisation: 0.0
-+ Time taken for Image Embeddings: 0.02067708969116211
 
-`python3 model.py IMG_0423.HEIC  3.13s user 0.76s system 114% cpu 3.389 total`
+
+
+
+
+
+
+
