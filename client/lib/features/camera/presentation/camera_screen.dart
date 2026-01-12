@@ -26,6 +26,31 @@ class _CameraScreenState extends State<CameraScreen> {
             ),
           ),
 
+          // Back to Home button (top left)
+          Positioned(
+            top: 50,
+            left: 16,
+            child: SafeArea(
+              child: IconButton(
+                onPressed: () {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/home',
+                    (route) => false,
+                  );
+                },
+                icon: const Icon(
+                  Icons.home,
+                  color: Colors.white,
+                  size: 32,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.black54,
+                ),
+              ),
+            ),
+          ),
+
           // Guidance overlay
           if (guidanceText != null)
             Positioned(

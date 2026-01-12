@@ -14,6 +14,20 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         title: const Text("Identified"),
         elevation: 0,
+        actions: [
+          // Home button
+          IconButton(
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/home',
+                (route) => false,
+              );
+            },
+            icon: const Icon(Icons.home),
+            tooltip: 'Home',
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -217,6 +231,17 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                 Navigator.pushReplacementNamed(context, '/search');
               },
               child: const Text("Browse Collection"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/home',
+                  (route) => false,
+                );
+              },
+              child: const Text("Go Home"),
             ),
           ],
         );

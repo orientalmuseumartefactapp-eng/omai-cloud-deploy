@@ -40,6 +40,20 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
         foregroundColor: Colors.white,
         title: const Text("Recommendations"),
         elevation: 0,
+        actions: [
+          // Home button
+          IconButton(
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/home',
+                (route) => false,
+              );
+            },
+            icon: const Icon(Icons.home),
+            tooltip: 'Home',
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -315,15 +329,23 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
               },
               child: const Text("Stay Here"),
             ),
-            ElevatedButton(
+            TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
                 Navigator.pushReplacementNamed(context, '/search');
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red.shade700,
-              ),
               child: const Text("Browse Collection"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/home',
+                  (route) => false,
+                );
+              },
+              child: const Text("Go Home"),
             ),
           ],
         );
