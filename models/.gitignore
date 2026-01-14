@@ -1,4 +1,13 @@
 .DS_Store
 dataset/*
+original_dataset/*
 reading_materials/*
 .env
+#*.HEIC
+*.JPG
+#*.jpeg
+*.log
+*.pt
+*.zip
+*.tar.gz
+__pycache__
