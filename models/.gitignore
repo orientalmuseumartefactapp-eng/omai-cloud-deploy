@@ -9,3 +9,5 @@ reading_materials/*
 *.log
 *.pt
 *.zip
+*.tar.gz
+__pycache__

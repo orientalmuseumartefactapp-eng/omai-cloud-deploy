@@ -152,7 +152,7 @@ def add_image_embeddings(dataset_dir):
         except Exception:
             logger.exception(f"Failed to encode image - folder path: {folder_path}")
             continue
-        logger.info(f"FINISHED embedding dataset.")
+        logger.info("FINISHED embedding dataset.")
     return image_embeddings
 
 def setup():

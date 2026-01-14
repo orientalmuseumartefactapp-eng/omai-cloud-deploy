@@ -10,18 +10,24 @@ Go to the _models_ folder through your terminal
 
 Type in:
 ```python
+python -m venv .venv
+source .venv/bin/activate
 pip install -e .
 ```
+If not using UV, (which most of you are not), do:
+```python
+$ pip install git+https://github.com/openai/CLIP.git
+```
+
 This should allow you to emulate the virtual environment and also edit the code
 _You can skip the next instruction if you have already done `pip install -e .`.
 If using for frozen, finished build:
 ```python
 pip install .
 ```
-
-After either of those two instructions,
-```bash
-source .venv/bin/activate
+instead of 
+```python
+pip install -e .
 ```
 
 
@@ -147,6 +153,8 @@ Therefore, I have gone back a few commits where my detection was much better, at
 + Time taken for Image Embeddings: 0.02067708969116211                         
                                                                                
 `python3 model.py IMG_0423.HEIC  3.13s user 0.76s system 114% cpu 3.389 total` 
+
+
  
 ---
 
