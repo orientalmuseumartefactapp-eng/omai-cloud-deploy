@@ -41,8 +41,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
         title: const Text("Recommendations"),
         elevation: 0,
         actions: [
-          // Home button
-          IconButton(
+          // Home button with label
+          TextButton.icon(
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
                 context,
@@ -50,8 +50,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 (route) => false,
               );
             },
-            icon: const Icon(Icons.home),
-            tooltip: 'Home',
+            icon: const Icon(Icons.home, color: Colors.white),
+            label: const Text(
+              'Home',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -289,15 +292,19 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                           backgroundColor: _isHappyWithRecommendations
                               ? Colors.green.shade600
                               : Colors.grey.shade400,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        icon: const Icon(Icons.thumb_up_outlined),
+                        icon: const Icon(Icons.thumb_up_outlined, color: Colors.white),
                         label: const Text(
                           "Helpful",
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),

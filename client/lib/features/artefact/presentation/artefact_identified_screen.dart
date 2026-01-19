@@ -15,8 +15,8 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
         title: const Text("Identified"),
         elevation: 0,
         actions: [
-          // Home button
-          IconButton(
+          // Home button with label
+          TextButton.icon(
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
                 context,
@@ -24,8 +24,11 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                 (route) => false,
               );
             },
-            icon: const Icon(Icons.home),
-            tooltip: 'Home',
+            icon: const Icon(Icons.home, color: Colors.white),
+            label: const Text(
+              'Home',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -145,17 +148,19 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red.shade700,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                icon: const Icon(Icons.lightbulb_outline, size: 24),
+                icon: const Icon(Icons.lightbulb_outline, size: 24, color: Colors.white),
                 label: const Text(
                   "View Recommendations",
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
                 ),
               ),

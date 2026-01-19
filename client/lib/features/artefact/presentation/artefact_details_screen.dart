@@ -24,6 +24,21 @@ class ArtefactDetailsScreen extends StatelessWidget {
               // Favorite functionality
             },
           ),
+          // Home button with label
+          TextButton.icon(
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/home',
+                (route) => false,
+              );
+            },
+            icon: const Icon(Icons.home, color: Colors.white),
+            label: const Text(
+              'Home',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
         ],
       ),
       body: ListView(
@@ -171,15 +186,19 @@ class ArtefactDetailsScreen extends StatelessWidget {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.red.shade700,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        icon: const Icon(Icons.recommend),
+                        icon: const Icon(Icons.recommend, color: Colors.white),
                         label: const Text(
                           "Similar Items",
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),

@@ -28,7 +28,7 @@ class PhotoPreviewScreen extends StatelessWidget {
               children: [
                 // Retake Photo button (now on LEFT)
                 Expanded(
-                  child: OutlinedButton(
+                  child: OutlinedButton.icon(
                     onPressed: () {
                       Navigator.pop(context);
                     },
@@ -39,7 +39,8 @@ class PhotoPreviewScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: Text(
+                    icon: Icon(Icons.camera_alt, color: Colors.red.shade700),
+                    label: Text(
                       "Retake Photo",
                       style: TextStyle(
                         color: Colors.red.shade700,
@@ -54,22 +55,25 @@ class PhotoPreviewScreen extends StatelessWidget {
                 
                 // Submit Photo button (now on RIGHT)
                 Expanded(
-                  child: ElevatedButton(
+                  child: ElevatedButton.icon(
                     onPressed: () {
                       Navigator.pushNamed(context, "/processing");
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red.shade700,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
+                    icon: const Icon(Icons.check_circle),
+                    label: const Text(
                       "Submit Photo",
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
                     ),
                   ),

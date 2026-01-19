@@ -12,8 +12,8 @@ class UnrecognisedScreen extends StatelessWidget {
         title: const Text("Not Recognised"),
         elevation: 0,
         actions: [
-          // Home button
-          IconButton(
+          // Home button with label
+          TextButton.icon(
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
                 context,
@@ -21,8 +21,11 @@ class UnrecognisedScreen extends StatelessWidget {
                 (route) => false,
               );
             },
-            icon: const Icon(Icons.home),
-            tooltip: 'Home',
+            icon: const Icon(Icons.home, color: Colors.white),
+            label: const Text(
+              'Home',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -78,15 +81,20 @@ class UnrecognisedScreen extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red.shade700,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                icon: const Icon(Icons.camera_alt),
+                icon: const Icon(Icons.camera_alt, color: Colors.white),
                 label: const Text(
                   "Retake Photo",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
