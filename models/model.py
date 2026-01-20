@@ -76,21 +76,21 @@ def load_images(img_path):
     extension = os.path.splitext(img_path)[1].lower()
 
     ### HEIC fallback measure ###
-    try:
-        with Image.open(img_path) as img:
-            image = preprocess(img.convert("RGB"))
-            return image 
-    except Exception:
-        logger.warning(f"Skipping unreadable image: {img_path}")
-        return None 
+    if extension == ".heic":
+        try:
+            with Image.open(img_path) as img:
+                image = preprocess(img.convert("RGB"))
+                return image 
+        except Exception:
+            logger.warning(f"Skipping unreadable image: {img_path}")
     
-    image = cv2.imread(img_path, cv2.IMREAD_COLOR)
-    if img is None:
+    cv_img = cv2.imread(img_path, cv2.IMREAD_COLOR)
+    if cv_img is None:
         logger.warning(f"Skipping unreadable image: {img_path}")
         return None
-    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB) #Converting from BGR to RGB
-    img = torch.from_numpy(img).permute(1, 0, 1).float() / 255.0 # Normalisation
-    image = preprocess(img)
+    img_rgb = cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB) #Converting from BGR to RGB
+    img_pil = Image.fromarray(img_rgb)
+    image = preprocess(img_pil) 
     return image
 
 
