@@ -47,7 +47,7 @@ def save_embeddings_to_file(image_embeddings, cache_path="image_embeddings.pt"):
     try:
         torch.save(image_embeddings, cache_path)
         logger.info(f"Image Dataset Embeddings cached to {cache_path}")
-    except:
+    except Exception:
         logger.exception("Failed to cache embeddings")
     return None
 
@@ -83,14 +83,20 @@ def load_images(img_path):
                 return image 
         except Exception:
             logger.warning(f"Skipping unreadable image: {img_path}")
-    
+
+    ### OPENCV FOR ALL OTHER IMAGE TYPES ### 
     cv_img = cv2.imread(img_path, cv2.IMREAD_COLOR)
     if cv_img is None:
         logger.warning(f"Skipping unreadable image: {img_path}")
         return None
+
     img_rgb = cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB) #Converting from BGR to RGB
+
+    ### Model expects Pillow format for preprocess ###
+    ### Convert OpenCV into Pillow format ###
     img_pil = Image.fromarray(img_rgb)
     image = preprocess(img_pil) 
+
     return image
 
 
