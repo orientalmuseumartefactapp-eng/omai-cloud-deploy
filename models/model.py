@@ -272,7 +272,7 @@ def identify_artefact(artefact_img_path, image_embeddings ):
     if cosine_sim_dict is None or not result:
         logger.warning(f"cosine_sim_dict is None or cosine_similarity returned False")
         return None, False
-    top_k, result = top_k_confidence(cosine_sim_dict, 3)
+    top_k, result = top_k_confidence(cosine_sim_dict, 5)
     return top_k, result
 
 
