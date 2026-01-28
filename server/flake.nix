@@ -49,7 +49,7 @@
               self.formatter.${system}
 
               # Other packages
-              npm
+              pnpm
             ];
 
             # Set any environment variables for your development environment
