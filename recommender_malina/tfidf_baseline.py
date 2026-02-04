@@ -3,7 +3,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-with open("data/adlib.artefact_descriptions_v0_1.json", "r", encoding="utf-8") as f:
+with open("../data/adlib.artefact_descriptions_v0_1.json", "r", encoding="utf-8") as f:
     data = json.load(f)
 
 descriptions = []
