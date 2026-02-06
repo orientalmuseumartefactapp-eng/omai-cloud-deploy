@@ -12,6 +12,8 @@ app = Flask(__name__)
 
 
 def check_extension_of_image(file):
+    # Will become redundant when base api is done
+    # No need to check filetype
     filename = secure_filename(file.filename)
     ext_from_name = os.path.splitext(filename)[1].lower()
 
@@ -56,8 +58,9 @@ def send_user_image_to_model(user_image):
     dataset_embeddings = dataset_model.setup()
     recognised_artefacts, result = user_model.identify_artefact(user_img_embedding, dataset_embeddings, 3)
     if result:
-        return recognised_artefacts, 200
-    return None, 400
+        return recognised_artefacts    
+    return None 
+
 
 def process_and_send_user_image(file):
     extension = check_extension_of_image(file)
@@ -70,22 +73,25 @@ def process_and_send_user_image(file):
     if user_image is None:
         return "Image Verification Failed", 400
 
-    recognised_artefacts, result = send_user_image_to_model(user_image)
-    if result == 400:
-        return None
-    return recognised_artefacts
-
-@app.route('/user_image', methods=["POST"])
-def receive_user_data():
-    if "image" not in request.files:
-        logger.error("No Image found in Form")
-        return None
-    file = request.files["image"]
-    recognised_artefacts = process_and_send_user_image(file)
+    recognised_artefacts = send_user_image_to_model(user_image)
     if recognised_artefacts is None:
         logger.error("Artefacts Identification failed")
-        return "Artefact Identification failed", 400
+        return "Artefact Identification failed", 400 
     logger.info(f"Recognised Artefacts: {recognised_artefacts}")
+    return recognised_artefacts, 200
+
+@app.route('/api/image/identify', methods=["POST"])
+def receive_user_data():
+
+    if "image" not in request.files:
+        logger.error("No Image found in ")
+        return None
+    file = request.files["image"]
+
+    recognised_artefacts = process_and_send_user_image(file)
+    if recognised_artefacts is None:
+        return "Artefact Identification failed", 400
+
     return recognised_artefacts, 200
 
     
