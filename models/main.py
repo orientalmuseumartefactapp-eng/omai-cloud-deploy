@@ -2,8 +2,7 @@ import logging
 import os
 import sys
 
-from image_recog import model_train as model
-from image_recog import image_recog_user_img_model as user_model
+from image_recog.image_recog_models import model_train as model, user_img_model as user_model
 
 # SETTING UP LOGGING
 logger = logging.getLogger(__name__)

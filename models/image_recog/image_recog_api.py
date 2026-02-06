@@ -4,8 +4,8 @@ from flask import request, Flask
 from PIL import Image
 import io
 import logging
-from image_recog import image_recog_user_img_model as user_model
-from image_recog import model_train as dataset_model
+from image_recog.image_recog_models import user_img_model as user_model
+from image_recog.image_recog_models import model_train as dataset_model
 
 logger = logging.getLogger(__name__)
 app = Flask(__name__)

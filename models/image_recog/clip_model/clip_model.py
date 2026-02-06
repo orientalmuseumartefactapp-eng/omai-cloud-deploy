@@ -1,4 +1,3 @@
-# clip_model.py
 import time
 import clip
 import torch
@@ -22,11 +21,12 @@ def get_device():
 
 def get_clip_model():
     global _model, _preprocess, _device
-
-    start = time.time()
-    _model, _preprocess = clip.load("ViT-B/32", device=_device)
-    print(f"CLIP loaded in {time.time() - start:.2f}s on {_device}")
-    _model.eval()
+    if _model is None:
+        # Model has not already been loaded
+        start = time.time()
+        _model, _preprocess = clip.load("ViT-B/32", device=_device)
+        print(f"CLIP loaded in {time.time() - start:.2f}s on {_device}")
+        _model.eval()
 
     return _model, _preprocess, _device
 
