@@ -9,6 +9,10 @@ from pillow_heif import register_heif_opener
 
 from image_recog.clip_model import clip_model 
 
+# Model cache
+model = None
+preprocess = None
+device = None
 
 #https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
 register_heif_opener() # required to deal with HEIC apple files
@@ -63,6 +67,10 @@ def cosine_similarity(image_embeddings, artefact_image_features):
             continue
 
         try:
+           
+            # Make sure both tensors are on same device - CPU or GPU
+            device = artefact_image_features.device
+            class_img_features = class_img_features.to(device)
 
             # Cosine Similarity
             similarities = class_img_features @ artefact_image_features.T
@@ -104,6 +112,7 @@ def identify_artefact(artefact_img_bytes, image_embeddings, top_k_no ):
         return None, False
         #raise ValueError("image_embeddings must be a non-empty dictionary")
 
+    global model, preprocess, device
     model, preprocess, device = clip_model.get_clip_model()
 
     try:
