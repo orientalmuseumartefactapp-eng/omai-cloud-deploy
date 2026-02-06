@@ -85,7 +85,8 @@ def receive_user_data():
     if recognised_artefacts is None:
         logger.error("Artefacts Identification failed")
         return "Artefact Identification failed", 400
-    return recognised_artefacts
+    logger.info(f"Recognised Artefacts: {recognised_artefacts}")
+    return recognised_artefacts, 200
 
     
 
