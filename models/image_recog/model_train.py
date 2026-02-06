@@ -3,12 +3,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 import logging
 
-import clip
 import cv2
 import torch
 from dotenv import load_dotenv
 from PIL import Image
 from pillow_heif import register_heif_opener
+from image_recog.clip_model import clip_model 
 
 """
 Purpose: Extract Image Embeddings from dataset and save them in a file called image_embeddings.pt
@@ -27,21 +27,6 @@ logging.getLogger("PIL").setLevel(logging.WARNING)
 #Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 
-### SETTING UP GPU USAGE ON MAC ###
-#https://developer.apple.com/metal/pytorch/
-device = "cpu"
-if torch.backends.mps.is_available():
-    device = torch.device("mps")
-elif torch.cuda.is_available():
-    device = torch.device("cuda")
-print(f"Device: {device}")
-
-### LOAD MODEL ###
-start = time.time()
-model, preprocess = clip.load("ViT-B/32", device=device)
-end = time.time()
-print("Model loaded successfully")
-print(f"Time taken to load model: {end - start}")
 
 total_gpu_batching_time = 0.0
 total_img_embed_time = 0.0
@@ -54,28 +39,33 @@ def save_embeddings_to_file(image_embeddings, cache_path="image_embeddings.pt"):
         logger.exception("Failed to cache embeddings")
     return None
 
-def load_embeddings(cache_path="image_embeddings.pt"):
-    if os.path.exists(cache_path):
-        try:
-            start = time.time()
-            image_embeddings = torch.load(cache_path, map_location="cpu")
-            ### Moving from CPU to GPU ###
-            image_embeddings = {key: val.to(device) for key, val in image_embeddings.items()}
-            logger.info(f"Loaded cached image embeddings from {cache_path}")
-            end = time.time()
-            global total_img_embed_time
-            total_img_embed_time += (end - start)
-            return image_embeddings
-        except Exception:
-            logger.exception("Failed to load cached embeddings")
-            return None
-    return None
+def load_embeddings(cache_path, device):
+    if not os.path.exists(cache_path):
+        return None
+
+    try:
+        start = time.time()
+        image_embeddings = torch.load(cache_path, map_location="cpu")
+
+        ### Moving from CPU to GPU ###
+        image_embeddings = {key: val.to(device) for key, val in image_embeddings.items()}
+        logger.info(f"Loaded cached image embeddings from {cache_path}")
+
+        end = time.time()
+
+        global total_img_embed_time
+        total_img_embed_time += (end - start)
+
+        return image_embeddings
+    except Exception:
+        logger.exception("Failed to load cached embeddings")
+        return None
 
 
 def transform_class_name(folder_name):
     return folder_name.replace("_", " ").lower()
 
-def load_images(img_path):
+def load_images(model, preprocess, img_path):
     ### Load each image splitting between HEIC or other image type for preprocessing ###
     extension = os.path.splitext(img_path)[1].lower()
 
@@ -104,7 +94,7 @@ def load_images(img_path):
     return image
 
 
-def add_image_embeddings(dataset_dir):
+def add_image_embeddings(model, preprocess, dataset_dir, device):
     ### Add each image file to dictionary called image_embeddings ###
     image_embeddings = {}
     
@@ -118,7 +108,7 @@ def add_image_embeddings(dataset_dir):
         start = time.time()
         ### Multi-threading Image Loading and Preprocessing ###
         with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
-            preprocessed_images = list(executor.map(load_images, img_paths))
+            preprocessed_images = list(executor.map(load_images, model, preprocess, img_paths))
         preprocessed_images = [img for img in preprocessed_images if img is not None]
         if not preprocessed_images:
             logger.warning(f"No valid images found in folder {folder_path}")
@@ -188,16 +178,18 @@ def setup():
         logger.error(f"Dataset Directory is not a string: {dataset_dir}")
         raise TypeError("Dataset Directory is the incorrect data type")
 
+
     ### PRE-COMPUTED EMBEDDINGS ###
     cache_path = "image_embeddings.pt"
 
     ### Load embeddings from file ###
-    image_embeddings = load_embeddings(cache_path)
+    image_embeddings = load_embeddings(cache_path, clip_model.get_device())
 
     ### If embeddings file does not already exist ###
     if image_embeddings is None:
+        model, preprocess, device = clip_model.get_clip_model()
         ### Manually create embeddings ###
-        image_embeddings = add_image_embeddings(dataset_dir)
+        image_embeddings = add_image_embeddings(model, preprocess, dataset_dir, device)
         save_embeddings_to_file(image_embeddings, cache_path)
     
     ### Check if embeddings were successfully calculated ###

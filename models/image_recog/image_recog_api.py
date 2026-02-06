@@ -66,7 +66,8 @@ def process_and_send_user_image(file):
     extension = check_extension_of_image(file)
     if extension is None:
         return "Unsupported image type", 400
-
+    
+    # Convert File object into bytes
     image_bytes = file.read()
     user_image = process_user_image(image_bytes)
 
@@ -74,9 +75,11 @@ def process_and_send_user_image(file):
         return "Image Verification Failed", 400
 
     recognised_artefacts = send_user_image_to_model(user_image)
+
     if recognised_artefacts is None:
         logger.error("Artefacts Identification failed")
         return "Artefact Identification failed", 400 
+
     logger.info(f"Recognised Artefacts: {recognised_artefacts}")
     return recognised_artefacts, 200
 
