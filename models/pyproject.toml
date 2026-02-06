@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "clip",
+    "flask>=3.1.2",
     "opencv-python-headless>=4.12.0.88",
     "pillow>=12.0.0",
     "pillow-heif>=1.1.1",
