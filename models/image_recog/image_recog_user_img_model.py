@@ -1,18 +1,15 @@
+import io
 import heapq
 import os
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 import logging
 
 import clip
-import cv2
 import torch
-from dotenv import dotenv_values, load_dotenv
 from PIL import Image
 from pillow_heif import register_heif_opener
 
-load_dotenv() 
 
 #https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
 register_heif_opener() # required to deal with HEIC apple files
@@ -42,29 +39,16 @@ print(f"Time taken to load model: {end - start}")
 total_gpu_batching_time = 0.0
 total_img_embed_time = 0.0
 
-def load_images(img_path):
-    extension = os.path.splitext(img_path)[1].lower()
-
-    ### HEIC fallback measure ###
-    if extension == ".heic":
-        try:
-            with Image.open(img_path) as img:
-                image = preprocess(img.convert("RGB"))
-                return image 
-        except Exception:
-            logger.warning(f"Skipping unreadable image: {img_path}")
-
-    ### OPENCV FOR ALL OTHER IMAGE TYPES ### 
-    cv_img = cv2.imread(img_path, cv2.IMREAD_COLOR)
-    if cv_img is None:
-        logger.warning(f"Skipping unreadable image: {img_path}")
-        return None
-
-    img_rgb = cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB) #Converting from BGR to RGB
+def load_images(img_input):
+    if isinstance(img_input, Image.Image):
+        # Checks if it is already a PILLOW object
+        img = img_input
+    else:
+        # Converts it from raw bytes if not into a PILLOW
+        img = Image.open(io.BytesIO(img_input)).convert("RGB")
 
     ### Model expects Pillow format for preprocess ###
-    ### Convert OpenCV into Pillow format ###
-    img_pil = Image.fromarray(img_rgb)
+    img_pil = Image.fromarray(img)
     image = preprocess(img_pil) 
 
     return image
@@ -86,6 +70,7 @@ def cosine_similarity(image_embeddings, artefact_image_features):
             logger.error(f"Class_img_embeddings of {class_name} have invalid tensor shape")
             # Skip this class
             continue
+
         if class_img_features.shape[0] == 0:
             cosine_sim_dict[class_name] = 0.0
             # Skip this class
@@ -155,7 +140,7 @@ def identify_artefact(artefact_img_path, image_embeddings, top_k_no ):
                 #raise ValueError("Zero Norm value encountered in image embedding")
             artefact_image_features /= norm
     except Exception as e:
-        logger.exception("Failed to process artefact image")
+        logger.exception(f"Failed to process artefact image: {e}")
         return None, False
 
     cosine_sim_dict, result = cosine_similarity(image_embeddings, artefact_image_features)
