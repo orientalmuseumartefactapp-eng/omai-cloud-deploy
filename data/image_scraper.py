@@ -64,6 +64,6 @@ if __name__ == '__main__':
             print('stopping...')
             break
         except:
-            with open('log.txt', 'w') as f:
+            with open('log.txt', 'a') as f:
                 f.write(f'failed {artefact['id']}\n')
             print(f'could not fetch {req_str}')
