@@ -4,4 +4,5 @@
 .vscode/
 */testing/
 docs/development_notes/AI/identification/testing/
-
+dataset/*
+notes
