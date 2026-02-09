@@ -1,4 +1,34 @@
+import { HttpService } from '@nestjs/axios';
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { catchError, firstValueFrom } from 'rxjs';
+import { AxiosResponse } from 'axios';
+import FormData from 'form-data';
 
 @Injectable()
-export class ImageService {}
+export class ImageService {
+    constructor(private readonly httpService: HttpService, private readonly configService: ConfigService) { }
+
+    async identifyImage(file: Express.Multer.File): Promise<AxiosResponse<string>> {
+        const IMAGE_API_ROOT = this.configService.get<string>('ir_api', 'http://localhost:5001');
+
+        // Build multipart/form-data body expected by the image recognition API
+        const formData = new FormData();
+        formData.append('image', file.buffer, {
+            filename: file.originalname ?? 'upload.jpg',
+            contentType: file.mimetype ?? 'application/octet-stream',
+        });
+
+        return await firstValueFrom(
+            this.httpService
+                .post<string>(IMAGE_API_ROOT.concat('/api/image/identify'), formData, {
+                    headers: formData.getHeaders(),
+                })
+                .pipe(
+                    catchError((error: any) => {
+                        throw error;
+                    }),
+                ),
+        );
+    }
+}

@@ -55,10 +55,9 @@ def process_user_image(image_bytes):
 
 
 def send_user_image_to_model(user_image):
-    user_img_embedding = user_model.load_images(user_image)
     dataset_embeddings = dataset_model.setup()
     recognised_artefacts, result = user_model.identify_artefact(
-        user_img_embedding, dataset_embeddings, 3)
+        user_image, dataset_embeddings, 3)
     if result:
         return recognised_artefacts
     return None
@@ -98,4 +97,4 @@ def receive_user_data():
     if recognised_artefacts is None:
         return "Artefact Identification failed", 400
 
-    return recognised_artefacts, 200
+    return recognised_artefacts[0], 200

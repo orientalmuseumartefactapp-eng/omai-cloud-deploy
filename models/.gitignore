@@ -12,3 +12,4 @@ reading_materials/*
 *.tar.gz
 __pycache__
 dataset_old/*
+image_dataset
