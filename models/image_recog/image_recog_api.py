@@ -33,9 +33,8 @@ def check_extension_of_image(file):
 
     if extension not in {".jpg", ".jpeg", ".png", ".webp"}:
         logger.error("Unsupported image type")
-        return None 
-    return extension 
-
+        return None
+    return extension
 
 
 def process_user_image(image_bytes):
@@ -48,25 +47,28 @@ def process_user_image(image_bytes):
         user_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
     except Exception:
-        logger.error("Image verification failed - Corrupted or Unsupported Image")
+        logger.error(
+            "Image verification failed - Corrupted or Unsupported Image")
         return None
 
     return user_image
 
+
 def send_user_image_to_model(user_image):
     user_img_embedding = user_model.load_images(user_image)
     dataset_embeddings = dataset_model.setup()
-    recognised_artefacts, result = user_model.identify_artefact(user_img_embedding, dataset_embeddings, 3)
+    recognised_artefacts, result = user_model.identify_artefact(
+        user_img_embedding, dataset_embeddings, 3)
     if result:
-        return recognised_artefacts    
-    return None 
+        return recognised_artefacts
+    return None
 
 
 def process_and_send_user_image(file):
     extension = check_extension_of_image(file)
     if extension is None:
         return "Unsupported image type", 400
-    
+
     # Convert File object into bytes
     image_bytes = file.read()
     user_image = process_user_image(image_bytes)
@@ -78,10 +80,11 @@ def process_and_send_user_image(file):
 
     if recognised_artefacts is None:
         logger.error("Artefacts Identification failed")
-        return "Artefact Identification failed", 400 
+        return "Artefact Identification failed", 400
 
     logger.info(f"Recognised Artefacts: {recognised_artefacts}")
     return recognised_artefacts, 200
+
 
 @app.route('/api/image/identify', methods=["POST"])
 def receive_user_data():
@@ -96,8 +99,3 @@ def receive_user_data():
         return "Artefact Identification failed", 400
 
     return recognised_artefacts, 200
-
-    
-
-
-
