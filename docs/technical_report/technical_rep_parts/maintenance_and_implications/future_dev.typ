@@ -1,5 +1,5 @@
 #let future_dev = [
-  #heading(level: 2)[4.1 - Maintenance of the System]
+  #heading(level: 2)[4.2 - Future Development]
   #v(0.2cm)
   // -----------------------------------------------------------------------------------------------------------------------------------------------
   // Percentage: 5% (1/2 a page)

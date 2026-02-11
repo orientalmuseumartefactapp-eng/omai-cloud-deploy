@@ -11,7 +11,7 @@
   #heading(level: 1)[2 - Source Materials]
   #set text(fill: rgb("#000000"))
   #source_materials
-  #technical_development
+  #technical_description
   #usability_and_ui
 ]
 

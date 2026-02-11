@@ -11,8 +11,8 @@
   #set text(fill: rgb("#832e89"))
   #heading(level: 1)[3 - Use Instructions]
   #set text(fill: rgb("#000000"))
-  #source_materials
-  #technical_development
+  #installation
+  #deployment
   #launching
   #troubleshooting
 ]

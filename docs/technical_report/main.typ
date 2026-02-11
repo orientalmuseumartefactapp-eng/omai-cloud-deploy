@@ -60,7 +60,6 @@
   #outline(depth: 3) // Contents page
   #set page(numbering: "1")
   #counter(page).update(1)
-
   #introduction
   #technical_development
   #use_instructions
