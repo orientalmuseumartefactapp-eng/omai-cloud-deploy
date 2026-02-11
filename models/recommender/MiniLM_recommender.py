@@ -1,56 +1,86 @@
 from sklearn.metrics.pairwise import cosine_similarity
+from pathlib import Path
 from sentence_transformers import SentenceTransformer
+from pymongo import MongoClient
+import numpy as np
 import json
-model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
-embeddings = model.encode(sentences)
-print(embeddings)
+from typing import Optional
 
 
-with open("../data/adlib.artefact_descriptions_v0_1.json", "r", encoding="utf-8") as f:
-    data = json.load(f)
+class RecommenderModel:
+    def __init__(self, mongo_host, port, model):
+        self.mongo_client = MongoClient(mongo_host, port)
+        self.model = model
+        self.prirefs = []
+        self.descriptions = []
+        self.priref_to_index = {}
+        self.embeddings: Optional[np.ndarray] = None
+        self.sims: np.ndarray = np.empty((0, 0))
 
-descriptions = []
-prirefs = []
+    def _load_descriptions(self) -> tuple[list[str], list[str]]:
+        collection = self.mongo_client.adlib.artefact_descriptions_v0_1
 
-for x in data:
-    descriptions.append(x["description_text"])
-    prirefs.append(str(x["priref"]))
+        for document in collection.find({}):
+            self.descriptions.append(document["description_text"])
+            self.prirefs.append(str(document["priref"]))
 
-# Hugging Face / Sentence-Transformers model (one embedding per description)
-model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+        return self.descriptions, self.prirefs
 
-# Encode all descriptions into embeddings
-# (convert_to_numpy=True gives a NumPy array so sklearn cosine_similarity works)
-X = model.encode(descriptions, convert_to_numpy=True, show_progress_bar=True)
+    def _calculate_embeddings(self) -> np.ndarray:
+        if not self.descriptions:
+            raise ValueError(
+                'Descriptions must be loaded before calculating embeddings')
 
-print("MiniLM embedding matrix shape:", X.shape)
+        # Encode all descriptions into embeddings
+        # (convert_to_numpy=True gives a NumPy array so sklearn cosine_similarity works)
+        self.embeddings = self.model.encode(self.descriptions, convert_to_numpy=True,
+                                            show_progress_bar=True)
 
-# Build lookup: priref -> index
-priref_to_index = {}
+        if self.embeddings is None:
+            raise ValueError('Embeddings failed to compute')
+        return self.embeddings
 
-for i in range(len(prirefs)):
-    priref_to_index[prirefs[i]] = i
+    def initialize_model(self):
+        self._load_descriptions()
+        self._calculate_embeddings()
 
-while True:
-    query = input("\nEnter priref (or 'q' to quit): ").strip()
+        for i in range(len(self.prirefs)):
+            self.priref_to_index[self.prirefs[i]] = i
 
-    if query.lower() == "q":
-        break
+        if self.embeddings is None or self.embeddings.size == 0:
+            raise ValueError(
+                'Embeddings are empty; cannot compute similarity matrix')
 
-    if query not in priref_to_index:
-        print("priref not found. Try again.")
-        continue
+        self.sims = cosine_similarity(self.embeddings)
+        np.fill_diagonal(self.sims, -1.0)
 
-    i = priref_to_index[query]
+        # Persist lookup data for reuse without recomputing embeddings
+        out_dir = Path("artifacts")
+        out_dir.mkdir(exist_ok=True)
+        (out_dir / "prirefs.json").write_text(json.dumps(self.prirefs), encoding="utf-8")
+        np.savez_compressed(out_dir / "sim_matrix.npz", sim=self.sims)
 
-    sims = cosine_similarity(X[i].reshape(
-        1, -1), X).flatten()  # (384,) → (1, 384)
-    sims[i] = -1  # exclude the artefact itself
+    def get_recommendation(self, priref: str, k: int) -> list[tuple[str, np.float32]]:
+        '''
+        get top k recommendations
 
-    top_idx = sims.argsort()[-5:][::-1]
+        :param priref: priref to get recommendations for
+        :type priref: str
+        :param k: top k recommendations
+        :type k: int
+        :return: Description
+        :rtype: list[str]
+        '''
+        priref_i = self.priref_to_index[priref]
 
-    print("\nQuery priref:", prirefs[i])
+        top_idx = self.sims[priref_i].argsort()[-k:]
+        return [(self.prirefs[j], np.float32(self.sims[priref_i][j])) for j in top_idx]
 
-    print("Top 5 similar artefacts:")
-    for j in top_idx:
-        print(" ", prirefs[j], "score =", round(float(sims[j]), 3))
+
+if __name__ == '__main__':
+    model = RecommenderModel('localhost', 27017, SentenceTransformer(
+        "sentence-transformers/all-MiniLM-L6-v2"))
+
+    model.initialize_model()
+    print(model.get_recommendation('10769', 4))
+    print(model.get_recommendation('17446', 4))
