@@ -1,0 +1,20 @@
+from flask import Flask, request, jsonify
+from Recommender import RecommenderModel
+from sentence_transformers import SentenceTransformer
+from flask_jsonschema_validator import JSONSchemaValidator
+
+model = RecommenderModel('localhost', 27017, SentenceTransformer(
+    "sentence-transformers/all-MiniLM-L6-v2"))
+app = Flask(__name__)
+JSONSchemaValidator(app=app, root="schemas")
+
+with app.app_context():
+    model.initialize_model()
+    print("model loaded")
+
+
+@app.route("/api/recommender/recommend", methods=['GET'])
+@app.validate('recommend', 'recommend')
+def recommend():
+    recom_request = request.json
+    return jsonify([{"priref": recom[0], "similarity": recom[1]} for recom in model.get_recommendation(recom_request['priref'], int(recom_request['k']))])

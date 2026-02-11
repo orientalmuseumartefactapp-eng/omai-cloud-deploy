@@ -1,0 +1,17 @@
+{
+    "recommend": {
+        "type": "object",
+        "properties": {
+            "priref": {
+                "type": "string"
+            },
+            "k": {
+                "type": "number"
+            }
+        },
+        "required": [
+            "priref",
+            "k"
+        ]
+    }
+}
