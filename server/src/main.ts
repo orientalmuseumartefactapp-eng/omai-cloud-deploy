@@ -9,8 +9,8 @@ async function bootstrap() {
 
   app.use(helmet())
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api', app, document);
+  const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('/api/docs', app, documentFactory);
 
   await app.listen(process.env.PORT ?? 3000);
 }
