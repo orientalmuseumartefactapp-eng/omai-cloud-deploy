@@ -1,4 +1,4 @@
-import { Controller, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Controller, FileTypeValidator, ParseFilePipe, UseGuards, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Post, UploadedFile } from '@nestjs/common';
 import { ImageService } from './image.service';
@@ -16,7 +16,7 @@ export class ImageController {
     @ApiOperation({ summary: 'Identify artefacts in an uploaded image' })
     @ApiConsumes('multipart/form-data')
     @ApiBody({
-        description: 'Image file payload',
+        description: 'Image file payload (jpg, png, webp, heic, heif)',
         schema: {
             type: 'object',
             properties: {
@@ -25,7 +25,11 @@ export class ImageController {
             required: ['image']
         }
     })
-    async uploadFile(@UploadedFile() file: Express.Multer.File) {
+    async uploadFile(@UploadedFile(new ParseFilePipe({
+        validators: [
+            new FileTypeValidator({ fileType: /^image\/(jpg|png|webp|heic|heif)$/i })
+        ]
+    })) file: Express.Multer.File) {
         const response = await this.imageService.identifyImage(file);
         return response.data;
     }
