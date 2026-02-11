@@ -16,7 +16,7 @@ export class ImageController {
     @ApiOperation({ summary: 'Identify artefacts in an uploaded image' })
     @ApiConsumes('multipart/form-data')
     @ApiBody({
-        description: 'Image file payload (jpg, png, webp, heic, heif)',
+        description: 'Image file payload (jpeg, jpg, png, webp, heic, heif)',
         schema: {
             type: 'object',
             properties: {
@@ -27,7 +27,7 @@ export class ImageController {
     })
     async uploadFile(@UploadedFile(new ParseFilePipe({
         validators: [
-            new FileTypeValidator({ fileType: /^image\/(jpg|png|webp|heic|heif)$/i })
+            new FileTypeValidator({ fileType: /^image\/(jpeg|jpg|png|webp|heic|heif)$/i })
         ]
     })) file: Express.Multer.File) {
         const response = await this.imageService.identifyImage(file);

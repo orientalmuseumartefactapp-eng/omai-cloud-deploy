@@ -1,9 +1,10 @@
 import os
 from werkzeug.utils import secure_filename
-from flask import request, Flask
+from flask import jsonify, request, Flask
 from PIL import Image
 import io
 import logging
+import json
 from image_recog.image_recog_models import user_img_model as user_model
 from image_recog.image_recog_models import model_train as dataset_model
 
@@ -97,4 +98,7 @@ def receive_user_data():
     if recognised_artefacts is None:
         return "Artefact Identification failed", 400
 
-    return recognised_artefacts[0], 200
+    res = [
+        {'priref': artefact[0], 'confidence': artefact[1]} for artefact in recognised_artefacts[0]]
+
+    return jsonify(res), 200
