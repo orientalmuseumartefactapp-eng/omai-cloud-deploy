@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { ImageModule } from './image/image.module';
 import mainConfig from './config/main.config';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { RecommendModule } from './recommend/recommend.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
         }
       ]
     }),
+    RecommendModule,
   ],
   controllers: [],
   providers: [],
