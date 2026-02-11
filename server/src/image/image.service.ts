@@ -5,12 +5,13 @@ import { catchError, firstValueFrom } from 'rxjs';
 import { AxiosResponse } from 'axios';
 import FormData from 'form-data';
 import { mapAxiosErrorToHttpException } from '../common/http/http-external-error.util';
+import { ImageIdentificationDto } from './dto/image.dto';
 
 @Injectable()
 export class ImageService {
     constructor(private readonly httpService: HttpService, private readonly configService: ConfigService) { }
 
-    async identifyImage(file: Express.Multer.File): Promise<AxiosResponse<string>> {
+    async identifyImage(file: Express.Multer.File): Promise<AxiosResponse<ImageIdentificationDto[]>> {
         const IMAGE_API_ROOT = this.configService.get<string>('ir_api', 'http://localhost:5001');
 
         // Build multipart/form-data body expected by the image recognition API
@@ -22,7 +23,7 @@ export class ImageService {
 
         return await firstValueFrom(
             this.httpService
-                .post<string>(IMAGE_API_ROOT.concat('/api/image/identify'), formData, {
+                .post<ImageIdentificationDto[]>(IMAGE_API_ROOT.concat('/api/image/identify'), formData, {
                     headers: formData.getHeaders(),
                 })
                 .pipe(
