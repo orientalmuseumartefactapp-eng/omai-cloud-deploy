@@ -2,13 +2,23 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ImageModule } from './image/image.module';
 import mainConfig from './config/main.config';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ load: [mainConfig], envFilePath: '.dev.env' }),
     ImageModule,
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          // Allow only 10 requests per 10 seconds
+          ttl: 10000,
+          limit: 10,
+        }
+      ]
+    }),
   ],
   controllers: [],
   providers: [],
 })
-export class AppModule {}
+export class AppModule { }
