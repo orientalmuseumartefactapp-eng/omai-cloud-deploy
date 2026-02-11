@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { catchError, firstValueFrom } from 'rxjs';
 import { AxiosResponse } from 'axios';
 import FormData from 'form-data';
+import { mapAxiosErrorToHttpException } from '../common/http/http-external-error.util';
 
 @Injectable()
 export class ImageService {
@@ -26,7 +27,7 @@ export class ImageService {
                 })
                 .pipe(
                     catchError((error: any) => {
-                        throw error;
+                        mapAxiosErrorToHttpException(error, 'image recognition service');
                     }),
                 ),
         );
