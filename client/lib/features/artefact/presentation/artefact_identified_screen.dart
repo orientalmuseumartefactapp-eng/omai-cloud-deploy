@@ -65,7 +65,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                   ),
                 ),
               
-              // Captured Artefact Image (taken by user)
+              // Captured Artefact Image (image from user & database)
               Container(
                 height: 280,
                 decoration: BoxDecoration(
