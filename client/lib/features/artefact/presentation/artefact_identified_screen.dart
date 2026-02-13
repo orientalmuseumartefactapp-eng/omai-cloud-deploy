@@ -6,7 +6,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Simulate whether identification was successful or had errors
-    final bool hasError = false; // Set to true to test error state
+    final bool hasError = true; // Set to true to test error state
     
     return Scaffold(
       appBar: AppBar(
@@ -38,32 +38,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Error message (if any)
-              if (hasError)
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  margin: const EdgeInsets.only(bottom: 16),
-                  decoration: BoxDecoration(
-                    color: Colors.orange.shade100,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.orange.shade300),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.warning_amber_rounded, color: Colors.orange.shade700),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          "Confidence level: Medium. Results may vary.",
-                          style: TextStyle(
-                            color: Colors.orange.shade900,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              // ...existing code...
               
               // Captured Artefact Image (image from user & database)
               Container(

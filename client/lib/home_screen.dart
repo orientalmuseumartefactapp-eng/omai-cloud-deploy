@@ -39,7 +39,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 
                 Text(
-                  'Discover Ancient Treasures',
+                  '',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -81,7 +81,7 @@ class HomeScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 20),
                   child: Text(
-                    'Powered by AI Recognition',
+                    '',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,

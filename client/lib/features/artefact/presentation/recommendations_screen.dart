@@ -8,9 +8,7 @@ class RecommendationsScreen extends StatefulWidget {
 }
 
 class _RecommendationsScreenState extends State<RecommendationsScreen> {
-  bool _isHappyWithRecommendations = true;
-
-  // Mock recommended artifacts - in real app, these would be personalized
+  // Mock recommended artifacts - in real app, these would be personalised
   final List<Map<String, String>> _recommendations = [
     {
       'name': 'Ming Dynasty Bowl',
@@ -80,7 +78,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  "Personalized for You",
+                  "Recommended based on your interests",
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -89,7 +87,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "Based on your interests and viewing history",
+                  "",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -215,148 +213,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
               },
             ),
           ),
-
-          // Feedback section
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade50,
-              border: Border(
-                top: BorderSide(color: Colors.grey.shade300),
-              ),
-            ),
-            child: Column(
-              children: [
-                const Text(
-                  "Are these recommendations helpful?",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () {
-                          setState(() {
-                            _isHappyWithRecommendations = false;
-                          });
-                          _showUnhappyFeedback(context);
-                        },
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: BorderSide(
-                            color: _isHappyWithRecommendations
-                                ? Colors.grey.shade400
-                                : Colors.red.shade700,
-                            width: 2,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        icon: Icon(
-                          Icons.thumb_down_outlined,
-                          color: _isHappyWithRecommendations
-                              ? Colors.grey.shade600
-                              : Colors.red.shade700,
-                        ),
-                        label: Text(
-                          "Not Helpful",
-                          style: TextStyle(
-                            color: _isHappyWithRecommendations
-                                ? Colors.grey.shade600
-                                : Colors.red.shade700,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          setState(() {
-                            _isHappyWithRecommendations = true;
-                          });
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Thank you for your feedback!"),
-                              duration: Duration(seconds: 2),
-                            ),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: _isHappyWithRecommendations
-                              ? Colors.green.shade600
-                              : Colors.grey.shade400,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        icon: const Icon(Icons.thumb_up_outlined, color: Colors.white),
-                        label: const Text(
-                          "Helpful",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
         ],
       ),
-    );
-  }
-
-  void _showUnhappyFeedback(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text("Help Us Improve"),
-          content: const Text(
-            "We're sorry these recommendations weren't helpful. "
-            "Your feedback helps us provide better suggestions in the future.\n\n"
-            "Would you like to browse the collection manually?",
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text("Stay Here"),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.pushReplacementNamed(context, '/search');
-              },
-              child: const Text("Browse Collection"),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/home',
-                  (route) => false,
-                );
-              },
-              child: const Text("Go Home"),
-            ),
-          ],
-        );
-      },
     );
   }
 }
