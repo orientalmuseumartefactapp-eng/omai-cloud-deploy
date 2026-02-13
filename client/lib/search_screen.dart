@@ -9,16 +9,32 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
-  
+
   // Mock data - replace with actual data later
   final List<Map<String, String>> _allArtefacts = [
-    {'name': 'Tang Dynasty Vase', 'category': 'Ceramics', 'location': 'Gallery 3A'},
-    {'name': 'Ming Dynasty Bowl', 'category': 'Ceramics', 'location': 'Gallery 2B'},
-    {'name': 'Ancient Silk Scroll', 'category': 'Textiles', 'location': 'Gallery 1C'},
-    {'name': 'Bronze Buddha Statue', 'category': 'Sculpture', 'location': 'Gallery 4A'},
+    {
+      'name': 'Tang Dynasty Vase',
+      'category': 'Ceramics',
+      'location': 'Gallery 3A',
+    },
+    {
+      'name': 'Ming Dynasty Bowl',
+      'category': 'Ceramics',
+      'location': 'Gallery 2B',
+    },
+    {
+      'name': 'Ancient Silk Scroll',
+      'category': 'Textiles',
+      'location': 'Gallery 1C',
+    },
+    {
+      'name': 'Bronze Buddha Statue',
+      'category': 'Sculpture',
+      'location': 'Gallery 4A',
+    },
     {'name': 'Jade Pendant', 'category': 'Jewelry', 'location': 'Gallery 5B'},
   ];
-  
+
   List<Map<String, String>> _filteredArtefacts = [];
 
   @override
@@ -33,9 +49,15 @@ class _SearchScreenState extends State<SearchScreen> {
         _filteredArtefacts = _allArtefacts;
       } else {
         _filteredArtefacts = _allArtefacts
-            .where((artefact) =>
-                artefact['name']!.toLowerCase().contains(query.toLowerCase()) ||
-                artefact['category']!.toLowerCase().contains(query.toLowerCase()))
+            .where(
+              (artefact) =>
+                  artefact['name']!.toLowerCase().contains(
+                    query.toLowerCase(),
+                  ) ||
+                  artefact['category']!.toLowerCase().contains(
+                    query.toLowerCase(),
+                  ),
+            )
             .toList();
       }
     });
@@ -68,7 +90,9 @@ class _SearchScreenState extends State<SearchScreen> {
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 hintText: 'Search by name or category...',
-                hintStyle: TextStyle(color: Colors.white.withOpacity(0.7)),
+                hintStyle: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.7),
+                ),
                 prefixIcon: const Icon(Icons.search, color: Colors.white),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -80,7 +104,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       )
                     : null,
                 filled: true,
-                fillColor: Colors.white.withOpacity(0.2),
+                fillColor: Colors.white.withValues(alpha: 0.2),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
                   borderSide: BorderSide.none,
@@ -88,7 +112,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
-          
+
           // Results
           Expanded(
             child: _filteredArtefacts.isEmpty
@@ -150,7 +174,10 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                             ],
                           ),
-                          trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                          trailing: const Icon(
+                            Icons.arrow_forward_ios,
+                            size: 16,
+                          ),
                         ),
                       );
                     },

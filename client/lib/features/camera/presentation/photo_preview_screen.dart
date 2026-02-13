@@ -1,7 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
+import '../domain/captured_photo.dart';
+
 class PhotoPreviewScreen extends StatelessWidget {
-  const PhotoPreviewScreen({super.key});
+  const PhotoPreviewScreen({required this.photo, super.key});
+
+  final CapturedPhoto photo;
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +23,7 @@ class PhotoPreviewScreen extends StatelessWidget {
           Expanded(
             child: Container(
               color: Colors.grey.shade300,
-              child: const Center(
-                child: Text("Captured Image Placeholder"),
-              ),
+              child: _PreviewContent(bytes: photo.bytes),
             ),
           ),
           Padding(
@@ -50,14 +54,18 @@ class PhotoPreviewScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(width: 16),
-                
+
                 // Submit Photo button (now on RIGHT)
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      Navigator.pushNamed(context, "/processing");
+                      Navigator.pushNamed(
+                        context,
+                        "/processing",
+                        arguments: photo,
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red.shade700,
@@ -83,6 +91,28 @@ class PhotoPreviewScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _PreviewContent extends StatelessWidget {
+  const _PreviewContent({required this.bytes});
+
+  final Uint8List bytes;
+
+  @override
+  Widget build(BuildContext context) {
+    if (bytes.isEmpty) {
+      return const Center(child: Text("No image captured yet"));
+    }
+
+    return Image.memory(
+      bytes,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.contain,
+      errorBuilder: (context, error, stackTrace) =>
+          const Center(child: Text("Unable to render image")),
     );
   }
 }

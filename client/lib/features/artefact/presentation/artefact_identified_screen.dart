@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
 class ArtefactIdentifiedScreen extends StatelessWidget {
-  const ArtefactIdentifiedScreen({super.key});
+  const ArtefactIdentifiedScreen({this.hasError = false, super.key});
+
+  final bool hasError;
 
   @override
   Widget build(BuildContext context) {
     // Simulate whether identification was successful or had errors
     final bool hasError = true; // Set to true to test error state
-    
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.red.shade700,
@@ -25,10 +27,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.home, color: Colors.white),
-            label: const Text(
-              'Home',
-              style: TextStyle(color: Colors.white),
-            ),
+            label: const Text('Home', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -39,7 +38,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // ...existing code...
-              
+
               // Captured Artefact Image (image from user & database)
               Container(
                 height: 280,
@@ -48,7 +47,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha: 0.1),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -88,10 +87,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     "AI-generated recommendations",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -107,10 +103,7 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                 ),
                 child: const Text(
                   "A stunning ceramic vase from the Tang Dynasty (618-907 CE), known for its distinctive glazing techniques and elegant form.",
-                  style: TextStyle(
-                    fontSize: 15,
-                    height: 1.5,
-                  ),
+                  style: TextStyle(fontSize: 15, height: 1.5),
                 ),
               ),
 
@@ -129,7 +122,11 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                icon: const Icon(Icons.lightbulb_outline, size: 24, color: Colors.white),
+                icon: const Icon(
+                  Icons.lightbulb_outline,
+                  size: 24,
+                  color: Colors.white,
+                ),
                 label: const Text(
                   "View Recommendations",
                   style: TextStyle(
@@ -154,7 +151,11 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                icon: Icon(Icons.cancel_outlined, color: Colors.red.shade700, size: 24),
+                icon: Icon(
+                  Icons.cancel_outlined,
+                  color: Colors.red.shade700,
+                  size: 24,
+                ),
                 label: Text(
                   "DO NOT ACCEPT",
                   style: TextStyle(

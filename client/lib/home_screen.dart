@@ -11,10 +11,7 @@ class HomeScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Colors.red.shade50,
-              Colors.white,
-            ],
+            colors: [Colors.red.shade50, Colors.white],
           ),
         ),
         child: SafeArea(
@@ -24,7 +21,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 40),
-                
+
                 // Logo/Title
                 Text(
                   'Oriental Museum',
@@ -35,20 +32,17 @@ class HomeScreen extends StatelessWidget {
                     color: Colors.red.shade800,
                   ),
                 ),
-                
+
                 const SizedBox(height: 8),
-                
+
                 Text(
                   '',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey.shade600,
-                  ),
+                  style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
                 ),
-                
+
                 const Spacer(),
-                
+
                 // Scan Artefact Card
                 _buildOptionCard(
                   context,
@@ -60,9 +54,9 @@ class HomeScreen extends StatelessWidget {
                     Navigator.pushNamed(context, '/camera');
                   },
                 ),
-                
+
                 const SizedBox(height: 20),
-                
+
                 // Search Artefact Card
                 _buildOptionCard(
                   context,
@@ -74,19 +68,16 @@ class HomeScreen extends StatelessWidget {
                     Navigator.pushNamed(context, '/search');
                   },
                 ),
-                
+
                 const Spacer(),
-                
+
                 // Footer info
                 Padding(
                   padding: const EdgeInsets.only(bottom: 20),
                   child: Text(
                     '',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade500,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
                   ),
                 ),
               ],
@@ -115,7 +106,7 @@ class HomeScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.3),
+              color: color.withValues(alpha: 0.3),
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),
@@ -123,11 +114,7 @@ class HomeScreen extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Icon(
-              icon,
-              size: 64,
-              color: Colors.white,
-            ),
+            Icon(icon, size: 64, color: Colors.white),
             const SizedBox(height: 16),
             Text(
               title,
@@ -143,7 +130,7 @@ class HomeScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.white.withOpacity(0.9),
+                color: Colors.white.withValues(alpha: 0.9),
               ),
             ),
           ],

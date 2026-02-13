@@ -49,10 +49,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
               );
             },
             icon: const Icon(Icons.home, color: Colors.white),
-            label: const Text(
-              'Home',
-              style: TextStyle(color: Colors.white),
-            ),
+            label: const Text('Home', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -71,11 +68,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
             ),
             child: Column(
               children: [
-                const Icon(
-                  Icons.recommend,
-                  size: 48,
-                  color: Colors.white,
-                ),
+                const Icon(Icons.recommend, size: 48, color: Colors.white),
                 const SizedBox(height: 12),
                 const Text(
                   "Recommended based on your interests",
@@ -91,7 +84,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                 ),
               ],
@@ -114,10 +107,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 Expanded(
                   child: Text(
                     "AI-generated recommendations",
-                    style: TextStyle(
-                      color: Colors.blue.shade900,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: Colors.blue.shade900, fontSize: 14),
                   ),
                 ),
               ],
@@ -156,9 +146,9 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                             ),
                             child: const Icon(Icons.image, size: 32),
                           ),
-                          
+
                           const SizedBox(width: 16),
-                          
+
                           // Details
                           Expanded(
                             child: Column(
@@ -203,7 +193,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                               ],
                             ),
                           ),
-                          
+
                           const Icon(Icons.arrow_forward_ios, size: 16),
                         ],
                       ),
@@ -211,6 +201,102 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   ),
                 );
               },
+            ),
+          ),
+
+          // Feedback section
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade50,
+              border: Border(top: BorderSide(color: Colors.grey.shade300)),
+            ),
+            child: Column(
+              children: [
+                const Text(
+                  "Are these recommendations helpful?",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          setState(() {
+                            _isHappyWithRecommendations = false;
+                          });
+                          _showUnhappyFeedback(context);
+                        },
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          side: BorderSide(
+                            color: _isHappyWithRecommendations
+                                ? Colors.grey.shade400
+                                : Colors.red.shade700,
+                            width: 2,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        icon: Icon(
+                          Icons.thumb_down_outlined,
+                          color: _isHappyWithRecommendations
+                              ? Colors.grey.shade600
+                              : Colors.red.shade700,
+                        ),
+                        label: Text(
+                          "Not Helpful",
+                          style: TextStyle(
+                            color: _isHappyWithRecommendations
+                                ? Colors.grey.shade600
+                                : Colors.red.shade700,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          setState(() {
+                            _isHappyWithRecommendations = true;
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("Thank you for your feedback!"),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _isHappyWithRecommendations
+                              ? Colors.green.shade600
+                              : Colors.grey.shade400,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        icon: const Icon(
+                          Icons.thumb_up_outlined,
+                          color: Colors.white,
+                        ),
+                        label: const Text(
+                          "Helpful",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ],

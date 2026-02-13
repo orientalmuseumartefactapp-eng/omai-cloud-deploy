@@ -22,10 +22,7 @@ class ArtefactDetailsScreen extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.home, color: Colors.white),
-            label: const Text(
-              'Home',
-              style: TextStyle(color: Colors.white),
-            ),
+            label: const Text('Home', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -39,7 +36,7 @@ class ArtefactDetailsScreen extends StatelessWidget {
               color: Colors.grey.shade300,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -51,10 +48,7 @@ class ArtefactDetailsScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.image, size: 80, color: Colors.grey),
                   SizedBox(height: 8),
-                  Text(
-                    "Artefact Image",
-                    style: TextStyle(color: Colors.grey),
-                  ),
+                  Text("Artefact Image", style: TextStyle(color: Colors.grey)),
                 ],
               ),
             ),
@@ -80,7 +74,10 @@ class ArtefactDetailsScreen extends StatelessWidget {
 
                 // Location
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.red.shade50,
                     borderRadius: BorderRadius.circular(8),
@@ -89,7 +86,11 @@ class ArtefactDetailsScreen extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.location_on, size: 18, color: Colors.red.shade700),
+                      Icon(
+                        Icons.location_on,
+                        size: 18,
+                        color: Colors.red.shade700,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         "Gallery 3A",
@@ -235,19 +236,13 @@ class ArtefactDetailsScreen extends StatelessWidget {
             width: 100,
             child: Text(
               label,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
             ),
           ),
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
             ),
           ),
         ],

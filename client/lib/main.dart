@@ -5,6 +5,7 @@ import 'home_screen.dart';
 import 'search_screen.dart';
 
 // Camera feature
+import 'features/camera/domain/captured_photo.dart';
 import 'features/camera/presentation/camera_screen.dart';
 import 'features/camera/presentation/photo_preview_screen.dart';
 
@@ -37,18 +38,65 @@ class MuseumApp extends StatelessWidget {
           primary: Colors.red.shade700,
         ),
       ),
-      initialRoute: '/home', // Start with homepage
-      routes: {
-        '/home': (context) => const HomeScreen(),
-        '/search': (context) => const SearchScreen(),
-        '/camera': (context) => const CameraScreen(),
-        '/preview': (context) => const PhotoPreviewScreen(),
-        '/processing': (context) => const ProcessingScreen(),
-        '/unrecognised': (context) => const UnrecognisedScreen(),
-        '/identified': (context) => const ArtefactIdentifiedScreen(),
-        '/recommendations': (context) => const RecommendationsScreen(),
-        '/details': (context) => const ArtefactDetailsScreen(),
+      initialRoute: '/home',
+      onGenerateRoute: (settings) {
+        switch (settings.name) {
+          case '/home':
+            return MaterialPageRoute(builder: (_) => const HomeScreen());
+          case '/search':
+            return MaterialPageRoute(builder: (_) => const SearchScreen());
+          case '/camera':
+            return MaterialPageRoute(builder: (_) => const CameraScreen());
+          case '/preview':
+            final args = settings.arguments;
+            if (args is CapturedPhoto) {
+              return MaterialPageRoute(
+                builder: (_) => PhotoPreviewScreen(photo: args),
+              );
+            }
+            return _missingArgsRoute('Captured photo missing for preview');
+          case '/processing':
+            final args = settings.arguments;
+            if (args is CapturedPhoto) {
+              return MaterialPageRoute(
+                builder: (_) => ProcessingScreen(photo: args),
+              );
+            }
+            return _missingArgsRoute('Captured photo missing for processing');
+          case '/unrecognised':
+            return MaterialPageRoute(
+              builder: (_) => const UnrecognisedScreen(),
+            );
+          case '/identified':
+            return MaterialPageRoute(
+              builder: (_) => const ArtefactIdentifiedScreen(),
+            );
+          case '/recommendations':
+            return MaterialPageRoute(
+              builder: (_) => const RecommendationsScreen(),
+            );
+          case '/details':
+            return MaterialPageRoute(
+              builder: (_) => const ArtefactDetailsScreen(),
+            );
+          default:
+            return _missingArgsRoute('Unknown route: ${settings.name}');
+        }
       },
     );
   }
+}
+
+Route<dynamic> _missingArgsRoute(String message) {
+  return MaterialPageRoute(
+    builder: (_) => Scaffold(
+      appBar: AppBar(title: const Text('Navigation Error')),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(message, textAlign: TextAlign.center),
+        ),
+      ),
+    ),
+  );
 }

@@ -1,4 +1,9 @@
+import 'dart:async';
+
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+
+import '../domain/captured_photo.dart';
 
 class CameraScreen extends StatefulWidget {
   const CameraScreen({super.key});
@@ -9,22 +14,95 @@ class CameraScreen extends StatefulWidget {
 
 class _CameraScreenState extends State<CameraScreen> {
   String? guidanceText = "Centre the artefact";
+  CameraController? _controller;
+  bool _initializing = true;
+  bool _captureInProgress = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_initCamera());
+  }
+
+  Future<void> _initCamera() async {
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isEmpty) {
+        setState(() {
+          _error = 'No camera available';
+          _initializing = false;
+        });
+        return;
+      }
+
+      final controller = CameraController(
+        cameras.first,
+        ResolutionPreset.medium,
+        enableAudio: false,
+      );
+
+      _controller = controller;
+      await controller.initialize();
+
+      if (!mounted) return;
+      setState(() {
+        _initializing = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Failed to start camera';
+        _initializing = false;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _captureAndNavigate() async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) return;
+
+    setState(() {
+      _captureInProgress = true;
+    });
+
+    try {
+      final file = await controller.takePicture();
+      final bytes = await file.readAsBytes();
+      final photo = CapturedPhoto(
+        bytes: bytes,
+        filePath: file.path,
+        mimeType: 'image/jpeg',
+      );
+
+      if (!mounted) return;
+      Navigator.pushNamed(context, "/preview", arguments: photo);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Capture failed')));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _captureInProgress = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-          // TODO: Replace with CameraPreview widget
-          Container(
-            color: Colors.black,
-            child: const Center(
-              child: Text(
-                "Camera Preview (placeholder)",
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
-          ),
+          _buildCameraView(),
 
           // Back to Home button (top left)
           Positioned(
@@ -43,7 +121,10 @@ class _CameraScreenState extends State<CameraScreen> {
                   },
                   borderRadius: BorderRadius.circular(30),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.black54,
                       borderRadius: BorderRadius.circular(30),
@@ -78,7 +159,9 @@ class _CameraScreenState extends State<CameraScreen> {
               child: Center(
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 8),
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.black54,
                     borderRadius: BorderRadius.circular(12),
@@ -98,9 +181,7 @@ class _CameraScreenState extends State<CameraScreen> {
             right: 0,
             child: Center(
               child: GestureDetector(
-                onTap: () {
-                  Navigator.pushNamed(context, "/preview");
-                },
+                onTap: _captureInProgress ? null : _captureAndNavigate,
                 child: Container(
                   width: 80,
                   height: 80,
@@ -115,5 +196,26 @@ class _CameraScreenState extends State<CameraScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildCameraView() {
+    if (_initializing) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_error != null) {
+      return Center(
+        child: Text(_error!, style: const TextStyle(color: Colors.white)),
+      );
+    }
+
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) {
+      return const Center(
+        child: Text('Camera not ready', style: TextStyle(color: Colors.white)),
+      );
+    }
+
+    return CameraPreview(controller);
   }
 }
