@@ -18,10 +18,6 @@ import 'features/artefact/presentation/artefact_identified_screen.dart';
 import 'features/artefact/presentation/artefact_details_screen.dart';
 import 'features/artefact/presentation/recommendations_screen.dart';
 
-void main() {
-  runApp(const MuseumApp());
-}
-
 class MuseumApp extends StatelessWidget {
   const MuseumApp({super.key});
 
