@@ -32,7 +32,8 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
         "/identified",
         arguments: results,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('Identification error: $e\n$stackTrace');
       if (!mounted) return;
       Navigator.pushReplacementNamed(context, "/unrecognised");
     }
@@ -57,12 +58,25 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
     final streamedResponse = await request.send();
     final response = await http.Response.fromStream(streamedResponse);
 
-    if (response.statusCode == 200) {
+    // Treat any 2xx as success (API sometimes returns 201)
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      debugPrint('Identification response body: ${response.body}');
       final List<dynamic> jsonList = jsonDecode(response.body);
-      return jsonList
+      final results = jsonList
           .map((json) => ImageIdentification.fromJson(json))
           .toList();
+
+      if (results.isEmpty) {
+        throw const FormatException('No artefacts returned');
+      }
+
+      return results;
     }
+
+    // Log the actual server response so we know why it failed
+    debugPrint('Server responded with status code: ${response.statusCode}');
+    debugPrint('Server response body: ${response.body}');
+
     // TODO improve error handling
     throw Exception('Failed to identify image');
   }

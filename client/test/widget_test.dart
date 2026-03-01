@@ -7,7 +7,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:client/main.dart';
+import 'package:client/app.dart';
 
 void main() {
   testWidgets('Shows home screen title', (WidgetTester tester) async {

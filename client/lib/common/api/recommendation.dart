@@ -5,10 +5,20 @@ class Recommendation {
   const Recommendation({required this.priref, required this.similarity});
 
   factory Recommendation.fromJson(Map<String, dynamic> json) {
-    return switch (json) {
-      {'priref': String priref, 'similarity': double similarity} =>
-        Recommendation(priref: priref, similarity: similarity),
-      _ => throw const FormatException('Failed to load recommendation'),
-    };
+    if (!json.containsKey('priref') || !json.containsKey('similarity')) {
+      throw const FormatException('Missing recommendation fields');
+    }
+
+    final priref = json['priref'].toString();
+    final similarityValue = json['similarity'];
+    final similarity = similarityValue is num
+        ? similarityValue.toDouble()
+        : double.tryParse(similarityValue.toString());
+
+    if (similarity == null) {
+      throw const FormatException('Invalid similarity value');
+    }
+
+    return Recommendation(priref: priref, similarity: similarity);
   }
 }

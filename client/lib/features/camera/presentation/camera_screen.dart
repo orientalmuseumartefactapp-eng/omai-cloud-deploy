@@ -12,7 +12,8 @@ class CameraScreen extends StatefulWidget {
   State<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen> {
+class _CameraScreenState extends State<CameraScreen>
+    with WidgetsBindingObserver {
   String? guidanceText = "Centre the artefact";
   CameraController? _controller;
   bool _initializing = true;
@@ -22,7 +23,23 @@ class _CameraScreenState extends State<CameraScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(_initCamera());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final CameraController? cameraController = _controller;
+
+    if (cameraController == null || !cameraController.value.isInitialized) {
+      return;
+    }
+
+    if (state == AppLifecycleState.inactive) {
+      cameraController.pausePreview();
+    } else if (state == AppLifecycleState.resumed) {
+      cameraController.resumePreview();
+    }
   }
 
   Future<void> _initCamera() async {
@@ -60,6 +77,7 @@ class _CameraScreenState extends State<CameraScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller?.dispose();
     super.dispose();
   }
@@ -82,7 +100,23 @@ class _CameraScreenState extends State<CameraScreen> {
       );
 
       if (!mounted) return;
-      Navigator.pushNamed(context, "/preview", arguments: photo);
+
+      try {
+        await controller.pausePreview();
+      } catch (_) {
+        // Ignore if not supported or already paused
+      }
+
+      if (!mounted) return;
+      await Navigator.pushNamed(context, "/preview", arguments: photo);
+
+      if (mounted) {
+        try {
+          await controller.resumePreview();
+        } catch (_) {
+          // Ignore
+        }
+      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -216,6 +250,20 @@ class _CameraScreenState extends State<CameraScreen> {
       );
     }
 
-    return CameraPreview(controller);
+    final size = MediaQuery.sizeOf(context);
+    var scale = size.aspectRatio * controller.value.aspectRatio;
+    if (scale < 1) scale = 1 / scale;
+
+    return Container(
+      color: Colors.black,
+      width: double.infinity,
+      height: double.infinity,
+      child: ClipRect(
+        child: Transform.scale(
+          scale: scale,
+          child: Center(child: CameraPreview(controller)),
+        ),
+      ),
+    );
   }
 }
