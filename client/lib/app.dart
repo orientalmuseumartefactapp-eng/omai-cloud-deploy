@@ -104,9 +104,22 @@ class MuseumApp extends StatelessWidget {
 
             return _missingArgsRoute('priref missing for recommendations');
           case '/details':
-            return MaterialPageRoute(
-              builder: (_) => const ArtefactDetailsScreen(),
-            );
+            final args = settings.arguments;
+            String? priref;
+
+            if (args is Map<String, dynamic> && args['priref'] is String) {
+              priref = args['priref'] as String;
+            } else if (args is String) {
+              priref = args;
+            }
+
+            if (priref != null && priref.isNotEmpty) {
+              return MaterialPageRoute(
+                builder: (_) => ArtefactDetailsScreen(priref: priref!),
+              );
+            }
+
+            return _missingArgsRoute('priref missing for details');
           default:
             return _missingArgsRoute('Unknown route: ${settings.name}');
         }

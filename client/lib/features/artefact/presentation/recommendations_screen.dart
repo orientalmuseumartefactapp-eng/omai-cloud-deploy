@@ -165,7 +165,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                       ),
                       child: InkWell(
                         onTap: () {
-                          Navigator.pushNamed(context, "/details");
+                          Navigator.pushNamed(
+                            context,
+                            "/details",
+                            arguments: {'priref': recommendation.priref},
+                          );
                         },
                         borderRadius: BorderRadius.circular(16),
                         child: Padding(

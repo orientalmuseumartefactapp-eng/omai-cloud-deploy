@@ -1,7 +1,27 @@
+import 'package:client/common/api/iiif_manifest.dart';
+import 'package:client/common/services/iiif_service.dart';
 import 'package:flutter/material.dart';
 
-class ArtefactDetailsScreen extends StatelessWidget {
-  const ArtefactDetailsScreen({super.key});
+class ArtefactDetailsScreen extends StatefulWidget {
+  const ArtefactDetailsScreen({required this.priref, super.key});
+
+  final String priref;
+
+  @override
+  State<ArtefactDetailsScreen> createState() => _ArtefactDetailsScreenState();
+}
+
+class _ArtefactDetailsScreenState extends State<ArtefactDetailsScreen> {
+  late final Future<IiifManifest> _manifestFuture;
+  late final Future<Uri> _thumbnailFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    final service = IIIFService();
+    _manifestFuture = service.fetchArtefactManifest(widget.priref);
+    _thumbnailFuture = service.fetchArtefactThumbnail(widget.priref);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +32,6 @@ class ArtefactDetailsScreen extends StatelessWidget {
         title: const Text("Artefact Details"),
         elevation: 0,
         actions: [
-          // Home button with label
           TextButton.icon(
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
@@ -26,177 +45,145 @@ class ArtefactDetailsScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          // Artefact Image
-          Container(
-            height: 300,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade300,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
+      body: FutureBuilder<IiifManifest>(
+        future: _manifestFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  'Unable to load artefact details.',
+                  style: TextStyle(color: Colors.red.shade700, fontSize: 16),
+                  textAlign: TextAlign.center,
                 ),
-              ],
-            ),
-            child: const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.image, size: 80, color: Colors.grey),
-                  SizedBox(height: 8),
-                  Text("Artefact Image", style: TextStyle(color: Colors.grey)),
-                ],
               ),
-            ),
-          ),
+            );
+          }
 
-          // Content
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Artefact Name
-                Text(
-                  "Tang Dynasty Vase",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.red.shade900,
-                  ),
-                ),
+          final manifest = snapshot.data;
+          if (manifest == null) {
+            return const Center(child: Text('No details available.'));
+          }
 
-                const SizedBox(height: 12),
-
-                // Location
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.red.shade50,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.red.shade200),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.location_on,
-                        size: 18,
-                        color: Colors.red.shade700,
+          return ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              // Artefact Image
+              FutureBuilder<Uri>(
+                future: _thumbnailFuture,
+                builder: (context, thumbSnapshot) {
+                  Widget child;
+                  if (thumbSnapshot.connectionState == ConnectionState.done &&
+                      thumbSnapshot.hasData) {
+                    child = Image.network(
+                      thumbSnapshot.data!.toString(),
+                      width: double.infinity,
+                      height: 300,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _imageFallback(),
+                    );
+                  } else if (thumbSnapshot.hasError) {
+                    child = _imageFallback();
+                  } else {
+                    child = const Center(
+                      child: SizedBox(
+                        width: 32,
+                        height: 32,
+                        child: CircularProgressIndicator(strokeWidth: 2),
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "Gallery 3A",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.red.shade700,
+                    );
+                  }
+
+                  return Container(
+                    height: 300,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: child,
+                  );
+                },
+              ),
+
+              // Content
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Artefact Name
+                    Text(
+                      manifest.label,
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red.shade900,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // Description Section
+                    _buildSection(
+                      title: "Description",
+                      content: manifest.description,
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // Action Buttons
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.pushNamed(
+                          context,
+                          '/recommendations',
+                          arguments: {'priref': widget.priref},
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red.shade700,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 24),
-
-                // Description Section
-                _buildSection(
-                  title: "Description",
-                  content:
-                      "This is a stunning ceramic vase from the Tang Dynasty (618-907 CE). "
-                      "The Tang Dynasty is known for its cultural prosperity and artistic achievements. "
-                      "This particular piece showcases the exceptional glazing techniques and elegant "
-                      "forms that characterized pottery from this period.",
-                ),
-
-                const SizedBox(height: 20),
-
-                // Historical Context Section
-                _buildSection(
-                  title: "Historical Context",
-                  content:
-                      "During the Tang Dynasty, China experienced a golden age of cultural and artistic "
-                      "development. The ceramic industry flourished, with artisans developing new glazing "
-                      "techniques and innovative firing methods. This vase represents the high level of "
-                      "craftsmanship achieved during this period.",
-                ),
-
-                const SizedBox(height: 20),
-
-                // Materials & Technique Section
-                _buildSection(
-                  title: "Materials & Technique",
-                  content:
-                      "Crafted from fine clay and finished with a distinctive glaze, this vase "
-                      "demonstrates the advanced ceramic technology of the Tang Dynasty. The firing "
-                      "process required precise temperature control and multiple stages to achieve "
-                      "the final lustrous appearance.",
-                ),
-
-                const SizedBox(height: 24),
-
-                // Action Buttons
-                ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/recommendations');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red.shade700,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  icon: const Icon(Icons.recommend, color: Colors.white),
-                  label: const Text(
-                    "Similar Items",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 24),
-
-                // Additional Information
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Additional Information",
+                      icon: const Icon(Icons.recommend, color: Colors.white),
+                      label: const Text(
+                        "Similar Items",
                         style: TextStyle(
-                          fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Colors.grey.shade800,
+                          color: Colors.white,
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      _buildInfoRow("Period", "Tang Dynasty (618-907 CE)"),
-                      _buildInfoRow("Origin", "China"),
-                      _buildInfoRow("Material", "Ceramic with glaze"),
-                      _buildInfoRow("Acquisition", "1965"),
-                    ],
-                  ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Text(
+                      'Reference: ${widget.priref}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -226,25 +213,14 @@ class ArtefactDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _imageFallback() {
+    return const Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(
-            width: 100,
-            child: Text(
-              label,
-              style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-            ),
-          ),
+          Icon(Icons.image, size: 80, color: Colors.grey),
+          SizedBox(height: 8),
+          Text("Artefact Image", style: TextStyle(color: Colors.grey)),
         ],
       ),
     );

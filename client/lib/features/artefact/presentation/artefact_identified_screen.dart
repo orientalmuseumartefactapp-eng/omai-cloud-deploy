@@ -249,7 +249,22 @@ class _ArtefactIdentifiedScreenState extends State<ArtefactIdentifiedScreen> {
 
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/details');
+                      if (_bestIdentification == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'No artefact ID available for details',
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+
+                      Navigator.pushNamed(
+                        context,
+                        '/details',
+                        arguments: {'priref': _bestIdentification!.priref},
+                      );
                     },
                     child: Text(
                       "View Full Details →",
