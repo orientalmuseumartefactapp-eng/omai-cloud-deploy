@@ -22,15 +22,17 @@ class ArtefactIdentifiedScreen extends StatefulWidget {
 
 class _ArtefactIdentifiedScreenState extends State<ArtefactIdentifiedScreen> {
   late final Future<IiifManifest?> _manifestFuture;
+  late final ImageIdentification? _bestIdentification;
 
   @override
   void initState() {
     super.initState();
+    _bestIdentification = _highestConfidence(widget.results);
     _manifestFuture = _loadManifest();
   }
 
   Future<IiifManifest?> _loadManifest() async {
-    final best = _highestConfidence(widget.results);
+    final best = _bestIdentification;
     if (best == null) return null;
     final service = IIIFService();
     return service.fetchArtefactManifest(best.priref);
@@ -175,7 +177,22 @@ class _ArtefactIdentifiedScreenState extends State<ArtefactIdentifiedScreen> {
 
                   ElevatedButton.icon(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/recommendations');
+                      if (_bestIdentification == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'No artefact ID available for recommendations',
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+
+                      Navigator.pushNamed(
+                        context,
+                        '/recommendations',
+                        arguments: {'priref': _bestIdentification!.priref},
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red.shade700,

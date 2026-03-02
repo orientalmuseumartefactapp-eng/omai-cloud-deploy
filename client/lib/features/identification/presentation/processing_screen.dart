@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:client/common/api/identification.dart';
+import 'package:client/common/services/api_service.dart';
 import 'package:client/config/flavor_config.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +26,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
 
   Future<void> _processIdentification() async {
     try {
-      final results = await fetchIdentification();
+      final results = await ApiService.fetchIdentification(widget.photo.bytes);
       if (!mounted) return;
       Navigator.pushReplacementNamed(
         context,
@@ -42,42 +43,5 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(body: Center(child: CircularProgressIndicator()));
-  }
-
-  Future<List<ImageIdentification>> fetchIdentification() async {
-    final apiUrl = "${FlavorConfig.shared.baseUrl}/image/identify";
-    final request = http.MultipartRequest('POST', Uri.parse(apiUrl));
-    request.files.add(
-      http.MultipartFile.fromBytes(
-        'image',
-        widget.photo.bytes,
-        filename: 'photo.jpg',
-      ),
-    );
-
-    final streamedResponse = await request.send();
-    final response = await http.Response.fromStream(streamedResponse);
-
-    // Treat any 2xx as success (API sometimes returns 201)
-    if (response.statusCode >= 200 && response.statusCode < 300) {
-      debugPrint('Identification response body: ${response.body}');
-      final List<dynamic> jsonList = jsonDecode(response.body);
-      final results = jsonList
-          .map((json) => ImageIdentification.fromJson(json))
-          .toList();
-
-      if (results.isEmpty) {
-        throw const FormatException('No artefacts returned');
-      }
-
-      return results;
-    }
-
-    // Log the actual server response so we know why it failed
-    debugPrint('Server responded with status code: ${response.statusCode}');
-    debugPrint('Server response body: ${response.body}');
-
-    // TODO improve error handling
-    throw Exception('Failed to identify image');
   }
 }

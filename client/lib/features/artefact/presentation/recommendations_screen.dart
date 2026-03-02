@@ -1,34 +1,42 @@
+import 'package:client/common/api/recommendation.dart';
+import 'package:client/common/api/iiif_manifest.dart';
+import 'package:client/common/services/api_service.dart';
+import 'package:client/common/services/iiif_service.dart';
 import 'package:flutter/material.dart';
 
 class RecommendationsScreen extends StatefulWidget {
-  const RecommendationsScreen({super.key});
+  const RecommendationsScreen({required this.priref, super.key});
+
+  final String priref;
 
   @override
   State<RecommendationsScreen> createState() => _RecommendationsScreenState();
 }
 
 class _RecommendationsScreenState extends State<RecommendationsScreen> {
-  // Mock recommended artifacts - in real app, these would be personalised
-  final List<Map<String, String>> _recommendations = [
-    {
-      'name': 'Ming Dynasty Bowl',
-      'reason': 'Similar ceramic techniques',
-      'category': 'Ceramics',
-      'location': 'Gallery 2B',
-    },
-    {
-      'name': 'Song Dynasty Plate',
-      'reason': 'Same time period',
-      'category': 'Ceramics',
-      'location': 'Gallery 3C',
-    },
-    {
-      'name': 'Ancient Glazed Jar',
-      'reason': 'Similar glazing style',
-      'category': 'Ceramics',
-      'location': 'Gallery 3A',
-    },
-  ];
+  late final Future<List<Recommendation>> _recommendationsFuture;
+  final Map<String, Future<Uri>> _thumbnailFutures = {};
+  final Map<String, Future<IiifManifest>> _manifestFutures = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _recommendationsFuture = ApiService.fetchRecommendation(widget.priref, 3);
+  }
+
+  Future<Uri> _thumbnailFor(String priref) {
+    return _thumbnailFutures.putIfAbsent(
+      priref,
+      () => IIIFService().fetchArtefactThumbnail(priref),
+    );
+  }
+
+  Future<IiifManifest> _manifestFor(String priref) {
+    return _manifestFutures.putIfAbsent(
+      priref,
+      () => IIIFService().fetchArtefactManifest(priref),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +88,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "",
+                  "Artefact ID: ${widget.priref}",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -116,89 +124,159 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
 
           // Recommendations list
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: _recommendations.length,
-              itemBuilder: (context, index) {
-                final recommendation = _recommendations[index];
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.pushNamed(context, "/details");
-                    },
-                    borderRadius: BorderRadius.circular(16),
+            child: FutureBuilder<List<Recommendation>>(
+              future: _recommendationsFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (snapshot.hasError) {
+                  return Center(
                     child: Padding(
                       padding: const EdgeInsets.all(16),
-                      child: Row(
-                        children: [
-                          // Image placeholder
-                          Container(
-                            width: 80,
-                            height: 80,
-                            decoration: BoxDecoration(
-                              color: Colors.grey.shade300,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Icon(Icons.image, size: 32),
-                          ),
+                      child: Text(
+                        'Failed to load recommendations',
+                        style: TextStyle(color: Colors.red.shade700),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  );
+                }
 
-                          const SizedBox(width: 16),
+                final recommendations = snapshot.data ?? [];
 
-                          // Details
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  recommendation['name']!,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.lightbulb_outline,
-                                      size: 16,
-                                      color: Colors.amber.shade700,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Expanded(
-                                      child: Text(
-                                        recommendation['reason']!,
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          color: Colors.grey.shade700,
+                if (recommendations.isEmpty) {
+                  return const Center(
+                    child: Text('No recommendations available'),
+                  );
+                }
+
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: recommendations.length,
+                  itemBuilder: (context, index) {
+                    final recommendation = recommendations[index];
+                    return Card(
+                      margin: const EdgeInsets.only(bottom: 16),
+                      elevation: 2,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.pushNamed(context, "/details");
+                        },
+                        borderRadius: BorderRadius.circular(16),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              // Thumbnail
+                              FutureBuilder<Uri>(
+                                future: _thumbnailFor(recommendation.priref),
+                                builder: (context, thumbSnapshot) {
+                                  Widget child;
+                                  if (thumbSnapshot.connectionState ==
+                                          ConnectionState.done &&
+                                      thumbSnapshot.hasData) {
+                                    child = ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.network(
+                                        thumbSnapshot.data!.toString(),
+                                        width: 80,
+                                        height: 80,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            const Icon(
+                                              Icons.image_not_supported,
+                                            ),
+                                      ),
+                                    );
+                                  } else if (thumbSnapshot.hasError) {
+                                    child = const Icon(
+                                      Icons.image_not_supported,
+                                    );
+                                  } else {
+                                    child = const Center(
+                                      child: SizedBox(
+                                        width: 24,
+                                        height: 24,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
                                         ),
                                       ),
+                                    );
+                                  }
+
+                                  return Container(
+                                    width: 80,
+                                    height: 80,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade300,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: child,
+                                  );
+                                },
+                              ),
+
+                              const SizedBox(width: 16),
+
+                              // Details
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    FutureBuilder<IiifManifest>(
+                                      future: _manifestFor(
+                                        recommendation.priref,
+                                      ),
+                                      builder: (context, manifestSnapshot) {
+                                        final label = manifestSnapshot.hasData
+                                            ? manifestSnapshot.data!.label
+                                            : 'Artefact ${recommendation.priref}';
+
+                                        return Text(
+                                          label,
+                                          style: const TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.lightbulb_outline,
+                                          size: 16,
+                                          color: Colors.amber.shade700,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Expanded(
+                                          child: Text(
+                                            'Similarity ${(recommendation.similarity * 100).toStringAsFixed(1)}%',
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              color: Colors.grey.shade700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  recommendation['location']!,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: Colors.red.shade700,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                              ),
 
-                          const Icon(Icons.arrow_forward_ios, size: 16),
-                        ],
+                              const Icon(Icons.arrow_forward_ios, size: 16),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 );
               },
             ),

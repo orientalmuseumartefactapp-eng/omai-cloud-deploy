@@ -87,9 +87,22 @@ class MuseumApp extends StatelessWidget {
               'Captured photo missing for identified screen',
             );
           case '/recommendations':
-            return MaterialPageRoute(
-              builder: (_) => const RecommendationsScreen(),
-            );
+            final args = settings.arguments;
+            String? priref;
+
+            if (args is Map<String, dynamic> && args['priref'] is String) {
+              priref = args['priref'] as String;
+            } else if (args is String) {
+              priref = args;
+            }
+
+            if (priref != null && priref.isNotEmpty) {
+              return MaterialPageRoute(
+                builder: (_) => RecommendationsScreen(priref: priref!),
+              );
+            }
+
+            return _missingArgsRoute('priref missing for recommendations');
           case '/details':
             return MaterialPageRoute(
               builder: (_) => const ArtefactDetailsScreen(),
