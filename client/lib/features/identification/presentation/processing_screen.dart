@@ -30,7 +30,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
       Navigator.pushReplacementNamed(
         context,
         "/identified",
-        arguments: results,
+        arguments: {'photo': widget.photo, 'results': results},
       );
     } catch (e, stackTrace) {
       debugPrint('Identification error: $e\n$stackTrace');

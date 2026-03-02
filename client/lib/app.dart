@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import 'search_screen.dart';
 
+import 'common/api/identification.dart';
+
 // Camera feature
 import 'features/camera/domain/captured_photo.dart';
 import 'features/camera/presentation/camera_screen.dart';
@@ -64,8 +66,25 @@ class MuseumApp extends StatelessWidget {
               builder: (_) => const UnrecognisedScreen(),
             );
           case '/identified':
-            return MaterialPageRoute(
-              builder: (_) => const ArtefactIdentifiedScreen(),
+            final args = settings.arguments;
+            if (args is Map<String, dynamic>) {
+              final photo = args['photo'];
+              final results = args['results'];
+
+              if (photo is CapturedPhoto) {
+                return MaterialPageRoute(
+                  builder: (_) => ArtefactIdentifiedScreen(
+                    photo: photo,
+                    results: results is List<ImageIdentification>
+                        ? results
+                        : null,
+                  ),
+                );
+              }
+            }
+
+            return _missingArgsRoute(
+              'Captured photo missing for identified screen',
             );
           case '/recommendations':
             return MaterialPageRoute(

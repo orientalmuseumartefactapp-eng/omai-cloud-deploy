@@ -1,15 +1,48 @@
+import 'package:client/common/api/identification.dart';
+import 'package:client/common/api/iiif_manifest.dart';
+import 'package:client/common/services/iiif_service.dart';
 import 'package:flutter/material.dart';
 
-class ArtefactIdentifiedScreen extends StatelessWidget {
-  const ArtefactIdentifiedScreen({this.hasError = false, super.key});
+import '../../camera/domain/captured_photo.dart';
 
-  final bool hasError;
+class ArtefactIdentifiedScreen extends StatefulWidget {
+  const ArtefactIdentifiedScreen({
+    required this.photo,
+    this.results,
+    super.key,
+  });
+
+  final CapturedPhoto photo;
+  final List<ImageIdentification>? results;
+
+  @override
+  State<ArtefactIdentifiedScreen> createState() =>
+      _ArtefactIdentifiedScreenState();
+}
+
+class _ArtefactIdentifiedScreenState extends State<ArtefactIdentifiedScreen> {
+  late final Future<IiifManifest?> _manifestFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _manifestFuture = _loadManifest();
+  }
+
+  Future<IiifManifest?> _loadManifest() async {
+    final best = _highestConfidence(widget.results);
+    if (best == null) return null;
+    final service = IIIFService();
+    return service.fetchArtefactManifest(best.priref);
+  }
+
+  ImageIdentification? _highestConfidence(List<ImageIdentification>? results) {
+    if (results == null || results.isEmpty) return null;
+    return results.reduce((a, b) => a.confidence >= b.confidence ? a : b);
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Simulate whether identification was successful or had errors
-    final bool hasError = true; // Set to true to test error state
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.red.shade700,
@@ -17,7 +50,6 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
         title: const Text("Identified"),
         elevation: 0,
         actions: [
-          // Home button with label
           TextButton.icon(
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
@@ -31,160 +63,191 @@ class ArtefactIdentifiedScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // ...existing code...
+      body: FutureBuilder<IiifManifest?>(
+        future: _manifestFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
 
-              // Captured Artefact Image (image from user & database)
-              Container(
-                height: 280,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Center(
-                  child: Text(
-                    "Artefact Image\n(taken by user)",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey),
-                  ),
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  'Unable to load artefact details.',
+                  style: TextStyle(color: Colors.red.shade700, fontSize: 16),
+                  textAlign: TextAlign.center,
                 ),
               ),
+            );
+          }
 
-              const SizedBox(height: 24),
+          final manifest = snapshot.data;
 
-              // Artefact Name
-              Text(
-                "Tang Dynasty Vase",
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.red.shade900,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              // AI-generated note
-              Row(
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(
-                    Icons.info_outline,
-                    size: 18,
-                    color: Colors.grey.shade600,
+                  Container(
+                    height: 280,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: widget.photo.hasBytes
+                          ? Image.memory(
+                              widget.photo.bytes,
+                              width: double.infinity,
+                              height: double.infinity,
+                              fit: BoxFit.cover,
+                            )
+                          : Container(
+                              color: Colors.grey.shade200,
+                              alignment: Alignment.center,
+                              child: const Text(
+                                "No image available",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.grey),
+                              ),
+                            ),
+                    ),
                   ),
-                  const SizedBox(width: 6),
+
+                  const SizedBox(height: 24),
+
                   Text(
-                    "AI-generated recommendations",
-                    style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+                    manifest?.label ?? 'Artefact',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.red.shade900,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.info_outline,
+                        size: 18,
+                        color: Colors.grey.shade600,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        "AI-generated recommendations",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.red.shade50,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      manifest?.description ??
+                          'Description unavailable for this artefact.',
+                      style: const TextStyle(fontSize: 15, height: 1.5),
+                    ),
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/recommendations');
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red.shade700,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: const Icon(
+                      Icons.lightbulb_outline,
+                      size: 24,
+                      color: Colors.white,
+                    ),
+                    label: const Text(
+                      "View Recommendations",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      _showFeedbackDialog(context);
+                    },
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      side: BorderSide(color: Colors.red.shade700, width: 2),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: Icon(
+                      Icons.cancel_outlined,
+                      color: Colors.red.shade700,
+                      size: 24,
+                    ),
+                    label: Text(
+                      "DO NOT ACCEPT",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red.shade700,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/details');
+                    },
+                    child: Text(
+                      "View Full Details →",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.red.shade700,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ],
               ),
-
-              const SizedBox(height: 24),
-
-              // Brief description
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.red.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Text(
-                  "A stunning ceramic vase from the Tang Dynasty (618-907 CE), known for its distinctive glazing techniques and elegant form.",
-                  style: TextStyle(fontSize: 15, height: 1.5),
-                ),
-              ),
-
-              const SizedBox(height: 32),
-
-              // View Recommendations Button
-              ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.pushNamed(context, '/recommendations');
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red.shade700,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                icon: const Icon(
-                  Icons.lightbulb_outline,
-                  size: 24,
-                  color: Colors.white,
-                ),
-                label: const Text(
-                  "View Recommendations",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              // DO NOT ACCEPT Button
-              OutlinedButton.icon(
-                onPressed: () {
-                  _showFeedbackDialog(context);
-                },
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  side: BorderSide(color: Colors.red.shade700, width: 2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                icon: Icon(
-                  Icons.cancel_outlined,
-                  color: Colors.red.shade700,
-                  size: 24,
-                ),
-                label: Text(
-                  "DO NOT ACCEPT",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.red.shade700,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // View Details Button
-              TextButton(
-                onPressed: () {
-                  Navigator.pushNamed(context, '/details');
-                },
-                child: Text(
-                  "View Full Details →",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.red.shade700,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
