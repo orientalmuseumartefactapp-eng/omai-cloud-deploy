@@ -1,3 +1,4 @@
+import 'package:client/common/utils/app_colours.dart';
 import 'package:client/common/widgets/glass_option_card.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -48,7 +49,11 @@ class _HomeScreenState extends State<HomeScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF7B1E1E), Color(0xFFB71C1C), Color(0xFFFDF6F0)],
+            colors: [
+              AppColours.darkRed,
+              AppColours.strongRed,
+              AppColours.lightOrangeyGray,
+            ],
           ),
         ),
         child: SafeArea(
@@ -67,13 +72,6 @@ class _HomeScreenState extends State<HomeScreen>
                     Center(
                       child: Container(
                         padding: const EdgeInsets.all(22),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white.withValues(alpha: 0.15),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.25),
-                          ),
-                        ),
                         child: Image.asset(
                           "assets/Oriental-Museum-Thacker-Gallery.jpg",
                         ),
@@ -105,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
                     ),
 
-                    const Spacer(),
+                    const SizedBox(height: 24),
 
                     GlassOptionCard(
                       icon: Icons.camera_alt_outlined,
@@ -118,16 +116,32 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
 
                     const Spacer(),
-
-                    Text(
-                      'Powered by AI',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: Colors.white.withValues(alpha: 0.7),
+                    Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Powered by AI',
+                              style: GoogleFonts.poppins(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white.withValues(alpha: 0.9),
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-
                     const SizedBox(height: 20),
                   ],
                 ),
