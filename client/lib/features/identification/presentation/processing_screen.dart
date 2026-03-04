@@ -28,6 +28,17 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
     try {
       final results = await ApiService.fetchIdentification(widget.photo.bytes);
       if (!mounted) return;
+
+      final bestMatch = results.reduce(
+        (a, b) => a.confidence >= b.confidence ? a : b,
+      );
+      final minConfidence = FlavorConfig.shared.minIdentificationConfidence;
+
+      if (bestMatch.confidence < minConfidence) {
+        Navigator.pushReplacementNamed(context, "/unrecognised");
+        return;
+      }
+
       Navigator.pushReplacementNamed(
         context,
         "/identified",
