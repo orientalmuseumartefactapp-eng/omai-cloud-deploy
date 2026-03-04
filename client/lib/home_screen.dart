@@ -57,18 +57,6 @@ class HomeScreen extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Search Artefact Card
-                _buildOptionCard(
-                  context,
-                  icon: Icons.search,
-                  title: 'Search Artefact',
-                  description: 'Browse our collection by name or category',
-                  color: Colors.red.shade900,
-                  onTap: () {
-                    Navigator.pushNamed(context, '/search');
-                  },
-                ),
-
                 const Spacer(),
 
                 // Footer info
