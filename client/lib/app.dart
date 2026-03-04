@@ -40,7 +40,7 @@ class MuseumApp extends StatelessWidget {
       onGenerateRoute: (settings) {
         switch (settings.name) {
           case '/home':
-            return MaterialPageRoute(builder: (_) => const HomeScreen());
+            return MaterialPageRoute(builder: (_) => HomeScreen());
           case '/search':
             return MaterialPageRoute(builder: (_) => const SearchScreen());
           case '/camera':
