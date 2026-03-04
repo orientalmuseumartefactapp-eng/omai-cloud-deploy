@@ -46,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen>
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
+          // Direction of gradient
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -84,7 +85,8 @@ class _HomeScreenState extends State<HomeScreen>
                     Text(
                       'Oriental Museum',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.playfairDisplay(
+                      style: TextStyle(
+                        fontFamily: 'PlayfairDisplay',
                         fontSize: 36,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -131,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen>
                           children: [
                             Text(
                               'Powered by AI',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.inter(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white.withValues(alpha: 0.9),
