@@ -1,3 +1,4 @@
+import 'package:client/common/utils/app_colours.dart';
 import 'package:flutter/material.dart';
 
 // Home and Search screens (place in lib/ or create new feature folder)
@@ -32,8 +33,8 @@ class MuseumApp extends StatelessWidget {
         primarySwatch: Colors.red,
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.red.shade700,
-          primary: Colors.red.shade700,
+          seedColor: AppColours.darkRed,
+          primary: AppColours.darkRed,
         ),
       ),
       initialRoute: '/home',
