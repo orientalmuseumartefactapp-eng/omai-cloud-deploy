@@ -1,4 +1,4 @@
-import 'dart:ui';
+import 'package:client/common/widgets/glass_option_card.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -69,9 +69,9 @@ class _HomeScreenState extends State<HomeScreen>
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withOpacity(0.15),
+                          color: Colors.white.withValues(alpha: 0.15),
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.25),
+                            color: Colors.white.withValues(alpha: 0.25),
                           ),
                         ),
                         child: Image.asset(
@@ -101,13 +101,13 @@ class _HomeScreenState extends State<HomeScreen>
                       textAlign: TextAlign.center,
                       style: GoogleFonts.poppins(
                         fontSize: 16,
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withValues(alpha: 0.85),
                       ),
                     ),
 
                     const Spacer(),
 
-                    _GlassOptionCard(
+                    GlassOptionCard(
                       icon: Icons.camera_alt_outlined,
                       title: 'Scan Artefact',
                       description:
@@ -124,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen>
                       textAlign: TextAlign.center,
                       style: GoogleFonts.poppins(
                         fontSize: 12,
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                       ),
                     ),
 
