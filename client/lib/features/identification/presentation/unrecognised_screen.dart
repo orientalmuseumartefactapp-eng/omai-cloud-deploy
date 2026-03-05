@@ -1,3 +1,4 @@
+import 'package:client/common/widgets/ai_information_button.dart';
 import 'package:flutter/material.dart';
 
 class UnrecognisedScreen extends StatelessWidget {
@@ -12,6 +13,7 @@ class UnrecognisedScreen extends StatelessWidget {
         title: const Text("Not Recognised"),
         elevation: 0,
         actions: [
+          const AIInformationButton(),
           // Home button with label
           TextButton.icon(
             onPressed: () {
@@ -22,10 +24,7 @@ class UnrecognisedScreen extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.home, color: Colors.white),
-            label: const Text(
-              'Home',
-              style: TextStyle(color: Colors.white),
-            ),
+            label: const Text('Home', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -35,7 +34,7 @@ class UnrecognisedScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 40),
-            
+
             // Error icon
             Container(
               padding: const EdgeInsets.all(24),
@@ -49,17 +48,17 @@ class UnrecognisedScreen extends StatelessWidget {
                 color: Colors.orange.shade700,
               ),
             ),
-            
+
             const SizedBox(height: 24),
-            
+
             const Text(
               "We couldn't recognise the artefact.",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
-            
+
             const SizedBox(height: 16),
-            
+
             Text(
               "Common reasons include poor lighting, blur, or the artefact not being fully in view.",
               textAlign: TextAlign.center,
@@ -69,9 +68,9 @@ class UnrecognisedScreen extends StatelessWidget {
                 height: 1.5,
               ),
             ),
-            
+
             const SizedBox(height: 40),
-            
+
             // Retake Photo button
             SizedBox(
               width: double.infinity,
@@ -98,9 +97,9 @@ class UnrecognisedScreen extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             const SizedBox(height: 12),
-            
+
             // Browse Collection button
             SizedBox(
               width: double.infinity,
@@ -126,9 +125,9 @@ class UnrecognisedScreen extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             const SizedBox(height: 12),
-            
+
             // Return Home button
             TextButton(
               onPressed: () {
@@ -140,10 +139,7 @@ class UnrecognisedScreen extends StatelessWidget {
               },
               child: Text(
                 "Return to Home",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey.shade700,
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.grey.shade700),
               ),
             ),
           ],

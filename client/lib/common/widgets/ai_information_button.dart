@@ -17,7 +17,7 @@ class AIInformationButton extends StatelessWidget {
           ),
           title: Row(
             children: [
-              Icon(Icons.psychology, color: AppColours.darkRed),
+              Icon(Icons.psychology, color: AppColours.strongRed),
               const SizedBox(width: 10),
               const Text("How it works"),
             ],
@@ -74,7 +74,7 @@ class AIInformationButton extends StatelessWidget {
       icon: Icon(
         Icons.info_outline,
         size: iconSize,
-        color: iconColor ?? Colors.grey.shade600,
+        color: iconColor ?? Colors.white,
       ),
       onPressed: () => _showAIInfoDialog(context),
       tooltip: "Learn about AI identification",
