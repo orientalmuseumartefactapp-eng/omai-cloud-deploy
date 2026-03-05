@@ -1,6 +1,7 @@
 /// CODE FOLLOWS WCAG 2.1 AA Accessibility guidelines on this screen
 import 'package:client/common/utils/app_colours.dart';
 import 'package:client/common/widgets/glass_option_card.dart';
+import 'package:client/features/floor/floor_plan_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -144,6 +145,28 @@ class _HomeScreenState extends State<HomeScreen>
                             'Take a photo to identify and explore its history',
                         onTap: () {
                           Navigator.pushNamed(context, '/camera');
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // WCAG 4.1.2: Define as a button
+                    Semantics(
+                      button: true,
+                      label: 'View Floor Plan',
+                      hint: 'Opens an interactive 3D map of the museum',
+                      child: GlassOptionCard(
+                        icon:
+                            Icons.map_outlined, // Better icon for a floor plan
+                        title: 'Explore Museum Map',
+                        description: 'View the 3D layout and find galleries',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const FloorPlanScreen(),
+                            ),
+                          );
                         },
                       ),
                     ),
