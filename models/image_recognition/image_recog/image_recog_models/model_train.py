@@ -7,7 +7,6 @@ from pathlib import Path
 
 import logging
 # Personal Logging
-from ..utils.logging_config import setup_logging
 
 import cv2
 import torch
