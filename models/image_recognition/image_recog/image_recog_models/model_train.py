@@ -3,19 +3,21 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from itertools import repeat
 import logging
+# Personal Logging
+from ..utils.logging_config import setup_logging
 
 import cv2
 import torch
 from dotenv import load_dotenv
 from PIL import Image
 from pillow_heif import register_heif_opener
-from image_recog.clip_model import clip_model
+from ..clip_model import clip_model
 
 """
 Purpose: Extract Image Embeddings from dataset and save them in a file called image_embeddings.pt
 """
 
-
+setup_logging()
 load_dotenv()
 
 # https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
@@ -98,7 +100,7 @@ def load_images(model, preprocess, img_path):
     return image
 
 
-def add_image_embeddings(model, preprocess, dataset_dir, device):
+def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10):
     ### Add each image file to dictionary called image_embeddings ###
     image_embeddings = {}
 
@@ -110,13 +112,20 @@ def add_image_embeddings(model, preprocess, dataset_dir, device):
         img_paths = [os.path.join(folder_path, file)
                      for file in os.listdir(folder_path)]
 
+        img_paths_len = len(img_paths)
+        # If above, then only up to max image bound
+        if img_paths_len > max_image_bound:
+            img_paths_to_use = img_paths[:max_image_bound]
+        else:
+            img_paths_to_use = img_paths
+
         start = time.time()
         ### Multi-threading Image Loading and Preprocessing ###
         # Map fixed model/preprocess to each image path using repeat so executor.map receives iterables of equal length
         with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
             preprocessed_images = list(
                 executor.map(load_images, repeat(model),
-                             repeat(preprocess), img_paths)
+                             repeat(preprocess), img_paths_to_use)
             )
         preprocessed_images = [
             img for img in preprocessed_images if img is not None]
@@ -214,3 +223,8 @@ def setup():
 
     ### Unsuccessful embedding calculations ###
     return None
+
+if __name__ == "__main__":
+    setup()
+
+
