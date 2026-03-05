@@ -2,6 +2,9 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from itertools import repeat
+
+from pathlib import Path
+
 import logging
 # Personal Logging
 from ..utils.logging_config import setup_logging
@@ -13,19 +16,25 @@ from PIL import Image
 from pillow_heif import register_heif_opener
 from ..clip_model import clip_model
 
+BASE_DIR = Path(__file__).resolve().parents[1] #image_recog/
+CACHE_PATH = BASE_DIR / "cache" / "image_embeddings.pt"
+
+CACHE_PATH.parent.mkdir(exist_ok=True)
+
+
 """
 Purpose: Extract Image Embeddings from dataset and save them in a file called image_embeddings.pt
 """
 
-setup_logging()
+logger = setup_logging()
 load_dotenv()
 
 # https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
 register_heif_opener()  # required to deal with HEIC apple files
 
 # https://docs.python.org/3/howto/logging.html
-logger = logging.getLogger(__name__)
-logging.getLogger("PIL").setLevel(logging.WARNING)
+pil_logger = logging.getLogger("PIL")
+pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 
@@ -33,7 +42,7 @@ total_gpu_batching_time = 0.0
 total_img_embed_time = 0.0
 
 
-def save_embeddings_to_file(image_embeddings, cache_path="image_embeddings.pt"):
+def save_embeddings_to_file(image_embeddings, cache_path=CACHE_PATH):
     try:
         torch.save(image_embeddings, cache_path)
         logger.info(f"Image Dataset Embeddings cached to {cache_path}")
@@ -186,7 +195,8 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
             logger.exception(
                 f"Failed to encode image - folder path: {folder_path}")
             continue
-        logger.info("FINISHED embedding dataset.")
+        logger.info(f"Finished embedding class: {class_name}")
+    logger.info(f"FINISHED embedding dataset: ({len(image_embeddings)})")
     return image_embeddings
 
 
@@ -204,7 +214,7 @@ def setup():
         raise TypeError("Dataset Directory is the incorrect data type")
 
     ### PRE-COMPUTED EMBEDDINGS ###
-    cache_path = "image_embeddings.pt"
+    cache_path = CACHE_PATH
 
     ### Load embeddings from file ###
     image_embeddings = load_embeddings(cache_path, clip_model.get_device())
