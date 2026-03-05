@@ -2,6 +2,7 @@ import io
 import heapq
 import time
 import logging
+from ..utils.logging_config import setup_logging
 
 import torch
 from PIL import Image
@@ -18,8 +19,9 @@ device = None
 register_heif_opener()  # required to deal with HEIC apple files
 
 # https://docs.python.org/3/howto/logging.html
-logger = logging.getLogger(__name__)
-logging.getLogger("PIL").setLevel(logging.WARNING)
+logger = setup_logging()
+pil_logger = logging.getLogger("PIL")
+pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 total_gpu_batching_time = 0.0
