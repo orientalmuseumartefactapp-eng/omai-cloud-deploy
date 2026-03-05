@@ -234,6 +234,11 @@ def setup():
     return None
 
 if __name__ == "__main__":
+    # If only file is called, logging is setup
+    from ..utils.logging_config import setup_logging
+    setup_logging()
+    logger = logging.getLogger(__name__)
+
     setup()
 
 

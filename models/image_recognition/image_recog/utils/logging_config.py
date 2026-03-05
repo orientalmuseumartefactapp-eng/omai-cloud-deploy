@@ -10,10 +10,10 @@ def setup_logging(log_file_name="image_recognition.log"):
     """
 
     # Determine project root relative to this file
-    PROJECT_ROOT = Path(__file__).resolve().parents[2] 
+    IMAGE_RECOGNITION_ROOT = Path(__file__).resolve().parents[2] 
     # ../../logs
     # adjust based on your folder depth
-    LOG_DIR = PROJECT_ROOT / "logs"
+    LOG_DIR = IMAGE_RECOGNITION_ROOT / "logs"
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     log_file_path = LOG_DIR / log_file_name
 

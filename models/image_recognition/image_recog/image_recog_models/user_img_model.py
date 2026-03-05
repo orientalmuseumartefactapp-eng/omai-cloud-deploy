@@ -149,3 +149,10 @@ def identify_artefact(artefact_img_bytes, image_embeddings, top_k_no):
         return None, False
     top_k, result = top_k_confidence(cosine_sim_dict, top_k_no)
     return top_k, result
+
+
+if __name__ == "__main__":
+    # If only file is called, logging is setup
+    from ..utils.logging_config import setup_logging
+    setup_logging()
+    logger = logging.getLogger(__name__)
