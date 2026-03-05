@@ -1,6 +1,7 @@
 import 'package:client/common/api/identification.dart';
 import 'package:client/common/api/iiif_manifest.dart';
 import 'package:client/common/services/iiif_service.dart';
+import 'package:client/common/widgets/ai_information_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../camera/domain/captured_photo.dart';
@@ -142,11 +143,7 @@ class _ArtefactIdentifiedScreenState extends State<ArtefactIdentifiedScreen> {
 
                   Row(
                     children: [
-                      Icon(
-                        Icons.info_outline,
-                        size: 18,
-                        color: Colors.grey.shade600,
-                      ),
+                      const AIInformationButton(),
                       const SizedBox(width: 6),
                       Text(
                         "AI-generated recommendations",
