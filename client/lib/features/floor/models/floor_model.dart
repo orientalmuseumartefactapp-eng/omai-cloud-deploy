@@ -41,28 +41,28 @@ class OrientalBuilding {
       id: '0001',
       name: 'Floor 1',
       collectionLabel: 'China Collection',
-      colour: Color(0x730000FF),
+      colour: Color(0xFFAD1A3A),
     ),
 
     FloorModel(
       id: '0002',
       name: 'Floor 2',
       collectionLabel: 'Himalayas, South Asia & Southeast Asia',
-      colour: Color(0x79810FFF),
+      colour: Color(0xFFBEC020),
     ),
 
     FloorModel(
       id: '0003',
       name: 'Floor 3',
       collectionLabel: 'Japan & Korea',
-      colour: Color(0x4C6F6FFF),
+      colour: Color(0xFF5B9EA0),
     ),
 
     FloorModel(
       id: '0004',
       name: 'Floor 4',
       collectionLabel: 'Silk Roads, Ancient Egypt and Surprise Exhibitions',
-      colour: Color(0x10263BFF),
+      colour: Color(0xFF1B3A6B),
     ),
   ];
 }

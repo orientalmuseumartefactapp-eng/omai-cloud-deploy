@@ -10,15 +10,15 @@ class FloorPlanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Museum Map'),
+        title: const Text('Oriental Museum'),
         backgroundColor: Colors.white, // Matching your theme
       ),
       body: Column(
         children: [
           Expanded(
             child: const ModelViewer(
-              src: 'assets/OMAI_floor_plan2_3.glb',
-              alt: "A 3D floor plan",
+              src: 'assets/OMAI_floor_plan.glb',
+              alt: "A 3D floor plan of the Oriental Museum",
               autoRotate: false,
               cameraControls: true,
             ),
