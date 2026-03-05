@@ -1,7 +1,7 @@
 /// CODE FOLLOWS WCAG 2.1 AA Accessibility guidelines on this screen
 import 'package:client/common/utils/app_colours.dart';
 import 'package:client/common/widgets/glass_option_card.dart';
-import 'package:client/features/floor/floor_plan_viewer.dart';
+import 'package:client/features/floor/presentation/floor_plan_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -164,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen>
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const FloorPlanScreen(),
+                              builder: (context) => FloorPlanScreen(),
                             ),
                           );
                         },
