@@ -26,7 +26,7 @@ CACHE_PATH.parent.mkdir(exist_ok=True)
 Purpose: Extract Image Embeddings from dataset and save them in a file called image_embeddings.pt
 """
 
-logger = setup_logging()
+logger = logging.getLogger(__name__)
 load_dotenv()
 
 # https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
