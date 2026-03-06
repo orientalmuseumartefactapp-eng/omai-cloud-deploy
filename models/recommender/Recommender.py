@@ -5,6 +5,8 @@ import numpy as np
 import json
 from typing import Optional
 
+import time
+
 
 class RecommenderModel:
     def __init__(self, mongo_host, port, model):
@@ -31,11 +33,24 @@ class RecommenderModel:
     def _load_descriptions(self) -> tuple[list[str], list[str]]:
         collection = self.mongo_client.adlib.artefact_descriptions_v0_1
 
-        for document in collection.find({}):
-            self.descriptions.append(document["description_text"])
-            self.prirefs.append(str(document["priref"]))
+        # Each retry every 5s so 60s wait time
+        max_retries = 12
 
-        return self.descriptions, self.prirefs
+        for i in range(max_retries):
+            # Check if any documents exist
+            count = collection.count_documents({})
+
+            if count > 0:
+                print(f"Data Found - Loading {count} documents")
+                for document in collection.find({}):
+                    self.descriptions.append(document["description_text"])
+                    self.prirefs.append(str(document["priref"]))
+
+                return self.descriptions, self.prirefs
+            print(f"WARNING - Attempt {i + 1}: Empty Database")
+            time.sleep(5)
+
+        raise ValueError('Descriptions must be loaded before calculating embeddings. Check if mongoimport script actually ran.')
 
     def _calculate_embeddings(self) -> np.ndarray:
         if not self.descriptions:
