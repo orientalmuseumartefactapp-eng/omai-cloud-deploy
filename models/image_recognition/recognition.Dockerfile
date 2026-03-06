@@ -26,7 +26,9 @@ ENV PYTHONUNBUFFERED=1
 COPY pyproject.toml uv.lock ./
 
 # 5. Install dependencies
-RUN uv sync --frozen --no-install-project --no-dev
+# We tell uv: "When building clip, use the packages I already installed"
+RUN uv sync --frozen --no-install-project --no-dev --no-build-isolation-package clip
+
 
 # 6. Copy the source code
 COPY . .
