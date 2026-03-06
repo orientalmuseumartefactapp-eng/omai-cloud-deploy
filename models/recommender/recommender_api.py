@@ -18,3 +18,8 @@ with app.app_context():
 def recommend():
     recom_request = request.json
     return jsonify([{"priref": recom[0], "similarity": recom[1]} for recom in model.get_recommendation(recom_request['priref'], int(recom_request['k']))])
+
+
+if __name__ == "__main__":
+    # Listen on 0.0.0.0 so other containers can see it
+    app.run(host='0.0.0.0', port=5001)
