@@ -21,6 +21,7 @@ WORKDIR /app
 # 3. Environment settings
 ENV UV_COMPILE_BYTECODE=1
 ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=.
 
 # 4. Copy dependency files
 COPY pyproject.toml uv.lock ./
