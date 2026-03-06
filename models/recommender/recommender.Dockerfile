@@ -4,11 +4,6 @@ FROM python:3.11-slim
 # 1. Install the uv binary
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-# 2. System dependencies (Needed for some C++ based ML libraries)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
 # 3. Cache the environment
@@ -33,4 +28,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 5001
 
 # Use 'uv run' to ensure we are using the managed virtual environment
-CMD ["uv", "run", "python", "app.py"]
+CMD ["uv", "run", "python", "recommender_api.py"]
