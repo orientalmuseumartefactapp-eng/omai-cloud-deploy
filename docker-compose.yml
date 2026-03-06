@@ -9,7 +9,9 @@ services:
     environment:
       - NODE_ENV=${NODE_ENV}
     networks:
-      - omai_network # So instead of IP, can use the name api instead to connect with other containers if needed
+      - api-recommender-network
+      - api-recognition-network
+      # So instead of IP, can use the name api instead to connect with other containers if needed
 
   mongodb:
     image: mongo:latest
@@ -17,10 +19,16 @@ services:
     ports:
       - "${MONGO_PORT}:${MONGO_PORT}"
     networks:
-      - omai_network
+      - recommender-mongodb-network
     volumes:
       - mongo_data:/data/db
-      - ${MONGO_DATA_PATH}:./docker-entrypoint-initdb.d:ro  #Read Only
+      - ${MONGO_DATA_PATH}:/docker-entrypoint-initdb.d:ro  #Read Only
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
 
   recommender:
@@ -33,10 +41,15 @@ services:
       - MONGO_HOST=${MONGO_HOST}
       - MONGO_PORT=${MONGO_PORT}
 
+    volumes:
+      - recommender_cache:/app/artefacts # Saves embeddings in artefacts
+
     networks:
-      - omai_network
+      - recommender-mongodb-network 
+
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
 
   recognition:
     platform: linux/arm64
@@ -53,7 +66,7 @@ services:
 
 
     networks:
-      - omai_network
+      - api-recognition-network 
 
 
 
@@ -61,7 +74,11 @@ services:
 
 
 networks:
-  omai_network: # Internal name of network
+  api-recognition-network: # Internal name of network
+    driver: bridge
+  api-recommender-network:
+    driver: bridge
+  recommender-mongodb-network:
     driver: bridge
 
 volumes:
