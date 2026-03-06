@@ -39,6 +39,9 @@ dependencies:
   path_provider: ^2.1.5
   image_picker_for_web: ^3.1.1
   google_fonts: ^8.0.2
+  flutter_scene: ^0.9.2-0
+  flutter_scene_importer: ^0.9.0-0
+  model_viewer_plus: ^1.10.0
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +68,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
       - assets/Oriental-Museum-Thacker-Gallery.jpg
+      - assets/OMAI_floor_plan.glb
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
@@ -79,10 +83,11 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
+  fonts:
+    - family: PlayfairDisplay
+      fonts:
+        - asset: fonts/PlayfairDisplay/PlayfairDisplay-Bold.ttf
+          
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
