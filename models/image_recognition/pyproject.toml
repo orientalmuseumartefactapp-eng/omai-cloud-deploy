@@ -5,6 +5,9 @@ description = "This is the virtual environment for running our python models"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "setuptools"
+    "numpy<2.0.0"
+    "wheel" # Top 3 all needed for CLIP
     "clip",
     "flask>=3.1.2",
     "opencv-python-headless>=4.12.0.88",
