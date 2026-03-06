@@ -5,12 +5,13 @@ description = "This is the virtual environment for running our python models"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "setuptools"
-    "numpy<2.0.0"
-    "wheel" # Top 3 all needed for CLIP
+    "setuptools",
+    "numpy<2.0.0",
+    "wheel", # Top 3 all needed for CLIP
     "clip",
     "flask>=3.1.2",
-    "opencv-python-headless>=4.12.0.88",
+    # Downgrade this to 4.10.0.84 (the last version compatible with NumPy 1.x)
+    "opencv-python-headless==4.10.0.84",
     "pillow>=12.0.0",
     "pillow-heif>=1.1.1",
     "python-dotenv>=1.2.1",
@@ -20,3 +21,6 @@ dependencies = [
 
 [tool.uv.sources]
 clip = { git = "https://github.com/openai/CLIP.git" }
+
+[tool.uv.pip]
+no-build-isolation-package = ["clip"]
