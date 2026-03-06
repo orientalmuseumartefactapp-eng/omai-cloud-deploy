@@ -84,3 +84,4 @@ networks:
 volumes:
   mongo_data:
   clip_cache:
+  recommender_cache:
