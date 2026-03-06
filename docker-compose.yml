@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: ./server             # Place where code is 
+      dockerfile: server.Dockerfile  # name of dockerfile
+    container_name: nestjs_api_dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+    networks:
+      - omai_network # So instead of IP, can use the name api instead to connect with other containers if needed
+
+networks:
+  omai_network: # Internal name of network
+    name: omai_shared_network # The name of network on computer 
+    driver: bridge
