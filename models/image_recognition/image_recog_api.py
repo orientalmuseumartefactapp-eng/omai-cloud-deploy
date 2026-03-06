@@ -28,11 +28,6 @@ def get_dataset_embeddings():
 
     return dataset_embeddings
 
-
-
-
-
-
 def check_extension_of_image(file):
     # Will become redundant when base api is done
     # No need to check filetype
@@ -127,9 +122,6 @@ def receive_user_data():
 
 
 if __name__ == "__main__":
-    # Load model
-    get_dataset_embeddings()
-
     # Listen on 0.0.0.0 so other containers can see it
     app.run(host='0.0.0.0', port=5000)
 

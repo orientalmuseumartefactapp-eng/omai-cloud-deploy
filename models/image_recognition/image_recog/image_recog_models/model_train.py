@@ -2,28 +2,38 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from itertools import repeat
+
+from pathlib import Path
+
 import logging
+# Personal Logging
 
 import cv2
 import torch
 from dotenv import load_dotenv
 from PIL import Image
 from pillow_heif import register_heif_opener
-from image_recog.clip_model import clip_model
+from ..clip_model import clip_model
+
+BASE_DIR = Path(__file__).resolve().parents[1] #image_recog/
+CACHE_PATH = BASE_DIR / "cache" / "image_embeddings.pt"
+
+CACHE_PATH.parent.mkdir(exist_ok=True)
+
 
 """
 Purpose: Extract Image Embeddings from dataset and save them in a file called image_embeddings.pt
 """
 
-
+logger = logging.getLogger(__name__)
 load_dotenv()
 
 # https://stackoverflow.com/questions/54395735/how-to-work-with-heic-image-file-types-in-python#69988418
 register_heif_opener()  # required to deal with HEIC apple files
 
 # https://docs.python.org/3/howto/logging.html
-logger = logging.getLogger(__name__)
-logging.getLogger("PIL").setLevel(logging.WARNING)
+pil_logger = logging.getLogger("PIL")
+pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 
@@ -31,7 +41,7 @@ total_gpu_batching_time = 0.0
 total_img_embed_time = 0.0
 
 
-def save_embeddings_to_file(image_embeddings, cache_path="image_embeddings.pt"):
+def save_embeddings_to_file(image_embeddings, cache_path=CACHE_PATH):
     try:
         torch.save(image_embeddings, cache_path)
         logger.info(f"Image Dataset Embeddings cached to {cache_path}")
@@ -98,7 +108,7 @@ def load_images(model, preprocess, img_path):
     return image
 
 
-def add_image_embeddings(model, preprocess, dataset_dir, device):
+def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10):
     ### Add each image file to dictionary called image_embeddings ###
     image_embeddings = {}
 
@@ -110,13 +120,20 @@ def add_image_embeddings(model, preprocess, dataset_dir, device):
         img_paths = [os.path.join(folder_path, file)
                      for file in os.listdir(folder_path)]
 
+        img_paths_len = len(img_paths)
+        # If above, then only up to max image bound
+        if img_paths_len > max_image_bound:
+            img_paths_to_use = img_paths[:max_image_bound]
+        else:
+            img_paths_to_use = img_paths
+
         start = time.time()
         ### Multi-threading Image Loading and Preprocessing ###
         # Map fixed model/preprocess to each image path using repeat so executor.map receives iterables of equal length
         with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
             preprocessed_images = list(
                 executor.map(load_images, repeat(model),
-                             repeat(preprocess), img_paths)
+                             repeat(preprocess), img_paths_to_use)
             )
         preprocessed_images = [
             img for img in preprocessed_images if img is not None]
@@ -177,7 +194,8 @@ def add_image_embeddings(model, preprocess, dataset_dir, device):
             logger.exception(
                 f"Failed to encode image - folder path: {folder_path}")
             continue
-        logger.info("FINISHED embedding dataset.")
+        logger.info(f"Finished embedding class: {class_name}")
+    logger.info(f"FINISHED embedding dataset: ({len(image_embeddings)})")
     return image_embeddings
 
 
@@ -195,7 +213,7 @@ def setup():
         raise TypeError("Dataset Directory is the incorrect data type")
 
     ### PRE-COMPUTED EMBEDDINGS ###
-    cache_path = "image_embeddings.pt"
+    cache_path = CACHE_PATH
 
     ### Load embeddings from file ###
     image_embeddings = load_embeddings(cache_path, clip_model.get_device())
@@ -214,3 +232,13 @@ def setup():
 
     ### Unsuccessful embedding calculations ###
     return None
+
+if __name__ == "__main__":
+    # If only file is called, logging is setup
+    from ..utils.logging_config import setup_logging
+    setup_logging()
+    logger = logging.getLogger(__name__)
+
+    setup()
+
+
