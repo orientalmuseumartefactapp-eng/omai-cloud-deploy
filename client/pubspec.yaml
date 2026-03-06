@@ -69,6 +69,7 @@ flutter:
   assets:
       - assets/Oriental-Museum-Thacker-Gallery.jpg
       - assets/OMAI_floor_plan.glb
+      - assets/app_icon.png
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
