@@ -20,6 +20,8 @@ services:
       - omai_network
     volumes:
       - mongo_data:/data/db
+      - ${MONGO_DATA_PATH}:./docker-entrypoint-initdb.d:ro  #Read Only
+
 
   recommender:
     platform: linux/arm64
