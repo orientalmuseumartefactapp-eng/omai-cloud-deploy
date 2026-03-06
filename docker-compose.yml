@@ -11,19 +11,6 @@ services:
     networks:
       - omai_network # So instead of IP, can use the name api instead to connect with other containers if needed
 
-  recommender:
-    build: ./models/recommender
-    dockerfile: recommender.Dockerfile
-
-    environment:
-      - MONGO_HOST=${MONGO_HOST}
-      - MONGO_PORT=${MONGO_PORT}
-
-    networks:
-      - omai_network
-    depends_on:
-      - mongo_db
-
   mongodb:
     image: mongo:latest
     container_name: ${MONGO_HOST} # Using the variable for the name too
@@ -34,6 +21,37 @@ services:
     volumes:
       - mongo_data:/data/db
 
+  recommender:
+    platform: linux/arm64
+    build: 
+      context: ./models/recommender
+      dockerfile: recommender.Dockerfile
+
+    environment:
+      - MONGO_HOST=${MONGO_HOST}
+      - MONGO_PORT=${MONGO_PORT}
+
+    networks:
+      - omai_network
+    depends_on:
+      - mongodb
+
+  recognition:
+    platform: linux/arm64
+    build: 
+      context: ./models/image_recognition
+      dockerfile: recognition.Dockerfile
+    volumes:
+      # PERSIST THE MODELS (So they don't download every time)
+      - clip_cache:/root/.cache/clip
+
+    networks:
+      - omai_network
+
+
+
+
+
 
 networks:
   omai_network: # Internal name of network
@@ -41,3 +59,4 @@ networks:
 
 volumes:
   mongo_data:
+  clip_cache:
