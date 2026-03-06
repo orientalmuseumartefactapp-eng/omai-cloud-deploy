@@ -5,14 +5,39 @@ services:
       dockerfile: server.Dockerfile  # name of dockerfile
     container_name: nestjs_api_dev
     ports:
-      - "3000:3000"
+      - ${NEST_PORT}:${NEST_PORT}
     environment:
-      - NODE_ENV=development
-      - PORT=3000
+      - NODE_ENV=${NODE_ENV}
     networks:
       - omai_network # So instead of IP, can use the name api instead to connect with other containers if needed
 
+  recommender:
+    build: ./models/recommender
+    dockerfile: recommender.Dockerfile
+
+    environment:
+      - MONGO_HOST=${MONGO_HOST}
+      - MONGO_PORT=${MONGO_PORT}
+
+    networks:
+      - omai_network
+    depends_on:
+      - mongo_db
+
+  mongodb:
+    image: mongo:latest
+    container_name: ${MONGO_HOST} # Using the variable for the name too
+    ports:
+      - "${MONGO_PORT}:${MONGO_PORT}"
+    networks:
+      - omai_network
+    volumes:
+      - mongo_data:/data/db
+
+
 networks:
   omai_network: # Internal name of network
-    name: omai_shared_network # The name of network on computer 
     driver: bridge
+
+volumes:
+  mongo_data:
