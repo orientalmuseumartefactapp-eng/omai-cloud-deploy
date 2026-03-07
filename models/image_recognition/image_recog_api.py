@@ -122,6 +122,8 @@ def receive_user_data():
 
 
 if __name__ == "__main__":
+    logger.info("Pre-loading embeddings at startup")
+    get_dataset_embeddings()
     # Listen on 0.0.0.0 so other containers can see it
     app.run(host='0.0.0.0', port=5000)
 
