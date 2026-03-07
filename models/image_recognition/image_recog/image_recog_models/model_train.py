@@ -2,6 +2,8 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from itertools import repeat
+from torchvision import transforms
+import random
 
 from pathlib import Path
 
@@ -37,6 +39,28 @@ pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 
+def augmentation_on_images():
+    augmentation_pipeline = transforms.Compose([
+        transforms.RandomResizedCrop(224, scale=(0.8, 1.0)), # Slight zoom/crop
+        transforms.RandomHorizontalFlip(p=0.5),             # Horizontal variety
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),# Lighting variety
+        transforms.RandomRotation(degrees=15),              # Angle variety
+    ])
+    return augmentation_pipeline
+
+AUG_PIPELINE = augmentation_on_images()
+
+def get_augmented_batch(img_pil, preprocess, num_variations=10):
+    pipeline = augmentation_on_images()
+    augmented_tensors = []
+    
+    for _ in range(num_variations):
+        # Apply random transformations
+        aug_img = pipeline(img_pil) 
+        # Apply CLIP's specific preprocessing (resize, normalise, etc.)
+        augmented_tensors.append(preprocess(aug_img))
+        
+    return torch.stack(augmented_tensors)
 
 
 def save_embeddings_to_file(image_embeddings, cache_path=CACHE_PATH):
@@ -98,11 +122,12 @@ def load_images(model, preprocess, img_path):
     ### Convert OpenCV into Pillow format ###
     img_pil = Image.fromarray(img_rgb)
     image = preprocess(img_pil)
-
     return image
+    
 
 
-def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10):
+
+def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10, min_image_bound=3, num_augmentations=5):
     ### Add each image file to dictionary called image_embeddings ###
     image_embeddings = {}
 
@@ -130,9 +155,22 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
             )
         preprocessed_images = [
             img for img in preprocessed_images if img is not None]
+
         if not preprocessed_images:
             logger.warning(f"No valid images found in folder {folder_path}")
             continue
+
+        final_batch = []
+        if img_paths_len < min_image_bound:
+            # For each real image, create 5-10 augmented versions
+            for img_tensor in preprocessed_images:
+                final_batch.append(img_tensor) # Add original
+                for _ in range(num_augmentations): 
+                    # Apply augmentation to the PIL image before it was preprocessed 
+                    final_batch.append(AUG_PIPELINE(img_tensor)) 
+        else:
+            final_batch = preprocessed_images 
+
 
         try:
             ### GPU BATCHING ###
@@ -175,7 +213,7 @@ def setup():
 
     ### Checking if dataset directory exists ###
     # Docker fallback
-    dataset_dir = os.getenv("DATASET_DIR", "/app/dataset")
+    dataset_dir = os.getenv("DATASET_HOST_PATH", "/app/dataset")
 
     if not os.path.exists(dataset_dir):
         logger.error(f"Dataset Directory does not exist: {dataset_dir}")
