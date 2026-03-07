@@ -8,6 +8,8 @@ services:
       - ${NEST_PORT}:${NEST_PORT}
     environment:
       - NODE_ENV=${NODE_ENV}
+      - IMAGE_RECOGNITION_API=http://recognition:5000
+      - RECOMMENDER_API=http://recommender:5001
     networks:
       - api-recommender-network
       - api-recognition-network
@@ -46,6 +48,7 @@ services:
 
     networks:
       - recommender-mongodb-network 
+      - api-recommender-network
 
     depends_on:
       mongodb:
