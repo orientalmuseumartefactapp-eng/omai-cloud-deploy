@@ -121,7 +121,6 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
         else:
             img_paths_to_use = img_paths
 
-        start = time.time()
         ### Multi-threading Image Loading and Preprocessing ###
         # Map fixed model/preprocess to each image path using repeat so executor.map receives iterables of equal length
         with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
@@ -134,8 +133,6 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
         if not preprocessed_images:
             logger.warning(f"No valid images found in folder {folder_path}")
             continue
-        end = time.time()
-        change = end - start
 
         try:
             ### GPU BATCHING ###
@@ -175,7 +172,6 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
 
             class_name = transform_class_name(fol_name)
             image_embeddings[class_name] = image_feature_embeddings
-            end = time.time()
 
 
         except Exception:
