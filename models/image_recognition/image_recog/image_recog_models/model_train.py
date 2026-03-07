@@ -202,7 +202,8 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
 def setup():
 
     ### Checking if dataset directory exists ###
-    dataset_dir = os.getenv("DATASET_DIRECTORY")
+    # Docker fallback
+    dataset_dir = os.getenv("DATASET_DIR", "/app/dataset")
 
     if not os.path.exists(dataset_dir):
         logger.error(f"Dataset Directory does not exist: {dataset_dir}")

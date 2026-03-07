@@ -34,6 +34,7 @@ services:
 
 
   recommender:
+    container_name: recommender
     platform: linux/arm64
     build: 
       context: ./models/recommender
@@ -55,12 +56,13 @@ services:
         condition: service_healthy
 
   recognition:
+    container_name: recognition
     platform: linux/arm64
     build: 
       context: ./models/image_recognition
       dockerfile: recognition.Dockerfile
     environment:
-      - DATASET_PATH=${DATASET_CONTAINER_PATH}
+      - DATASET_DIR=${DATASET_CONTAINER_PATH}
     volumes:
       # PERSIST THE MODELS (So they don't download every time)
       - clip_cache:/root/.cache/clip
