@@ -24,7 +24,7 @@ class FlavorConfig {
 
   factory FlavorConfig.production() {
     return FlavorConfig.shared = FlavorConfig(
-      baseUrl: '',
+      baseUrl: 'http://192.168.1.89:3000', // Local IP address - CHANGE
       flavor: AppFlavor.production,
       minIdentificationConfidence: 0.65,
     );
