@@ -96,7 +96,7 @@ def cosine_similarity(image_embeddings, artefact_image_features):
         logger.error("No valid class embeddings found")
         return None, False
     end = time.time()
-    print(f"Time taken for Cosine Similarity Computation: {end - start}")
+    logger.info(f"Time taken for Cosine Similarity Computation: {end - start}")
     return cosine_sim_dict, True
 
 
@@ -107,7 +107,7 @@ def top_k_confidence(cosine_sim_dict, k):
     # Top 3 highest confidence scores
     top_k = heapq.nlargest(k, cosine_sim_dict.items(), key=lambda x: x[1])
     end = time.time()
-    print(f"Time taken to find {k} predictions: {end - start}")
+    logger.info(f"Time taken to find {k} predictions: {end - start}")
     logger.info(f"Top {k} Predictions: {top_k}")
     return top_k, True  # Array of tuples
 

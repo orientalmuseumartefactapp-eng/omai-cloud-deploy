@@ -62,7 +62,7 @@ services:
       context: ./models/image_recognition
       dockerfile: recognition.Dockerfile
     environment:
-      - DATASET_DIR=${DATASET_CONTAINER_PATH}
+      - DATASET_HOST_PATH=${DATASET_CONTAINER_PATH}
     volumes:
       # PERSIST THE MODELS (So they don't download every time)
       - clip_cache:/root/.cache/clip

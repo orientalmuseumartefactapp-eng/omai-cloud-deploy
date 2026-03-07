@@ -2,6 +2,8 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from itertools import repeat
+from torchvision import transforms
+import random
 
 from pathlib import Path
 
@@ -37,8 +39,28 @@ pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 
-total_gpu_batching_time = 0.0
-total_img_embed_time = 0.0
+def augmentation_on_images():
+    augmentation_pipeline = transforms.Compose([
+        transforms.RandomResizedCrop(224, scale=(0.8, 1.0)), # Slight zoom/crop
+        transforms.RandomHorizontalFlip(p=0.5),             # Horizontal variety
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),# Lighting variety
+        transforms.RandomRotation(degrees=15),              # Angle variety
+    ])
+    return augmentation_pipeline
+
+AUG_PIPELINE = augmentation_on_images()
+
+def get_augmented_batch(img_pil, preprocess, num_variations=10):
+    pipeline = augmentation_on_images()
+    augmented_tensors = []
+    
+    for _ in range(num_variations):
+        # Apply random transformations
+        aug_img = pipeline(img_pil) 
+        # Apply CLIP's specific preprocessing (resize, normalise, etc.)
+        augmented_tensors.append(preprocess(aug_img))
+        
+    return torch.stack(augmented_tensors)
 
 
 def save_embeddings_to_file(image_embeddings, cache_path=CACHE_PATH):
@@ -55,7 +77,6 @@ def load_embeddings(cache_path, device):
         return None
 
     try:
-        start = time.time()
         image_embeddings = torch.load(cache_path, map_location="cpu")
 
         ### Moving from CPU to GPU ###
@@ -63,10 +84,7 @@ def load_embeddings(cache_path, device):
                             for key, val in image_embeddings.items()}
         logger.info(f"Loaded cached image embeddings from {cache_path}")
 
-        end = time.time()
 
-        global total_img_embed_time
-        total_img_embed_time += (end - start)
 
         return image_embeddings
     except Exception:
@@ -104,11 +122,12 @@ def load_images(model, preprocess, img_path):
     ### Convert OpenCV into Pillow format ###
     img_pil = Image.fromarray(img_rgb)
     image = preprocess(img_pil)
-
     return image
+    
 
 
-def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10):
+
+def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10, min_image_bound=3, num_augmentations=5):
     ### Add each image file to dictionary called image_embeddings ###
     image_embeddings = {}
 
@@ -127,7 +146,6 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
         else:
             img_paths_to_use = img_paths
 
-        start = time.time()
         ### Multi-threading Image Loading and Preprocessing ###
         # Map fixed model/preprocess to each image path using repeat so executor.map receives iterables of equal length
         with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
@@ -137,16 +155,24 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
             )
         preprocessed_images = [
             img for img in preprocessed_images if img is not None]
+
         if not preprocessed_images:
             logger.warning(f"No valid images found in folder {folder_path}")
             continue
-        end = time.time()
-        change = end - start
-        global total_img_embed_time
-        total_img_embed_time += change
+
+        final_batch = []
+        if img_paths_len < min_image_bound:
+            # For each real image, create 5-10 augmented versions
+            for img_tensor in preprocessed_images:
+                final_batch.append(img_tensor) # Add original
+                for _ in range(num_augmentations): 
+                    # Apply augmentation to the PIL image before it was preprocessed 
+                    final_batch.append(AUG_PIPELINE(img_tensor)) 
+        else:
+            final_batch = preprocessed_images 
+
 
         try:
-            start = time.time()
             ### GPU BATCHING ###
             batch = torch.stack(preprocessed_images)
             batch = batch.to(device)  # Move to GPU
@@ -160,35 +186,19 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
                     logger.warning(
                         f"Unexpected embedding shape {image_feature_embeddings.shape} for folder path {folder_path}")
 
-                norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
-                zero_mask = norm.squeeze(-1) == 0
+                # Calculate the mean (centroid) of image embeddings
+                # Reducing the noise of only having classes with 1-2 images
+                class_centroid = image_feature_embeddings.mean(dim=0, keepdim=True)
 
-                # Check for any zero norms and filter them out of the embeddings
-                if zero_mask.any():
-                    for i, zero in enumerate(zero_mask):
-                        if zero:
-                            logger.warning(
-                                f"Zero normalisation value encountered in image embeddings of dataset - embedding skipped - folder path: {folder_path}")
-                            # raise ValueError("Zero Norm value encountered in image embedding")
-
-                    # Filter out zero-norms
-                    image_feature_embeddings = image_feature_embeddings[~zero_mask]
-
-                    if image_feature_embeddings.shape[0] == 0:
-                        logger.warning(
-                            f"All embeddings are zero-norm, the entire folder {folder_path} has been skipped")
-                        continue
-
-                    norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
-                image_feature_embeddings /= norm
+                # normalising centroid vector
+                norm = class_centroid.norm(dim=-1, keepdim=True)
+                if norm > 0:
+                    class_centroid /= norm
 
             class_name = transform_class_name(fol_name)
-            image_embeddings[class_name] = image_feature_embeddings
-            end = time.time()
+            # Storing only centroid embedding
+            image_embeddings[class_name] = class_centroid
 
-            ### For time-keeping purposes -> Can be removed ###
-            global total_gpu_batching_time
-            total_gpu_batching_time += (end - start)
 
         except Exception:
             logger.exception(
@@ -203,7 +213,7 @@ def setup():
 
     ### Checking if dataset directory exists ###
     # Docker fallback
-    dataset_dir = os.getenv("DATASET_DIR", "/app/dataset")
+    dataset_dir = os.getenv("DATASET_HOST_PATH", "/app/dataset")
 
     if not os.path.exists(dataset_dir):
         logger.error(f"Dataset Directory does not exist: {dataset_dir}")
