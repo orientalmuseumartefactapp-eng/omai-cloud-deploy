@@ -37,8 +37,6 @@ pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 
-total_gpu_batching_time = 0.0
-total_img_embed_time = 0.0
 
 
 def save_embeddings_to_file(image_embeddings, cache_path=CACHE_PATH):
@@ -55,7 +53,6 @@ def load_embeddings(cache_path, device):
         return None
 
     try:
-        start = time.time()
         image_embeddings = torch.load(cache_path, map_location="cpu")
 
         ### Moving from CPU to GPU ###
@@ -63,10 +60,7 @@ def load_embeddings(cache_path, device):
                             for key, val in image_embeddings.items()}
         logger.info(f"Loaded cached image embeddings from {cache_path}")
 
-        end = time.time()
 
-        global total_img_embed_time
-        total_img_embed_time += (end - start)
 
         return image_embeddings
     except Exception:
@@ -142,11 +136,8 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
             continue
         end = time.time()
         change = end - start
-        global total_img_embed_time
-        total_img_embed_time += change
 
         try:
-            start = time.time()
             ### GPU BATCHING ###
             batch = torch.stack(preprocessed_images)
             batch = batch.to(device)  # Move to GPU
@@ -186,9 +177,6 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
             image_embeddings[class_name] = image_feature_embeddings
             end = time.time()
 
-            ### For time-keeping purposes -> Can be removed ###
-            global total_gpu_batching_time
-            total_gpu_batching_time += (end - start)
 
         except Exception:
             logger.exception(
