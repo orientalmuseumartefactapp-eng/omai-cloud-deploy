@@ -1,0 +1,92 @@
+services:
+  api:
+    build:
+      context: ./server             # Place where code is 
+      dockerfile: server.Dockerfile  # name of dockerfile
+    container_name: nestjs_api_dev
+    ports:
+      - ${NEST_PORT}:${NEST_PORT}
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - IMAGE_RECOGNITION_API=http://recognition:5000
+      - RECOMMENDER_API=http://recommender:5001
+    networks:
+      - api-recommender-network
+      - api-recognition-network
+      # So instead of IP, can use the name api instead to connect with other containers if needed
+
+  mongodb:
+    image: mongo:latest
+    container_name: ${MONGO_HOST} # Using the variable for the name too
+    ports:
+      - "${MONGO_PORT}:${MONGO_PORT}"
+    networks:
+      - recommender-mongodb-network
+    volumes:
+      - mongo_data:/data/db
+      - ${MONGO_DATA_PATH}:/docker-entrypoint-initdb.d:ro  #Read Only
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+
+  recommender:
+    container_name: recommender
+    platform: linux/arm64
+    build: 
+      context: ./models/recommender
+      dockerfile: recommender.Dockerfile
+
+    environment:
+      - MONGO_HOST=${MONGO_HOST}
+      - MONGO_PORT=${MONGO_PORT}
+
+    volumes:
+      - recommender_cache:/app/artefacts # Saves embeddings in artefacts
+
+    networks:
+      - recommender-mongodb-network 
+      - api-recommender-network
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  recognition:
+    container_name: recognition
+    platform: linux/arm64
+    build: 
+      context: ./models/image_recognition
+      dockerfile: recognition.Dockerfile
+    environment:
+      - DATASET_DIR=${DATASET_CONTAINER_PATH}
+    volumes:
+      # PERSIST THE MODELS (So they don't download every time)
+      - clip_cache:/root/.cache/clip
+      - ${DATASET_HOST_PATH}/:${DATASET_CONTAINER_PATH}:ro  #Read-only
+      # Container Path: (/app/dataset)
+
+
+    networks:
+      - api-recognition-network 
+
+
+
+
+
+
+networks:
+  api-recognition-network: # Internal name of network
+    driver: bridge
+  api-recommender-network:
+    driver: bridge
+  recommender-mongodb-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  clip_cache:
+  recommender_cache:

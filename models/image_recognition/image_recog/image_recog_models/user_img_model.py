@@ -2,6 +2,7 @@ import io
 import heapq
 import time
 import logging
+from ..utils.logging_config import setup_logging
 
 import torch
 from PIL import Image
@@ -18,8 +19,9 @@ device = None
 register_heif_opener()  # required to deal with HEIC apple files
 
 # https://docs.python.org/3/howto/logging.html
-logger = logging.getLogger(__name__)
-logging.getLogger("PIL").setLevel(logging.WARNING)
+logger = setup_logging()
+pil_logger = logging.getLogger("PIL")
+pil_logger.setLevel(logging.WARNING)
 # Remove filemode='w' if you want the log file to append rather than overwrite each time the program is run
 
 total_gpu_batching_time = 0.0
@@ -77,7 +79,8 @@ def cosine_similarity(image_embeddings, artefact_image_features):
             class_img_features = class_img_features.to(device)
 
             # Cosine Similarity
-            similarities = class_img_features @ artefact_image_features.T
+            # Keep class_img_Features and artefact_image_Features as same type
+            similarities = class_img_features.float() @ artefact_image_features.float().T
 
             if torch.isnan(similarities).any():
                 image_cosine = 0.0
@@ -89,9 +92,9 @@ def cosine_similarity(image_embeddings, artefact_image_features):
             logger.exception(
                 f"Failed cosine similarity calculation for class {class_name}")
 
-        if not cosine_sim_dict:
-            logger.error("No valid class embeddings found")
-            return None, False
+    if not cosine_sim_dict:
+        logger.error("No valid class embeddings found")
+        return None, False
     end = time.time()
     print(f"Time taken for Cosine Similarity Computation: {end - start}")
     return cosine_sim_dict, True
@@ -147,3 +150,10 @@ def identify_artefact(artefact_img_bytes, image_embeddings, top_k_no):
         return None, False
     top_k, result = top_k_confidence(cosine_sim_dict, top_k_no)
     return top_k, result
+
+
+if __name__ == "__main__":
+    # If only file is called, logging is setup
+    from ..utils.logging_config import setup_logging
+    setup_logging()
+    logger = logging.getLogger(__name__)

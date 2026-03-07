@@ -7,10 +7,26 @@ import logging
 import json
 from image_recog.image_recog_models import user_img_model as user_model
 from image_recog.image_recog_models import model_train as dataset_model
+from image_recog.utils.logging_config import setup_logging
 
+# Logging initialised in API file
+setup_logging()
 logger = logging.getLogger(__name__)
 app = Flask(__name__)
 
+logger.info("API starting...")
+
+dataset_embeddings = None
+
+def get_dataset_embeddings():
+    global dataset_embeddings
+    if dataset_embeddings is None:
+        # Only load once on first call
+        logger.info("Setting up Dataset embeddings")
+        dataset_embeddings = dataset_model.setup()
+        logger.info("Finished setting up dataset embeddings")
+
+    return dataset_embeddings
 
 def check_extension_of_image(file):
     # Will become redundant when base api is done
@@ -56,9 +72,9 @@ def process_user_image(image_bytes):
 
 
 def send_user_image_to_model(user_image):
-    dataset_embeddings = dataset_model.setup()
+    embeddings = get_dataset_embeddings()
     recognised_artefacts, result = user_model.identify_artefact(
-        user_image, dataset_embeddings, 3)
+        user_image, embeddings, 3)
     if result:
         return recognised_artefacts
     return None
@@ -102,3 +118,10 @@ def receive_user_data():
         {'priref': artefact[0], 'confidence': artefact[1]} for artefact in recognised_artefacts[0]]
 
     return jsonify(res), 200
+
+
+
+if __name__ == "__main__":
+    # Listen on 0.0.0.0 so other containers can see it
+    app.run(host='0.0.0.0', port=5000)
+
