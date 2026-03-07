@@ -79,7 +79,8 @@ def cosine_similarity(image_embeddings, artefact_image_features):
             class_img_features = class_img_features.to(device)
 
             # Cosine Similarity
-            similarities = class_img_features @ artefact_image_features.T
+            # Keep class_img_Features and artefact_image_Features as same type
+            similarities = class_img_features.float() @ artefact_image_features.float().T
 
             if torch.isnan(similarities).any():
                 image_cosine = 0.0
@@ -91,9 +92,9 @@ def cosine_similarity(image_embeddings, artefact_image_features):
             logger.exception(
                 f"Failed cosine similarity calculation for class {class_name}")
 
-        if not cosine_sim_dict:
-            logger.error("No valid class embeddings found")
-            return None, False
+    if not cosine_sim_dict:
+        logger.error("No valid class embeddings found")
+        return None, False
     end = time.time()
     print(f"Time taken for Cosine Similarity Computation: {end - start}")
     return cosine_sim_dict, True
