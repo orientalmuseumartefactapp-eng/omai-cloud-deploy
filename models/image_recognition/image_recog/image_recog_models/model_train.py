@@ -148,30 +148,18 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
                     logger.warning(
                         f"Unexpected embedding shape {image_feature_embeddings.shape} for folder path {folder_path}")
 
-                norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
-                zero_mask = norm.squeeze(-1) == 0
+                # Calculate the mean (centroid) of image embeddings
+                # Reducing the noise of only having classes with 1-2 images
+                class_centroid = image_feature_embeddings.mean(dim=0, keepdim=True)
 
-                # Check for any zero norms and filter them out of the embeddings
-                if zero_mask.any():
-                    for i, zero in enumerate(zero_mask):
-                        if zero:
-                            logger.warning(
-                                f"Zero normalisation value encountered in image embeddings of dataset - embedding skipped - folder path: {folder_path}")
-                            # raise ValueError("Zero Norm value encountered in image embedding")
-
-                    # Filter out zero-norms
-                    image_feature_embeddings = image_feature_embeddings[~zero_mask]
-
-                    if image_feature_embeddings.shape[0] == 0:
-                        logger.warning(
-                            f"All embeddings are zero-norm, the entire folder {folder_path} has been skipped")
-                        continue
-
-                    norm = image_feature_embeddings.norm(dim=-1, keepdim=True)
-                image_feature_embeddings /= norm
+                # normalising centroid vector
+                norm = class_centroid.norm(dim=-1, keepdim=True)
+                if norm > 0:
+                    class_centroid /= norm
 
             class_name = transform_class_name(fol_name)
-            image_embeddings[class_name] = image_feature_embeddings
+            # Storing only centroid embedding
+            image_embeddings[class_name] = class_centroid
 
 
         except Exception:
