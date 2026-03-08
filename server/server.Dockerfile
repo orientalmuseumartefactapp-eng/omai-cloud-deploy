@@ -15,8 +15,15 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 # 3. Copy the source code INTO the image
 COPY . .
 
-# 4. Expose the NestJS port - you do process.env.PORT ?? 3000 so I just assumed 3000
+# 4. Build the application for production
+RUN pnpm run build
+
+# 5. Expose the NestJS port - you do process.env.PORT ?? 3000 so I just assumed 3000
 EXPOSE 3000 
 
-# 5. Run start:dev 
-CMD ["pnpm", "run", "start:dev"]
+# 6. Run based on NODE_ENV - defaults to development
+CMD if [ "$NODE_ENV" = "production" ]; then \
+      pnpm run start:prod; \
+    else \
+      pnpm run start:dev; \
+    fi
