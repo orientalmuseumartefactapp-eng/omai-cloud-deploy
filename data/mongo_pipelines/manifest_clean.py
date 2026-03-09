@@ -12,6 +12,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--mongo-port", type=int, default=27017, help="MongoDB port"
     )
+    parser.add_argument("--mongo-user", help="MongoDB username")
+    parser.add_argument("--mongo-password", help="MongoDB password")
+    parser.add_argument("--mongo-uri", help="Full MongoDB connection URI")
     parser.add_argument("--db", default="adlib", help="Database name")
     parser.add_argument(
         "--source-collection",
@@ -28,7 +31,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    client = MongoClient(f"mongodb://{args.mongo_host}:{args.mongo_port}/")
+    if args.mongo_uri:
+        client = MongoClient(args.mongo_uri)
+    else:
+        credentials = f"{args.mongo_user}:{args.mongo_password}@" if args.mongo_user and args.mongo_password else ""
+        client = MongoClient(f"mongodb://{credentials}{args.mongo_host}:{args.mongo_port}/")
 
     pipeline = [
         {

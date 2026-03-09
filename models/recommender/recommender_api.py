@@ -4,10 +4,9 @@ from sentence_transformers import SentenceTransformer
 from flask_jsonschema_validator import JSONSchemaValidator
 import os
 
-mongo_host = os.getenv('MONGO_HOST', 'localhost') 
-mongo_port = int(os.getenv('MONGO_PORT', 27017))
+mongo_uri = os.getenv('MONGO_URI', 'mongodb://localhost:27017/')
 
-model = RecommenderModel(mongo_host, mongo_port, SentenceTransformer(
+model = RecommenderModel(mongo_uri, SentenceTransformer(
     "sentence-transformers/all-MiniLM-L6-v2"))
 app = Flask(__name__)
 JSONSchemaValidator(app=app, root="schemas")

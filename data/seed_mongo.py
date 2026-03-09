@@ -23,6 +23,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--mongo-host", default="localhost", help="MongoDB host")
     parser.add_argument("--mongo-port", type=int, default=27017, help="MongoDB port")
+    parser.add_argument("--mongo-user", help="MongoDB username")
+    parser.add_argument("--mongo-password", help="MongoDB password")
+    parser.add_argument("--mongo-uri", help="Full MongoDB connection URI (overrides other connection settings)")
     parser.add_argument("--db", default="adlib", help="Database name")
     parser.add_argument(
         "--raw-collection",
@@ -58,23 +61,37 @@ def main() -> int:
         "--db",
         args.db,
     ]
+    if args.mongo_uri:
+        shared.extend(["--mongo-uri", args.mongo_uri])
+    else:
+        if args.mongo_user:
+            shared.extend(["--mongo-user", args.mongo_user])
+        if args.mongo_password:
+            shared.extend(["--mongo-password", args.mongo_password])
 
-    run_step(
-        [
-            sys.executable,
-            str(parser_script),
-            "--filename",
-            args.xml_file,
-            "--target",
-            args.mongo_host,
-            "--port",
-            str(args.mongo_port),
-            "--db",
-            args.db,
-            "--collection",
-            args.raw_collection,
-        ]
-    )
+    parser_cmd = [
+        sys.executable,
+        str(parser_script),
+        "--filename",
+        args.xml_file,
+        "--target",
+        args.mongo_host,
+        "--port",
+        str(args.mongo_port),
+        "--db",
+        args.db,
+        "--collection",
+        args.raw_collection,
+    ]
+    if args.mongo_uri:
+        parser_cmd.extend(["--mongo-uri", args.mongo_uri])
+    else:
+        if args.mongo_user:
+            parser_cmd.extend(["--user", args.mongo_user])
+        if args.mongo_password:
+            parser_cmd.extend(["--password", args.mongo_password])
+
+    run_step(parser_cmd)
 
     run_step(
         [

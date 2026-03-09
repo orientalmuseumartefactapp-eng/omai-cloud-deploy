@@ -17,7 +17,11 @@ def main(args: argparse.Namespace):
     print('Connecting to MongoDB instance...')
     client = None
     try:
-        client = MongoClient(f'mongodb://{args.target}:{args.port}/')
+        if hasattr(args, 'mongo_uri') and args.mongo_uri:
+            client = MongoClient(args.mongo_uri)
+        else:
+            credentials = f"{args.user}:{args.password}@" if args.user and args.password else ""
+            client = MongoClient(f'mongodb://{credentials}{args.target}:{args.port}/')
     except Exception as e:
         print(e)
         return
@@ -39,6 +43,9 @@ if __name__ == '__main__':
         '-t', '--target', help='MongoDB host (localhost for testing purposes)', required=True)
     parser.add_argument(
         '-p', '--port', help='Port MongoDB is being run on on the host', required=True)
+    parser.add_argument('-u', '--user', help='MongoDB user')
+    parser.add_argument('--password', help='MongoDB password')
+    parser.add_argument('-U', '--mongo-uri', help='Full MongoDB connection URI')
     parser.add_argument('-d', '--db', dest='db_name',
                         help='Name of MongoDB database to write result to', required=True)
     parser.add_argument('-c', '--collection', dest='collection_name',

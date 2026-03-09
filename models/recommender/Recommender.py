@@ -9,8 +9,8 @@ import time
 
 
 class RecommenderModel:
-    def __init__(self, mongo_host, port, model):
-        self.mongo_client = MongoClient(mongo_host, port)
+    def __init__(self, mongo_uri, model):
+        self.mongo_client = MongoClient(mongo_uri)
         self.model = model
         self.prirefs = []
         self.descriptions = []
