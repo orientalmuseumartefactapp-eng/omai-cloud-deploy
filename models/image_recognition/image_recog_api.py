@@ -18,6 +18,7 @@ logger.info("API starting...")
 
 dataset_embeddings = None
 
+
 def get_dataset_embeddings():
     global dataset_embeddings
     if dataset_embeddings is None:
@@ -27,6 +28,7 @@ def get_dataset_embeddings():
         logger.info("Finished setting up dataset embeddings")
 
     return dataset_embeddings
+
 
 def check_extension_of_image(file):
     # Will become redundant when base api is done
@@ -120,10 +122,8 @@ def receive_user_data():
     return jsonify(res), 200
 
 
-
 if __name__ == "__main__":
     logger.info("Pre-loading embeddings at startup")
     get_dataset_embeddings()
     # Listen on 0.0.0.0 so other containers can see it
-    app.run(host='0.0.0.0', port=5000)
-
+    app.run()

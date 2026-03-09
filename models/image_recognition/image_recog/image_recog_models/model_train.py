@@ -17,7 +17,7 @@ from PIL import Image
 from pillow_heif import register_heif_opener
 from ..clip_model import clip_model
 
-BASE_DIR = Path(__file__).resolve().parents[1] #image_recog/
+BASE_DIR = Path(__file__).resolve().parents[1]  # image_recog/
 CACHE_PATH = BASE_DIR / "cache" / "image_embeddings.pt"
 
 CACHE_PATH.parent.mkdir(exist_ok=True)
@@ -41,25 +41,30 @@ pil_logger.setLevel(logging.WARNING)
 
 def augmentation_on_images():
     augmentation_pipeline = transforms.Compose([
-        transforms.RandomResizedCrop(224, scale=(0.8, 1.0)), # Slight zoom/crop
-        transforms.RandomHorizontalFlip(p=0.5),             # Horizontal variety
-        transforms.ColorJitter(brightness=0.2, contrast=0.2),# Lighting variety
+        transforms.RandomResizedCrop(
+            224, scale=(0.8, 1.0)),  # Slight zoom/crop
+        transforms.RandomHorizontalFlip(
+            p=0.5),             # Horizontal variety
+        transforms.ColorJitter(
+            brightness=0.2, contrast=0.2),  # Lighting variety
         transforms.RandomRotation(degrees=15),              # Angle variety
     ])
     return augmentation_pipeline
 
+
 AUG_PIPELINE = augmentation_on_images()
+
 
 def get_augmented_batch(img_pil, preprocess, num_variations=10):
     pipeline = augmentation_on_images()
     augmented_tensors = []
-    
+
     for _ in range(num_variations):
         # Apply random transformations
-        aug_img = pipeline(img_pil) 
+        aug_img = pipeline(img_pil)
         # Apply CLIP's specific preprocessing (resize, normalise, etc.)
         augmented_tensors.append(preprocess(aug_img))
-        
+
     return torch.stack(augmented_tensors)
 
 
@@ -83,8 +88,6 @@ def load_embeddings(cache_path, device):
         image_embeddings = {key: val.to(device)
                             for key, val in image_embeddings.items()}
         logger.info(f"Loaded cached image embeddings from {cache_path}")
-
-
 
         return image_embeddings
     except Exception:
@@ -123,8 +126,6 @@ def load_images(model, preprocess, img_path):
     img_pil = Image.fromarray(img_rgb)
     image = preprocess(img_pil)
     return image
-    
-
 
 
 def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_bound=10, min_image_bound=3, num_augmentations=5):
@@ -164,13 +165,12 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
         if img_paths_len < min_image_bound:
             # For each real image, create 5-10 augmented versions
             for img_tensor in preprocessed_images:
-                final_batch.append(img_tensor) # Add original
-                for _ in range(num_augmentations): 
-                    # Apply augmentation to the PIL image before it was preprocessed 
-                    final_batch.append(AUG_PIPELINE(img_tensor)) 
+                final_batch.append(img_tensor)  # Add original
+                for _ in range(num_augmentations):
+                    # Apply augmentation to the PIL image before it was preprocessed
+                    final_batch.append(AUG_PIPELINE(img_tensor))
         else:
-            final_batch = preprocessed_images 
-
+            final_batch = preprocessed_images
 
         try:
             ### GPU BATCHING ###
@@ -188,7 +188,8 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
 
                 # Calculate the mean (centroid) of image embeddings
                 # Reducing the noise of only having classes with 1-2 images
-                class_centroid = image_feature_embeddings.mean(dim=0, keepdim=True)
+                class_centroid = image_feature_embeddings.mean(
+                    dim=0, keepdim=True)
 
                 # normalising centroid vector
                 norm = class_centroid.norm(dim=-1, keepdim=True)
@@ -198,7 +199,6 @@ def add_image_embeddings(model, preprocess, dataset_dir, device,  max_image_boun
             class_name = transform_class_name(fol_name)
             # Storing only centroid embedding
             image_embeddings[class_name] = class_centroid
-
 
         except Exception:
             logger.exception(
@@ -244,6 +244,7 @@ def setup():
     ### Unsuccessful embedding calculations ###
     return None
 
+
 if __name__ == "__main__":
     # If only file is called, logging is setup
     from ..utils.logging_config import setup_logging
@@ -251,5 +252,3 @@ if __name__ == "__main__":
     logger = logging.getLogger(__name__)
 
     setup()
-
-
