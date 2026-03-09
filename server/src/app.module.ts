@@ -7,7 +7,7 @@ import { RecommendModule } from './recommend/recommend.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ load: [mainConfig], envFilePath: '.dev.env' }),
+    ConfigModule.forRoot({ isGlobal: true, load: [mainConfig], envFilePath: '.dev.env' }),
     ImageModule,
     ThrottlerModule.forRoot({
       throttlers: [
