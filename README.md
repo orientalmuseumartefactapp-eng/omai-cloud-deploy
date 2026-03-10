@@ -10,7 +10,6 @@ Designed with the elderly and workshop participants in mind, OMAI leverages Arti
 
 - **AI-Powered Artefact Identification**: Snap a picture of an object on display, and our custom classification model will identify it instantly.
 - **Intelligent Recommendations**: Discover related items in the museum's collection based on what you're currently looking at.
-- **Location Guidance**: Find exactly where recommended artefacts are located within the museum (or if they're currently in storage).
 - **AI Education**: Learn about how the AI works behind the scenes, demystifying technology for everyday users.
 
 ---
