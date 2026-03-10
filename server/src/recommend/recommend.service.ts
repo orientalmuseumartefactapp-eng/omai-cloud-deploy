@@ -10,7 +10,12 @@ export class RecommendService {
     constructor(private readonly httpService: HttpService, private readonly configService: ConfigService) { }
 
     async recommend(recomReq: RecommendationRequestDto) {
-        const RECOMMENDER_API_BASE = this.configService.get<string>('recom_api', 'http://localhost:5000')
+        let RECOMMENDER_API_BASE = this.configService.get<string>('recom_api', 'http://localhost:5000')
+
+        // Ensure the URL has a protocol (http:// or https://)
+        if (!RECOMMENDER_API_BASE.startsWith('http://') && !RECOMMENDER_API_BASE.startsWith('https://')) {
+            RECOMMENDER_API_BASE = `http://${RECOMMENDER_API_BASE}`;
+        }
 
         return await firstValueFrom(
             this.httpService.get<RecommendationDto[]>(RECOMMENDER_API_BASE.concat('/api/recommender/recommend'), { data: recomReq }).pipe(

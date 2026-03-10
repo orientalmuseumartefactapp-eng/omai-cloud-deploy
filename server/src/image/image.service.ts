@@ -12,7 +12,12 @@ export class ImageService {
     constructor(private readonly httpService: HttpService, private readonly configService: ConfigService) { }
 
     async identifyImage(file: Express.Multer.File): Promise<AxiosResponse<ImageIdentificationDto[]>> {
-        const IMAGE_API_ROOT = this.configService.get<string>('ir_api', 'http://localhost:5001');
+        let IMAGE_API_ROOT = this.configService.get<string>('ir_api', 'http://localhost:5001');
+
+        // Ensure the URL has a protocol (http:// or https://)
+        if (!IMAGE_API_ROOT.startsWith('http://') && !IMAGE_API_ROOT.startsWith('https://')) {
+            IMAGE_API_ROOT = `http://${IMAGE_API_ROOT}`;
+        }
 
         // Build multipart/form-data body expected by the image recognition API
         const formData = new FormData();
