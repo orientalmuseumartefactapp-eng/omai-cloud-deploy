@@ -7,6 +7,6 @@ import { ConfigModule } from '@nestjs/config';
 @Module({
   providers: [RecommendService],
   controllers: [RecommendController],
-  imports: [HttpModule.registerAsync({ useFactory: () => ({ timeout: 5000, maxRedirects: 5 }) }), ConfigModule]
+  imports: [HttpModule.registerAsync({ useFactory: () => ({ timeout: 60000, maxRedirects: 5 }) }), ConfigModule]
 })
 export class RecommendModule { }

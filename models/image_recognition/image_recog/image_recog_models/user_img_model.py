@@ -43,58 +43,66 @@ def load_images(img_input):
     return image
 
 
+_cached_class_names = None
+_cached_class_tensor = None
+
+
+def get_stacked_embeddings(image_embeddings, device):
+    global _cached_class_names, _cached_class_tensor
+    # Cache the stacked tensor to avoid moving each to device and looping in Python every request
+    if _cached_class_tensor is None or len(_cached_class_names) != len(image_embeddings):
+        logger.info(
+            "Initializing vectorised embeddings cache for fast CPU inference...")
+        valid_items = []
+        for name, features in image_embeddings.items():
+            if torch.is_tensor(features) and features.ndim == 2 and features.shape[0] > 0:
+                valid_items.append((name, features.to(device).float()))
+
+        if valid_items:
+            _cached_class_names = [item[0] for item in valid_items]
+            # Assumes each feature is shape (1, D) and concatenates to (C, D)
+            _cached_class_tensor = torch.cat(
+                [item[1] for item in valid_items], dim=0)
+
+    return _cached_class_names, _cached_class_tensor
+
+
 def cosine_similarity(image_embeddings, artefact_image_features):
-    ### COSINE SIMILARITY ###
-    cosine_sim_dict = {}
-
+    ### COSINE SIMILARITY (VECTORISED) ###
     start = time.time()
-    for class_name, class_img_features in image_embeddings.items():
-        if not torch.is_tensor(class_img_features):
-            # raise TypeError("class_img_feature must be a tensor")
-            logger.error(
-                f"class_img_features must be a tensor - {class_img_features}")
-            # Skip this class
-            continue
 
-        if class_img_features.ndim != 2:
-            logger.error(
-                f"Class_img_embeddings of {class_name} have invalid tensor shape")
-            # Skip this class
-            continue
+    device = artefact_image_features.device
+    class_names, class_tensor = get_stacked_embeddings(
+        image_embeddings, device)
 
-        if class_img_features.shape[0] == 0:
-            cosine_sim_dict[class_name] = 0.0
-            # Skip this class
-            continue
-        if class_img_features.shape[1] != artefact_image_features.shape[1]:
-            logger.error(
-                "Embedding Dimension Mismatch: {class_img_features} vs {artefact_image_features}")
-            # Skip this class
-            continue
+    if class_tensor is None:
+        logger.error("No valid class embeddings found")
+        return None, False
 
-        try:
+    try:
+        # Vectorised Cosine Similarity
+        # class_tensor is (C, D), artefact_image_features is (1, D) -> T is (D, 1)
+        # similarities will be shape (C, 1), representing similarity against all classes
+        similarities = class_tensor @ artefact_image_features.float().T
+        # Convert to 1D tensor shape (C,)
+        similarities = similarities.squeeze(1)
 
-            # Make sure both tensors are on same device - CPU or GPU
-            device = artefact_image_features.device
-            class_img_features = class_img_features.to(device)
+        # Replace NaNs with 0
+        similarities = torch.nan_to_num(similarities, nan=0.0)
 
-            # Cosine Similarity
-            # Keep class_img_Features and artefact_image_Features as same type
-            similarities = class_img_features.float() @ artefact_image_features.float().T
+        # Convert back to Dictionary for the remainder of the app
+        cosine_sim_dict = {
+            class_names[i]: similarities[i].item() for i in range(len(class_names))
+        }
 
-            if torch.isnan(similarities).any():
-                image_cosine = 0.0
-            else:
-                image_cosine = similarities.max().item()
-            # Cosine similarity - Max value - Tensor converted into number, and if empty, default to 0.0
-            cosine_sim_dict[class_name] = image_cosine
-        except Exception:
-            logger.exception(
-                f"Failed cosine similarity calculation for class {class_name}")
+    except Exception:
+        logger.exception("Failed cosine similarity batch calculation")
+        return None, False
 
     if not cosine_sim_dict:
         logger.error("No valid class embeddings found")
         return None, False
+
     end = time.time()
     logger.info(f"Time taken for Cosine Similarity Computation: {end - start}")
     return cosine_sim_dict, True
