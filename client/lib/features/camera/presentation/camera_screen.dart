@@ -53,8 +53,14 @@ class _CameraScreenState extends State<CameraScreen>
         return;
       }
 
+      final backCamera = cameras.firstWhere(
+      (camera) => camera.lensDirection == CameraLensDirection.back,
+      orElse: () => cameras.first,
+      );
+
       final controller = CameraController(
         cameras.first,
+        backCamera,
         ResolutionPreset.medium,
         enableAudio: false,
       );
@@ -250,18 +256,14 @@ class _CameraScreenState extends State<CameraScreen>
       );
     }
 
-    final size = MediaQuery.sizeOf(context);
-    var scale = size.aspectRatio * controller.value.aspectRatio;
-    if (scale < 1) scale = 1 / scale;
-
     return Container(
       color: Colors.black,
       width: double.infinity,
       height: double.infinity,
-      child: ClipRect(
-        child: Transform.scale(
-          scale: scale,
-          child: Center(child: CameraPreview(controller)),
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: controller.value.aspectRatio,
+          child: CameraPreview(controller),
         ),
       ),
     );
