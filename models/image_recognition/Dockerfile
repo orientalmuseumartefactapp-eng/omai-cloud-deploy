@@ -14,12 +14,13 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies (uv will use git to pull CLIP)
-RUN uv sync --no-dev --no-build-isolation-package clip
+RUN uv sync --frozen --no-dev --no-build-isolation-package clip
 
 # Copy the rest of the application code
 COPY . .
 
 EXPOSE 8000
 
+COPY ./image_recog/image_dataset /app/dataset
 # Run Gunicorn with specific memory settings for PyTorch
 CMD ["uv", "run", "gunicorn", "--log-level", "debug", "--error-logfile", "-", "--access-logfile", "-", "--workers", "1", "--threads", "2", "--timeout", "120", "--bind", "0.0.0.0:8000", "image_recog_api:app"]
