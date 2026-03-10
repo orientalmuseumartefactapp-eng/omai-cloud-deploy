@@ -14,6 +14,22 @@ setup_logging()
 logger = logging.getLogger(__name__)
 app = Flask(__name__)
 
+API_SECRET_KEY = os.getenv("API_SECRET_KEY", "default-dev-key")
+
+
+@app.before_request
+def require_api_key():
+    # Allow CORS preflight requests if applicable
+    if request.method == "OPTIONS":
+        return
+    # Check the API key header
+    key = request.headers.get("X-API-KEY")
+    if key != API_SECRET_KEY:
+        logger.warning(
+            f"Unauthorized request to {request.path}. Invalid or missing X-API-KEY.")
+        return jsonify({"error": "Unauthorized"}), 401
+
+
 logger.info("API starting...")
 
 dataset_embeddings = None
