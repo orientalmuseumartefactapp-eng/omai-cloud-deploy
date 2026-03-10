@@ -9,6 +9,7 @@ import {
 // Map Axios errors from upstream services into user-facing HTTP errors.
 export function mapAxiosErrorToHttpException(error: unknown, serviceLabel = 'external service'): never {
     if (axios.isAxiosError(error)) {
+        Logger.error(error, `ExternalError - ${serviceLabel}`);
         const axiosError = error as AxiosError;
         const code = axiosError.code?.toUpperCase();
 
@@ -27,7 +28,6 @@ export function mapAxiosErrorToHttpException(error: unknown, serviceLabel = 'ext
             const status = axiosError.response.status;
             throw new BadGatewayException(`Upstream ${serviceLabel} failed with status ${status}`);
         }
-        Logger.error(error, `ExternalError - ${serviceLabel}`);
     }
 
     // Unknown error shape
