@@ -77,6 +77,9 @@ class _CameraScreenState extends State<CameraScreen>
 
       _controller = controller;
       await controller.initialize();
+      if (kIsWeb) {
+        await Future.delayed(const Duration(milliseconds: 200));
+      }
 
       if (!mounted) return;
       setState(() {
