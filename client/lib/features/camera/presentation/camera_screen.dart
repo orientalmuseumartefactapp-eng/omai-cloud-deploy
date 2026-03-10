@@ -253,42 +253,46 @@ class _CameraScreenState extends State<CameraScreen>
       );
     }
 
-    return Container(
-      color: Colors.black,
-      width: double.infinity,
-      height: double.infinity,
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.only(
-            left: 24.0,
-            right: 24.0,
-            top: 130.0,
-            bottom: 130.0,
-          ),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.grey[900],
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: Colors.white, width: 3),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black54,
-                  blurRadius: 15,
-                  spreadRadius: 5,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        double verticalPadding = constraints.maxHeight * 0.15;
+        verticalPadding = verticalPadding.clamp(20.0, 130.0);
+        return Container(
+          color: Colors.black,
+          width: double.infinity,
+          height: double.infinity,
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 24.0,
+                vertical: verticalPadding,
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.grey[900],
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: Colors.white, width: 3),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black54,
+                      blurRadius: 15,
+                      spreadRadius: 5,
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(21),
-              child: AspectRatio(
-                // Respects natural camera resolution so it doesn't distort or panic the web renderer
-                aspectRatio: controller.value.aspectRatio,
-                child: CameraPreview(controller),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(21),
+                  child: AspectRatio(
+                    // Respects natural camera resolution so it doesn't distort or panic the web renderer
+                    aspectRatio: controller.value.aspectRatio,
+                    child: CameraPreview(controller),
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
