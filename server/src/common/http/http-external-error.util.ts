@@ -27,9 +27,10 @@ export function mapAxiosErrorToHttpException(error: unknown, serviceLabel = 'ext
             const status = axiosError.response.status;
             throw new BadGatewayException(`Upstream ${serviceLabel} failed with status ${status}`);
         }
-        Logger.verbose(error);
+        Logger.error(error, `ExternalError - ${serviceLabel}`);
     }
 
     // Unknown error shape
+    Logger.error(error, `UnknownError - ${serviceLabel}`);
     throw new InternalServerErrorException(`Unexpected error calling ${serviceLabel}`);
 }
