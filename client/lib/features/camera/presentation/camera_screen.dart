@@ -59,7 +59,6 @@ class _CameraScreenState extends State<CameraScreen>
       );
 
       final controller = CameraController(
-        cameras.first,
         backCamera,
         ResolutionPreset.medium,
         enableAudio: false,
