@@ -28,7 +28,7 @@ export class ImageService {
 
         // Use URL object to safely combine base and path
         const apiUrl = new URL('/api/image/identify', IMAGE_API_ROOT).href;
-        
+
         const IMAGE_API_KEY = this.configService.get<string>('ir_api_key', 'default-dev-key');
 
         return await firstValueFrom(
