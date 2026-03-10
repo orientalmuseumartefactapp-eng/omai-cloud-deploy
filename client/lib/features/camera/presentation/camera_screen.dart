@@ -72,6 +72,7 @@ class _CameraScreenState extends State<CameraScreen>
         backCamera,
         ResolutionPreset.medium,
         enableAudio: false,
+        imageFormatGroup: kIsWeb ? null : ImageFormatGroup.jpeg,
       );
 
       _controller = controller;
