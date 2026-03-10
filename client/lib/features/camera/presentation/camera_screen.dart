@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/captured_photo.dart';
@@ -29,6 +30,8 @@ class _CameraScreenState extends State<CameraScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (kIsWeb) return; // avoid lifecycle bugs with camera on web
+
     final CameraController? cameraController = _controller;
 
     if (cameraController == null || !cameraController.value.isInitialized) {
@@ -36,9 +39,13 @@ class _CameraScreenState extends State<CameraScreen>
     }
 
     if (state == AppLifecycleState.inactive) {
-      cameraController.pausePreview();
+      try {
+        cameraController.pausePreview();
+      } catch (_) {}
     } else if (state == AppLifecycleState.resumed) {
-      cameraController.resumePreview();
+      try {
+        cameraController.resumePreview();
+      } catch (_) {}
     }
   }
 
@@ -54,8 +61,11 @@ class _CameraScreenState extends State<CameraScreen>
       }
 
       final backCamera = cameras.firstWhere(
-      (camera) => camera.lensDirection == CameraLensDirection.back,
-      orElse: () => cameras.first,
+        (camera) => camera.lensDirection == CameraLensDirection.back,
+        orElse: () => cameras.firstWhere(
+          (camera) => camera.lensDirection == CameraLensDirection.external,
+          orElse: () => cameras.first,
+        ),
       );
 
       final controller = CameraController(
@@ -105,23 +115,7 @@ class _CameraScreenState extends State<CameraScreen>
       );
 
       if (!mounted) return;
-
-      try {
-        await controller.pausePreview();
-      } catch (_) {
-        // Ignore if not supported or already paused
-      }
-
-      if (!mounted) return;
       await Navigator.pushNamed(context, "/preview", arguments: photo);
-
-      if (mounted) {
-        try {
-          await controller.resumePreview();
-        } catch (_) {
-          // Ignore
-        }
-      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -249,7 +243,7 @@ class _CameraScreenState extends State<CameraScreen>
     }
 
     final controller = _controller;
-    if (controller == null || !controller.value.isInitialized) {
+    if (controller == null) {
       return const Center(
         child: Text('Camera not ready', style: TextStyle(color: Colors.white)),
       );
@@ -260,9 +254,35 @@ class _CameraScreenState extends State<CameraScreen>
       width: double.infinity,
       height: double.infinity,
       child: Center(
-        child: AspectRatio(
-          aspectRatio: controller.value.aspectRatio,
-          child: CameraPreview(controller),
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 24.0,
+            right: 24.0,
+            top: 130.0,
+            bottom: 130.0,
+          ),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.grey[900],
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black54,
+                  blurRadius: 15,
+                  spreadRadius: 5,
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(21),
+              child: AspectRatio(
+                // Respects natural camera resolution so it doesn't distort or panic the web renderer
+                aspectRatio: controller.value.aspectRatio,
+                child: CameraPreview(controller),
+              ),
+            ),
+          ),
         ),
       ),
     );

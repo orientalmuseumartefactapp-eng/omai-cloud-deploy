@@ -25,7 +25,7 @@ class FlavorConfig {
   factory FlavorConfig.production() {
     return FlavorConfig.shared = FlavorConfig(
       baseUrl:
-          'https://omai-deploy-production.up.railway.app/', // Local IP address - CHANGE
+          'https://omai-deploy-production.up.railway.app', // Local IP address - CHANGE
       flavor: AppFlavor.production,
       minIdentificationConfidence: 0.65,
     );

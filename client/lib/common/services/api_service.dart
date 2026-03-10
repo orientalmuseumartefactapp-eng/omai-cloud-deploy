@@ -14,14 +14,17 @@ class ApiService {
   ) async {
     final apiUrl = "${FlavorConfig.shared.baseUrl}/recommend";
     debugPrint("sending API request to get recommendation");
-    final request = http.Request('GET', Uri.parse(apiUrl));
+
+    // We are converting this to a POST request because web browsers (unlike Postman)
+    // strictly forbid sending a JSON body with a GET request via the Fetch API.
+    final request = http.Request('POST', Uri.parse(apiUrl));
     request.headers.addAll({'Content-Type': 'application/json'});
 
     request.body = jsonEncode({"priref": priref, "k": k});
 
     final response = await http.Response.fromStream(await request.send());
 
-    if (response.statusCode != 200) {
+    if (response.statusCode != 200 && response.statusCode != 201) {
       throw Exception('Failed to fetch recommendations: ${response.body}');
     }
 

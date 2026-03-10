@@ -1,4 +1,4 @@
-import { Body, Controller, Get, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { RecommendService } from './recommend.service';
 import { ApiBody, ApiConsumes, ApiOkResponse, ApiOperation, ApiExtraModels, getSchemaPath } from '@nestjs/swagger';
 import { RecommendationDto, RecommendationRequestDto } from './dto/recommendation.dto';
@@ -8,7 +8,7 @@ import { RecommendationDto, RecommendationRequestDto } from './dto/recommendatio
 export class RecommendController {
     constructor(private readonly recommendationService: RecommendService) { }
 
-    @Get()
+    @Post()
     @ApiOperation({ summary: 'Get recommendations of other artefacts to view depending on a given artefact' })
     @ApiConsumes('application/json')
     @ApiBody({
