@@ -22,4 +22,4 @@ COPY . .
 EXPOSE 8000
 
 # Run Gunicorn with specific memory settings for PyTorch
-CMD ["uv", "run", "gunicorn", "--log-level", "debug", "--error-logfile", "-", "--access-logfile", "-", "--workers", "1", "--threads", "2", "--timeout", "120", "--bind", "[::]:8000", "image_recog_api:app"]
+CMD ["uv", "run", "gunicorn", "--log-level", "debug", "--error-logfile", "-", "--access-logfile", "-", "--workers", "1", "--threads", "2", "--timeout", "120", "--bind", "0.0.0.0:8000", "image_recog_api:app"]

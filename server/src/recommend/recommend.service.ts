@@ -17,8 +17,11 @@ export class RecommendService {
             RECOMMENDER_API_BASE = `http://${RECOMMENDER_API_BASE}`;
         }
 
+        // Safely parse URL to handle trailing slashes
+        const apiUrl = new URL('/api/recommender/recommend', RECOMMENDER_API_BASE).href;
+
         return await firstValueFrom(
-            this.httpService.get<RecommendationDto[]>(RECOMMENDER_API_BASE.concat('/api/recommender/recommend'), { data: recomReq }).pipe(
+            this.httpService.get<RecommendationDto[]>(apiUrl, { data: recomReq }).pipe(
                 map((res) => res.data),
                 catchError((e: any) => {
                     throw mapAxiosErrorToHttpException(e, 'recommendation service')

@@ -26,9 +26,12 @@ export class ImageService {
             contentType: file.mimetype ?? 'application/octet-stream',
         });
 
+        // Use URL object to safely combine base and path
+        const apiUrl = new URL('/api/image/identify', IMAGE_API_ROOT).href;
+
         return await firstValueFrom(
             this.httpService
-                .post<ImageIdentificationDto[]>(IMAGE_API_ROOT.concat('/api/image/identify'), formData, {
+                .post<ImageIdentificationDto[]>(apiUrl, formData, {
                     headers: formData.getHeaders(),
                 })
                 .pipe(
