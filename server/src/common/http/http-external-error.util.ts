@@ -3,6 +3,7 @@ import {
     BadGatewayException,
     GatewayTimeoutException,
     InternalServerErrorException,
+    Logger,
 } from '@nestjs/common';
 
 // Map Axios errors from upstream services into user-facing HTTP errors.
@@ -26,6 +27,7 @@ export function mapAxiosErrorToHttpException(error: unknown, serviceLabel = 'ext
             const status = axiosError.response.status;
             throw new BadGatewayException(`Upstream ${serviceLabel} failed with status ${status}`);
         }
+        Logger.verbose(error);
     }
 
     // Unknown error shape
