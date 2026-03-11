@@ -40,6 +40,21 @@ software-engineering-group25-26-26/
 
 ---
 
+## Run Instructions
+
+Start back-end service with docker-compose
+```bash
+user@host ~/software-engineering-group-25-26 $ docker compose --env-file .env up --build --watch
+```
+
+On a new shell session, start the preferred method of front-end testing:
+```bash
+user@host ~/software-engineering-group-25-26 $ flutter run --flavor dev
+```
+
+---
+
+
 ## Documentation & Resources
 
 For deeper insights into the project's requirements, design decisions, and meeting notes, check out the `/docs` directory:
