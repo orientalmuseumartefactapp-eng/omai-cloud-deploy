@@ -49,7 +49,7 @@ user@host ~/software-engineering-group-25-26 $ docker compose --env-file .env up
 
 On a new shell session, start the preferred method of front-end testing:
 ```bash
-user@host ~/software-engineering-group-25-26 $ flutter run --flavor dev
+user@host ~/software-engineering-group-25-26/client $ flutter run --flavor dev
 ```
 
 ---
