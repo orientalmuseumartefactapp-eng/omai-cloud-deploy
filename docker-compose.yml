@@ -2,14 +2,23 @@ services:
   api:
     build:
       context: ./server
-      dockerfile: server.Dockerfile
+      dockerfile: dev.Dockerfile
     container_name: nestjs_api_dev
+    develop:
+      watch:
+        - action: sync
+          path: ./server
+          target: /app
+          ignore:
+            - node_modules/
+            - dist/
     ports:
       - "${NEST_PORT:-3000}:${NEST_PORT:-3000}"
     environment:
       - NODE_ENV=${NODE_ENV:-development}
-      - IMAGE_RECOGNITION_API=http://recognition:5000
-      - RECOMMENDER_API=http://recommender:5001
+      - IMAGE_RECOGNITION_API=${IMAGE_RECOGNITION_API:-http://recognition:5000}
+      - RECOMMENDER_API=${RECOMMENDER_API:-http://recommender:5001}
+      - API_SECRET_KEY=${API_SECRET_KEY:-test-secret-key}
     networks:
       - api-recommender-network
       - api-recognition-network
@@ -30,12 +39,33 @@ services:
       timeout: 5s
       retries: 5
 
+  mongo-seed:
+    image: python:3.11-slim
+    container_name: mongo-seed
+    networks:
+      - recommender-mongodb-network
+    volumes:
+      - "./data:/data"
+      - "${XML_FILE_PATH:-./data/raw_data/adlib_full_data.xml}:/xml_file.xml:ro"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command: >
+      bash -c "pip install -r /data/requirements.txt && 
+      python /data/seed_mongo.py --xml-file /xml_file.xml --mongo-host mongodb --mongo-port 27017 --db adlib"
 
   recommender:
     container_name: recommender
     build:
       context: ./models/recommender
-      dockerfile: recommender.Dockerfile
+      dockerfile: dev.Dockerfile
+    develop:
+      watch:
+        - action: sync
+          path: ./models/recommender
+          target: /app
+          ignore:
+            - .venv/
     ports:
       - "5001:5001"
 
@@ -58,13 +88,22 @@ services:
     container_name: recognition
     build:
       context: ./models/image_recognition
-      dockerfile: recognition.Dockerfile
+      dockerfile: dev.Dockerfile
+    develop:
+      watch:
+        - action: sync
+          path: ./models/image_recognition
+          target: /app
+          ignore:
+            - .venv/
+            - image_recog/dataset/
     environment:
       # App code expects DATASET_HOST_PATH to be the in-container dataset path.
       - DATASET_HOST_PATH=${DATASET_CONTAINER_PATH:-/app/dataset}
+      - API_SECRET_KEY=${API_SECRET_KEY:-test-secret-key}
     volumes:
       - clip_cache:/root/.cache/clip
-      - ${DATASET_HOST_PATH:-./dataset}:${DATASET_CONTAINER_PATH:-/app/dataset}:ro
+      - ${DATASET_HOST_PATH:-./models/image_recognition/image_recog/dataset}:${DATASET_CONTAINER_PATH:-/app/dataset}:ro
     ports:
       - "5000:5000"
 
