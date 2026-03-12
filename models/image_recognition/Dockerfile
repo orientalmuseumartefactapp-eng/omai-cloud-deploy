@@ -21,6 +21,7 @@ COPY . .
 
 EXPOSE 8000
 
-COPY ./image_recog/image_dataset /app/dataset
+ARG DATASET_PATH=./image_recog/image_dataset
+COPY ${DATASET_PATH} /app/dataset
 # Run Gunicorn with specific memory settings for PyTorch
 CMD ["uv", "run", "gunicorn", "--log-level", "debug", "--error-logfile", "-", "--access-logfile", "-", "--workers", "1", "--threads", "2", "--timeout", "120", "--bind", "0.0.0.0:8000", "image_recog_api:app"]
